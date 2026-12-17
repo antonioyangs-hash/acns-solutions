@@ -67,6 +67,27 @@ footer{padding:32px 0;font-size:13px;color:var(--muted);font-weight:300}
 footer p{margin:4px 0}
 .updated{font-size:14px;color:var(--muted);font-weight:300;margin-top:16px}
 @media (max-width:640px){.hero h1{font-size:30px}.hero .sub{font-size:17px}h2{font-size:22px}header.site nav{display:none}th,td{padding:10px}}
+.pcards{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.pcard{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;transition:border-color .15s}
+.pcard:hover,.pcard:focus-within{border-color:var(--blue)}
+.pcard h3{font-weight:800;font-size:20px;margin:12px 0 4px;line-height:1.3}
+.pcard h3 a{color:var(--ink);text-decoration:none}
+.pcard h3 a::after{content:"";position:absolute;inset:0;border-radius:12px}
+.pcard h3 small{font-weight:500;font-size:14px;color:var(--muted)}
+.pcard .ko{margin:0 0 16px;color:var(--body);font-size:15px;line-height:1.5;flex:1}
+.chip{align-self:flex-start;display:inline-block;background:var(--tint);color:var(--deep);border:1px solid var(--bline);border-radius:999px;padding:2px 10px;font-size:13px}
+.chip.soft{margin-bottom:8px}
+.pm{margin:0 0 16px;padding:12px 0 0;border-top:1px solid var(--line)}
+.pm dt{font-size:13px;color:var(--muted);font-weight:300}
+.pm dd{margin:2px 0 0;font-weight:900;font-size:22px;overflow-wrap:anywhere;color:var(--navy);line-height:1.35}
+.pcard .links{position:relative;z-index:1;display:flex;gap:8px;margin:0}
+.pcard .links a{flex:1;text-align:center;padding:8px 0;border-radius:8px;font-size:14px;font-weight:800;text-decoration:none}
+.pcard .links .go{background:var(--blue);color:#fff}
+.pcard .links .ext{border:1px solid var(--line);color:var(--navy);background:#fff}
+.qgrid .card{display:flex;flex-direction:column}
+.qgrid .card h3 a{color:var(--ink);text-decoration:none}
+.qgrid .card:hover{border-color:var(--blue)}
+@media (prefers-reduced-motion:reduce){.pcard{transition:none}}
 """
 
 def head(title, desc, url, ld, depth):
@@ -266,6 +287,7 @@ def index_page():
         {"@type": "ItemList", "name": "ACNS Trust Suite", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": f"ACNS {p['name']}", "url": f"{BASE}/products/{p['slug']}.html", "description": p["definition"]} for i, p in enumerate(PRODUCTS)]}]}
     stages = ["생산·검증", "변환", "추천·정제", "보호·발급", "열람·접근성"]
     s = head(title, desc, url, ld, 0)
+    cards = "".join(f'''<li class="pcard"><span class="chip">{E(p["stage"])}</span><h3><a href="products/{p["slug"]}.html">{E(p["name"])} <small>{E(p["ver"])}</small></a></h3><p class="ko">{E(p["ko"])}</p><dl class="pm"><dt>{E(p["hl"][0])}</dt><dd>{E(p["hl"][1])}</dd></dl><p class="links"><a class="go" href="products/{p["slug"]}.html" aria-label="{E(p["name"])} 제품 요약">제품 요약</a><a class="ext" href="{detail_url(p)}" aria-label="{E(p["name"])} 상세 자료(ACNS 홈페이지)">{"상세 자료" if p.get("detail") else "라인업"}</a></p></li>''' for p in sorted(PRODUCTS, key=lambda x: stages.index(x["stage"])))
     rows = "".join(f'<tr><th scope="row"><a href="products/{p["slug"]}.html">{E(p["name"])}</a></th><td>{E(p["ko"])}</td><td>{E(p["stage"])}</td><td>{E(p["metrics"][0][0])} {E(p["metrics"][0][1])}</td><td><a href="{detail_url(p)}">{"acns.co.kr" if p.get("detail") else "라인업"}</a></td></tr>' for p in PRODUCTS)
     s += f"""<main id="main">
 <div class="hero"><div class="wrap">
@@ -277,12 +299,13 @@ def index_page():
 
 <section aria-labelledby="h-list"><div class="wrap">
 <h2 id="h-list">솔루션 8종</h2>
-<table style="margin-top:20px"><caption>ACNS 솔루션 목록 · 문서 처리 단계: {' → '.join(stages)}</caption><thead><tr><th scope="col">제품</th><th scope="col">한 줄 정의</th><th scope="col">처리 단계</th><th scope="col">대표 수치</th><th scope="col">상세 자료</th></tr></thead><tbody>{rows}</tbody></table>
+<p class="lead">문서 처리 단계: {' → '.join(stages)}</p>
+<ul class="pcards">{cards}</ul>
 </div></section>
 
 <section id="questions" aria-labelledby="h-q"><div class="wrap">
 <h2 id="h-q">업무별로 찾기</h2>
-<div class="grid" style="margin-top:20px">{''.join(f'<div class="card"><h3><a href="keywords/{k["slug"]}.html">{E(k["title"])}</a></h3><p>{E(k["q"])}</p></div>' for k in KEYWORDS)}</div>
+<div class="grid qgrid" style="margin-top:20px">{''.join(f'<div class="card"><span class="chip soft">업무 가이드</span><h3><a href="keywords/{k["slug"]}.html">{E(k["title"])}</a></h3><p>{E(k["q"])}</p></div>' for k in KEYWORDS)}</div>
 </div></section>
 {cta('ACNS 솔루션')}
 </main>
