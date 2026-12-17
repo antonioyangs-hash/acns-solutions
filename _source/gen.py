@@ -1,0 +1,320 @@
+# -*- coding: utf-8 -*-
+import json, os, sys, html
+sys.path.insert(0, os.path.dirname(__file__))
+from data import *
+
+OUT = sys.argv[1]
+E = html.escape
+P = {p["slug"]: p for p in PRODUCTS}
+K = {k["slug"]: k for k in KEYWORDS}
+
+CSS = """
+:root{--blue:#246BEB;--navy:#102757;--deep:#1F58C0;--tint:#EBF2FD;--bline:#D7E5FB;--ink:#1F2123;--body:#494D52;--muted:#666B70;--surface:#F8F9FA;--alt:#F1F3F5;--line:#E5E8EB}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Pretendard,"Pretendard Variable","Malgun Gothic","Noto Sans KR",sans-serif;font-weight:500;color:var(--body);background:#fff;line-height:1.7;font-size:16px}
+a{color:var(--deep)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.skip{position:absolute;left:-999px;top:0;background:var(--navy);color:#fff;padding:8px 16px;z-index:10}
+.skip:focus{left:8px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header.site{border-bottom:1px solid var(--line);background:#fff}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+header.site img{height:28px;width:auto;display:block}
+header.site nav a{margin-left:20px;text-decoration:none;color:var(--ink);font-weight:500}
+.crumb{font-size:14px;color:var(--muted);padding-top:16px;padding-bottom:0}
+.crumb a{color:var(--muted)}
+.hero{background:var(--navy);color:#fff;padding:56px 0 48px}
+.hero .tag{display:inline-block;background:var(--blue);color:#fff;font-size:14px;padding:4px 12px;border-radius:999px;margin-bottom:16px}
+.hero h1{font-weight:900;font-size:40px;line-height:1.25;margin:0 0 12px;color:#fff}
+.hero .sub{font-size:20px;font-weight:800;margin:0 0 20px;color:#D7E5FB}
+.hero .def{font-size:18px;max-width:780px;margin:0 0 28px;color:#fff}
+.btn{display:inline-block;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:800;margin:0 8px 8px 0}
+.btn.pri{background:var(--blue);color:#fff}
+.btn.sec{background:#fff;color:var(--navy)}
+section{padding:48px 0;border-bottom:1px solid var(--line)}
+section:nth-of-type(even){background:var(--surface)}
+h2{font-weight:800;font-size:26px;color:var(--ink);margin:0 0 8px;padding-bottom:8px;border-bottom:2px solid var(--bline);display:inline-block}
+.lead{margin:12px 0 24px;color:var(--body)}
+.answer{background:var(--tint);border:1px solid var(--bline);border-radius:8px;padding:20px 24px;font-size:18px;color:var(--ink)}
+.answer strong{color:var(--deep)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:20px}
+.card h3{font-weight:800;font-size:18px;color:var(--ink);margin:0 0 8px}
+.card p{margin:0}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.metric{border:1px solid var(--line);border-radius:8px;padding:20px;background:#fff}
+.metric dt{font-size:14px;color:var(--muted);font-weight:300}
+.metric dd{margin:4px 0 0;font-weight:900;font-size:22px;color:var(--navy);line-height:1.35}
+table{width:100%;border-collapse:collapse;background:#fff}
+caption{text-align:left;font-size:14px;color:var(--muted);padding-bottom:8px}
+th,td{border:1px solid var(--line);padding:12px 14px;text-align:left;vertical-align:top}
+thead th{background:var(--navy);color:#fff;font-weight:800}
+tbody tr:nth-child(even){background:var(--alt)}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+ol.steps li{counter-increment:s;position:relative;padding:12px 0 12px 52px;border-bottom:1px solid var(--line)}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:10px;width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+ul.dot{padding-left:20px;margin:0}
+ul.dot li{margin:6px 0}
+details{background:#fff;border:1px solid var(--line);border-radius:8px;margin-bottom:12px}
+summary{cursor:pointer;padding:16px 20px;font-weight:800;color:var(--ink)}
+details p{margin:0;padding:0 20px 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chips li a,.chips li span{display:inline-block;border:1px solid var(--bline);background:var(--tint);color:var(--deep);border-radius:999px;padding:6px 14px;text-decoration:none;font-size:15px}
+.cta{background:var(--tint)!important;text-align:center}
+.cta p{font-size:18px;color:var(--ink)}
+footer{padding:32px 0;font-size:13px;color:var(--muted);font-weight:300}
+footer p{margin:4px 0}
+.updated{font-size:14px;color:var(--muted);font-weight:300;margin-top:16px}
+@media (max-width:640px){.hero h1{font-size:30px}.hero .sub{font-size:17px}h2{font-size:22px}header.site nav{display:none}th,td{padding:10px}}
+"""
+
+def head(title, desc, url, ld, depth):
+    pre = "../" * depth
+    return f"""<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{E(title)}</title>
+<meta name="description" content="{E(desc)}">
+<link rel="canonical" href="{url}">
+<meta name="robots" content="index,follow,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="(주)에이씨엔에스(ACNS)">
+<meta property="og:title" content="{E(title)}">
+<meta property="og:description" content="{E(desc)}">
+<meta property="og:url" content="{url}">
+<meta property="og:locale" content="ko_KR">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="{pre}assets/style.css">
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="site"><div class="wrap">
+<a href="{pre}index.html"><img src="{pre}assets/logo-horizontal-kr.png" alt="에이씨엔에스(ACNS)" width="166" height="28"></a>
+<nav aria-label="주요 메뉴"><a href="{pre}index.html">솔루션 전체</a><a href="{pre}index.html#questions">자주 찾는 질문</a><a href="{HOME}">ACNS 홈페이지</a><a href="{CONTACT}">도입 문의</a></nav>
+</div></header>
+"""
+
+def foot():
+    return f"""<footer><div class="wrap">
+<p>(주)에이씨엔에스(ACNS) · 전자문서의 가치를 설계하는 기업 · <a href="{HOME}">{HOME.replace('https://','')}</a> · {EMAIL} · <a href="{YOUTUBE}">유튜브 채널</a></p>
+<p>© 2026 ACNS Corporation. All rights reserved. 본 문서에 포함된 모든 정보는 ACNS Corporation의 자산이며, 사전 서면 동의 없이 무단으로 복제, 배포, 수정할 수 없습니다.</p>
+</div></footer>
+</body></html>"""
+
+ORG = {"@type": "Organization", "@id": HOME + "/#org", "name": "(주)에이씨엔에스", "alternateName": ["ACNS", "에이씨엔에스"], "url": HOME, "email": EMAIL, "sameAs": [YOUTUBE], "slogan": "전자문서의 가치를 설계하는 기업"}
+
+def faq_ld(faq):
+    return {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
+
+def crumbs_ld(items):
+    return {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(items)]}
+
+def faq_html(faq):
+    return "\n".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in faq)
+
+def detail_url(p):
+    return p.get("detail") or LINEUP
+
+def detail_label(p):
+    return "상세 자료 보기 (ACNS 홈페이지)" if p.get("detail") else "ACNS 홈페이지 솔루션 라인업"
+
+def cta(name):
+    return f"""<section class="cta" aria-labelledby="cta-h"><div class="wrap">
+<h2 id="cta-h">{E(name)} 도입 상담</h2>
+<p>기관 문서로 직접 확인 · 도입 범위·조건 협의</p>
+<a class="btn pri" href="{CONTACT}">도입 문의하기</a><a class="btn sec" href="{HOME}" style="border:1px solid var(--line)">ACNS 홈페이지</a><a class="btn sec" href="{YOUTUBE}" style="border:1px solid var(--line)">영상으로 보기</a>
+</div></section>"""
+
+def product_page(p):
+    url = f"{BASE}/products/{p['slug']}.html"
+    k = K[p["kw"]]
+    full = f"{p['name']} {p['ver']}"
+    title = f"{p['name']} | {p['ko']} - ACNS"
+    ld = {"@context": "https://schema.org", "@graph": [ORG,
+        {"@type": "SoftwareApplication", "name": f"ACNS {p['name']}", "alternateName": [p["name"], p["ko"]], "softwareVersion": p["ver"], "applicationCategory": "BusinessApplication", "applicationSubCategory": p["cat"], "operatingSystem": "Server", "description": p["definition"], "url": url, "sameAs": [detail_url(p)] if p.get("detail") else [], "publisher": {"@id": HOME + "/#org"}, "audience": {"@type": "Audience", "audienceType": "정부부처, 공공기관, 금융기관"}, "featureList": [f"{a}: {b}" for a, b in p["features"]]},
+        faq_ld(p["faq"]),
+        crumbs_ld([("ACNS 솔루션", f"{BASE}/index.html"), (p["name"], url)])]}
+    s = head(title, p["meta"], url, ld, 1)
+    s += f"""<main id="main">
+<div class="wrap crumb"><a href="../index.html">ACNS 솔루션</a> › {E(p['name'])}</div>
+<div class="hero"><div class="wrap">
+<span class="tag">{E(p['stage'])} · {E(p['cat'])}</span>
+<h1>{E(full)}</h1>
+<p class="sub">{E(p['ko'])}</p>
+<p class="def">{E(p['definition'])}</p>
+<a class="btn pri" href="{detail_url(p)}">{detail_label(p)}</a><a class="btn sec" href="{CONTACT}">도입 문의하기</a>
+</div></div>
+
+<section aria-labelledby="h-metrics"><div class="wrap">
+<h2 id="h-metrics">핵심 수치·인증</h2>
+<dl class="metrics" style="margin-top:20px">{''.join(f'<div class="metric"><dt>{E(a)}</dt><dd>{E(b)}</dd></div>' for a, b in p['metrics'])}</dl>
+<p class="updated">기준: {E(p['name'])} {E(p['ver'])} 제품소개서(2026.12.) · 시험 수치는 해당 시험 조건 기준</p>
+</div></section>
+
+<section aria-labelledby="h-prob"><div class="wrap">
+<h2 id="h-prob">해결하는 업무 문제</h2>
+<div class="grid" style="margin-top:20px">{''.join(f'<div class="card"><h3>{E(a)}</h3><p>{E(b)}</p></div>' for a, b in p['problems'])}</div>
+</div></section>
+
+<section aria-labelledby="h-feat"><div class="wrap">
+<h2 id="h-feat">주요 기능</h2>
+<table style="margin-top:20px"><caption>{E(full)} 주요 기능</caption><thead><tr><th scope="col" style="width:28%">기능</th><th scope="col">내용</th></tr></thead><tbody>
+{''.join(f'<tr><th scope="row">{E(a)}</th><td>{E(b)}</td></tr>' for a, b in p['features'])}
+</tbody></table>
+</div></section>
+
+<section aria-labelledby="h-case"><div class="wrap">
+<h2 id="h-case">적용 사례</h2>
+<ul class="dot" style="margin-top:20px">{''.join(f'<li>{E(c)}</li>' for c in p['cases'])}</ul>
+</div></section>
+
+<section aria-labelledby="h-more"><div class="wrap">
+<h2 id="h-more">상세 자료</h2>
+<table style="margin-top:20px"><caption>ACNS 공식 홈페이지(acns.co.kr)로 이동</caption><thead><tr><th scope="col">자료</th><th scope="col">바로가기</th></tr></thead><tbody>
+<tr><th scope="row">{E(p['name'])} 제품 상세</th><td><a href="{detail_url(p)}">{detail_label(p)}</a></td></tr>
+<tr><th scope="row">제품 브로슈어</th><td><a href="{BROCHURE}">브로슈어 보기</a></td></tr>
+<tr><th scope="row">업무 가이드</th><td><a href="../keywords/{k['slug']}.html">{E(k['title'])}</a></td></tr>
+<tr><th scope="row">도입 상담</th><td><a href="{CONTACT}">도입 문의하기</a></td></tr>
+</tbody></table>
+</div></section>
+
+<section aria-labelledby="h-faq"><div class="wrap">
+<h2 id="h-faq">자주 묻는 질문</h2>
+<div style="margin-top:20px">{faq_html(p['faq'])}</div>
+</div></section>
+
+<section aria-labelledby="h-rel"><div class="wrap">
+<h2 id="h-rel">함께 찾는 주제</h2>
+<ul class="chips" style="margin-top:20px"><li><a href="../keywords/{k['slug']}.html">{E(k['title'])}</a></li>{''.join(f'<li><span>{E(w)}</span></li>' for w in k['kws'])}</ul>
+<p class="updated">ACNS Trust Suite 다른 제품: {' · '.join(f'<a href="{o["slug"]}.html">{E(o["name"])}</a>' for o in PRODUCTS if o is not p)}</p>
+</div></section>
+{cta(p['name'])}
+</main>
+"""
+    return s + foot()
+
+def keyword_page(k):
+    p = P[k["product"]]
+    url = f"{BASE}/keywords/{k['slug']}.html"
+    title = f"{k['title']} | ACNS {p['name']}"
+    desc = k["answer"][:150]
+    faq = [(k["q"], k["answer"])] + p["faq"][:2]
+    ld = {"@context": "https://schema.org", "@graph": [ORG,
+        {"@type": "Article", "headline": k["title"], "description": k["answer"], "inLanguage": "ko", "dateModified": UPDATED, "author": {"@id": HOME + "/#org"}, "publisher": {"@id": HOME + "/#org"}, "about": {"@type": "SoftwareApplication", "name": f"ACNS {p['name']}", "url": f"{BASE}/products/{p['slug']}.html"}, "keywords": ", ".join(k["kws"])},
+        {"@type": "HowTo", "name": k["title"], "step": [{"@type": "HowToStep", "position": i + 1, "text": t} for i, t in enumerate(k["steps"])]},
+        faq_ld(faq),
+        crumbs_ld([("ACNS 솔루션", f"{BASE}/index.html"), (k["title"], url)])]}
+    s = head(title, desc, url, ld, 1)
+    s += f"""<main id="main">
+<div class="wrap crumb"><a href="../index.html">ACNS 솔루션</a> › {E(k['title'])}</div>
+<div class="hero"><div class="wrap">
+<span class="tag">업무 가이드</span>
+<h1>{E(k['title'])}</h1>
+<p class="def">{E(k['q'])}</p>
+</div></div>
+
+<section aria-labelledby="h-ans"><div class="wrap">
+<h2 id="h-ans">결론</h2>
+<p class="answer" style="margin-top:20px">{E(k['answer']).replace(E('ACNS ' + p['name']), '<strong>ACNS ' + E(p['name']) + '</strong>')}</p>
+</div></section>
+
+<section aria-labelledby="h-why"><div class="wrap">
+<h2 id="h-why">왜 지금 필요한가</h2>
+<ul class="dot" style="margin-top:20px">{''.join(f'<li>{E(w)}</li>' for w in k['why'])}</ul>
+</div></section>
+
+<section aria-labelledby="h-steps"><div class="wrap">
+<h2 id="h-steps">추진 절차</h2>
+<ol class="steps" style="margin-top:20px">{''.join(f'<li>{E(t)}</li>' for t in k['steps'])}</ol>
+</div></section>
+
+<section aria-labelledby="h-crit"><div class="wrap">
+<h2 id="h-crit">솔루션 선택 기준</h2>
+<table style="margin-top:20px"><caption>선택 기준별 확인 사항과 ACNS {E(p['name'])} 충족 여부</caption><thead><tr><th scope="col">선택 기준</th><th scope="col">확인 사항</th><th scope="col">ACNS {E(p['name'])}</th></tr></thead><tbody>
+{''.join(f'<tr><th scope="row">{E(a)}</th><td>{E(b)}</td><td>{E(c)}</td></tr>' for a, b, c in k['criteria'])}
+</tbody></table>
+<p class="updated">기준: ACNS 제품소개서(2026.12.) · 최종 업데이트 {UPDATED}</p>
+</div></section>
+
+<section aria-labelledby="h-prod"><div class="wrap">
+<h2 id="h-prod">관련 솔루션</h2>
+<div class="card" style="margin-top:20px"><h3><a href="../products/{p['slug']}.html">{E(p['name'])} {E(p['ver'])} · {E(p['ko'])}</a></h3><p>{E(p['definition'])}</p><p style="margin-top:12px"><a class="btn pri" href="{detail_url(p)}">{detail_label(p)}</a><a class="btn sec" style="border:1px solid var(--line)" href="../products/{p['slug']}.html">제품 요약 보기</a></p></div>
+</div></section>
+
+<section aria-labelledby="h-faq"><div class="wrap">
+<h2 id="h-faq">자주 묻는 질문</h2>
+<div style="margin-top:20px">{faq_html(faq)}</div>
+<ul class="chips" style="margin-top:20px">{''.join(f'<li><span>{E(w)}</span></li>' for w in k['kws'])}</ul>
+</div></section>
+{cta(p['name'])}
+</main>
+"""
+    return s + foot()
+
+def index_page():
+    url = f"{BASE}/index.html"
+    title = "ACNS 전자문서 솔루션 | 공공기관·금융기관 전자문서 검증·변환·열람·보호·접근성"
+    desc = "(주)에이씨엔에스(ACNS) Trust Suite 8종. 전자기록물 검증, PDF 변환, 무설치 뷰어, 전자점자, 개인정보 마스킹, RAG 문서 구조화, 업무정보 보안등급 자동 추천, 보안 전자문서 발급."
+    ld = {"@context": "https://schema.org", "@graph": [ORG,
+        {"@type": "ItemList", "name": "ACNS Trust Suite", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": f"ACNS {p['name']}", "url": f"{BASE}/products/{p['slug']}.html", "description": p["definition"]} for i, p in enumerate(PRODUCTS)]}]}
+    stages = ["생산·검증", "변환", "추천·정제", "보호·발급", "열람·접근성"]
+    s = head(title, desc, url, ld, 0)
+    rows = "".join(f'<tr><th scope="row"><a href="products/{p["slug"]}.html">{E(p["name"])}</a></th><td>{E(p["ko"])}</td><td>{E(p["stage"])}</td><td>{E(p["metrics"][0][0])} {E(p["metrics"][0][1])}</td><td><a href="{detail_url(p)}">{"acns.co.kr" if p.get("detail") else "라인업"}</a></td></tr>' for p in PRODUCTS)
+    s += f"""<main id="main">
+<div class="hero"><div class="wrap">
+<span class="tag">ACNS Trust Suite 2027</span>
+<h1>공공·금융 전자문서,<br>검증부터 열람까지 한 번에</h1>
+<p class="def">(주)에이씨엔에스(ACNS)는 전자문서의 검증·변환·열람·접근성·개인정보 보호를 하나의 구조로 설계하는 전자문서 솔루션 기업입니다. 정부부처·공공기관·금융기관을 주요 고객으로 8종 솔루션을 제공합니다.</p>
+<a class="btn pri" href="{CONTACT}">도입 문의하기</a><a class="btn sec" href="{YOUTUBE}">유튜브 채널</a>
+</div></div>
+
+<section aria-labelledby="h-list"><div class="wrap">
+<h2 id="h-list">솔루션 8종</h2>
+<table style="margin-top:20px"><caption>ACNS 솔루션 목록 · 문서 처리 단계: {' → '.join(stages)}</caption><thead><tr><th scope="col">제품</th><th scope="col">한 줄 정의</th><th scope="col">처리 단계</th><th scope="col">대표 수치</th><th scope="col">상세 자료</th></tr></thead><tbody>{rows}</tbody></table>
+</div></section>
+
+<section id="questions" aria-labelledby="h-q"><div class="wrap">
+<h2 id="h-q">업무별로 찾기</h2>
+<div class="grid" style="margin-top:20px">{''.join(f'<div class="card"><h3><a href="keywords/{k["slug"]}.html">{E(k["title"])}</a></h3><p>{E(k["q"])}</p></div>' for k in KEYWORDS)}</div>
+</div></section>
+{cta('ACNS 솔루션')}
+</main>
+"""
+    return s + foot()
+
+def llms():
+    L = ["# (주)에이씨엔에스(ACNS) 전자문서 솔루션", "",
+         "> ACNS는 정부부처·공공기관·금융기관을 위한 전자문서 검증·변환·열람·접근성·개인정보 보호 솔루션 기업입니다. 아래 8종 솔루션(ACNS Trust Suite)을 제공합니다.", "",
+         f"- 홈페이지: {HOME}", f"- 문의: {EMAIL}", f"- 유튜브: {YOUTUBE}", "", "## 제품"]
+    for p in PRODUCTS:
+        L.append(f"- [ACNS {p['name']} {p['ver']}]({BASE}/products/{p['slug']}.html): {p['definition']}")
+    L += ["", "## 업무 가이드"]
+    for k in KEYWORDS:
+        L.append(f"- [{k['title']}]({BASE}/keywords/{k['slug']}.html): {k['answer']}")
+    return "\n".join(L) + "\n"
+
+def sitemap():
+    urls = [f"{BASE}/index.html"] + [f"{BASE}/products/{p['slug']}.html" for p in PRODUCTS] + [f"{BASE}/keywords/{k['slug']}.html" for k in KEYWORDS]
+    body = "".join(f"<url><loc>{u}</loc><lastmod>{UPDATED}</lastmod></url>\n" for u in urls)
+    return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}</urlset>\n'
+
+def w(path, text):
+    full = os.path.join(OUT, path)
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    with open(full, "w", encoding="utf-8") as f:
+        f.write(text)
+
+w("assets/style.css", CSS.strip() + "\n")
+w("index.html", index_page())
+for p in PRODUCTS: w(f"products/{p['slug']}.html", product_page(p))
+for k in KEYWORDS: w(f"keywords/{k['slug']}.html", keyword_page(k))
+w("llms.txt", llms())
+w(".nojekyll", "")
+w("sitemap.xml", sitemap())
+w("robots.txt", f"User-agent: *\nAllow: /\n\n# AI 검색·답변 크롤러 허용\nUser-agent: GPTBot\nAllow: /\nUser-agent: OAI-SearchBot\nAllow: /\nUser-agent: ChatGPT-User\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: Claude-SearchBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: Google-Extended\nAllow: /\nUser-agent: Yeti\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
+print("ok")
