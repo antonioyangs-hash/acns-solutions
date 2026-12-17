@@ -139,7 +139,7 @@
     g.gain.linearRampToValueAtTime(0.16, n + starts[T.length - 1] + 0.3);
     g.gain.setValueAtTime(0.16, n + clipTotal - 0.2); g.gain.linearRampToValueAtTime(0.55, n + clipTotal + 0.2);
     g.gain.setValueAtTime(0.55, n + total - 0.6); g.gain.linearRampToValueAtTime(0, n + total);
-    for (let i = 0; i < vids.length; i++) { vids[i].currentTime = ep.parts[i].offset || 0; await new Promise(r => vids[i].onseeked = r); }
+    for (let i = 0; i < vids.length; i++) { const o = ep.parts[i].offset || 0; if (Math.abs(vids[i].currentTime - o) > 0.01) { const p = new Promise(r => vids[i].onseeked = r); vids[i].currentTime = o; await p; } }
     rec.start(250); bg.start(); await vids[0].play();
     const t0 = performance.now(); let cur = 0;
     await new Promise(res => {
