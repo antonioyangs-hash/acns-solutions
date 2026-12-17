@@ -45,6 +45,7 @@
   }
   function captionBox(x, lines, y, size, bg, fg, hi) {
     x.font = `800 ${size}px Pretendard`;
+    while (size > 30 && Math.max(...lines.map(l => x.measureText(l.replace(/\*/g, '')).width)) > W - 150) { size -= 2; x.font = `800 ${size}px Pretendard`; }
     const lh = size * 1.28, padX = 36, padY = 22;
     const wmax = Math.max(...lines.map(l => x.measureText(l.replace(/\*/g, '')).width));
     const bw = Math.min(W - 60, wmax + padX * 2), bh = lines.length * lh + padY * 2 - (lh - size);
@@ -124,8 +125,8 @@
       if (t >= clipTotal) return drawEnd(x, ep, t - clipTotal, logo);
       let k = 0; while (k < T.length - 1 && t >= starts[k + 1]) k++;
       const lt = t - starts[k], v = vids[k], P = ep.parts[k], tm = T[k];
-      const vw = v.videoWidth, vh = v.videoHeight, s = Math.max(W / vw, H / vh);
-      x.drawImage(v, (W - vw * s) / 2, (H - vh * s) / 2, vw * s, vh * s);
+      const vw = v.videoWidth, vh = v.videoHeight, s = Math.max(W / vw, H / vh) * (P.zoom || 1), ay = P.anchorY ?? 0.5;
+      x.drawImage(v, (W - vw * s) / 2, (H - vh * s) * ay, vw * s, vh * s);
       if (k > 0 && lt < 0.12) { x.fillStyle = `rgba(255,255,255,${1 - lt / 0.12})`; x.fillRect(0, 0, W, H); }
       if (P.tag) drawTag(x, P.tag, ep.end.product);
       captionBox(x, P.hook || ep.hook, 150, 66, k > 0 ? C.blue : C.navy, '#FFFFFF', C.yel);
