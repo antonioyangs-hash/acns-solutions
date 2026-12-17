@@ -100,4 +100,8 @@ footer p{margin:4px 0}
 .kcard .q{margin:0 0 16px;font-size:15px;line-height:1.5;flex:1}
 .kcard .ans{margin:0;padding:12px;border-radius:8px;background:var(--tint);border:1px solid var(--bline);display:flex;flex-direction:column}
 .kcard .ans strong{font-weight:900;font-size:18px;color:var(--navy);overflow-wrap:anywhere}
+.tl{margin:0 0 16px;padding-left:18px;font-size:14px;line-height:1.5}
+.tl li{margin:3px 0}
+.pcard:has(.tl) .ko{flex:0}
+.pcards .tl{flex:1}
 @media (prefers-reduced-motion:reduce){.pcard{transition:none}}

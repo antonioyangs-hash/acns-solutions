@@ -16,6 +16,12 @@
 - [ACNS Docu AI V2.0](https://antonioyangs-hash.github.io/acns-solutions/products/docu-ai.html): ACNS Docu AI는 업무 맥락을 분석해 업무정보 보안등급(C/S/O)을 자동 추천하는 AI 솔루션입니다.
 - [ACNS Docu R2 V1.0](https://antonioyangs-hash.github.io/acns-solutions/products/docu-r2.html): ACNS Docu R2는 대량 발급 문서의 보안필드만 암호화해 지정 열람처에서만 원본을 보여주는 개인정보보호형 전자문서 발급 솔루션입니다.
 
+## 이슈 키워드별 솔루션
+- [N2SF(국가망 보안체계) 대응 솔루션](https://antonioyangs-hash.github.io/acns-solutions/topics/n2sf.html): N2SF는 업무정보를 기밀(C)·민감(S)·공개(O)로 나누고 등급별로 보안통제를 적용하는 체계입니다. ACNS는 등급 분류, 등급별 열람 통제, 무설치 열람을 각각 지원하는 3종 솔루션으로 대응합니다. 해당 제품: ACNS Docu AI(등급 분류), ACNS Docu AD(등급별 열람 통제), ACNS Docu Viewer(안전한 열람 환경)
+- [전자문서 보안 솔루션](https://antonioyangs-hash.github.io/acns-solutions/topics/security.html): 전자문서 보안은 열람·출력·발급·검증 단계마다 위험이 다릅니다. ACNS는 단계별로 5종 솔루션을 연계해 문서 보안을 지원합니다. 해당 제품: ACNS Docu Viewer(열람 보안), ACNS Docu R2(발급 보안), ACNS Docu AI(등급 보안), ACNS Docu Conversion(변환 보안), ACNS Docu Check-i(검증 보안)
+- [개인정보보호 솔루션 (개인정보 탐지·마스킹·암호화)](https://antonioyangs-hash.github.io/acns-solutions/topics/privacy.html): 개인정보 유출은 출력·발급·AI 활용 과정에서 주로 발생합니다. ACNS는 개인정보를 탐지하고, 출력 시 가리고, 발급 시 암호화하는 4종 솔루션으로 개인정보보호를 지원합니다. 해당 제품: ACNS Docu AD(출력 시 마스킹), ACNS Docu R2(발급 시 암호화), ACNS Docu AI(서술형 정보 탐지), ACNS Docu Conversion(변환 시 마스킹)
+- [초고속 전자문서 처리 솔루션](https://antonioyangs-hash.github.io/acns-solutions/topics/high-speed.html): 대량 문서 처리의 병목은 열람·변환·발급·검증 단계에서 생깁니다. ACNS는 시험·실측 수치를 공개한 5종 솔루션으로 초고속 처리를 지원합니다. 해당 제품: ACNS Docu Viewer(초고속 열람), ACNS Docu R2(초고속 발급), ACNS Docu Check-i(초고속 검증), ACNS Docu Conversion(고속 대량 변환), ACNS Docu Braille(실시간 점역)
+
 ## 업무 가이드
 - [전자기록물 오류·손상 검사 방법](https://antonioyangs-hash.github.io/acns-solutions/keywords/e-record-damage-check.html): 생산 단계에서 파일을 열지 않고 구조를 분석하는 자동 전수검사를 적용하는 것이 가장 효과적입니다. ACNS Docu Check-i는 37종 포맷의 오류·손상을 결재 단계에서 자동 검출합니다.
 - [공문서 HWPX 전환·PDF/A 변환 방법](https://antonioyangs-hash.github.io/acns-solutions/keywords/hwpx-pdfa-conversion.html): API·배치 기반 서버 변환 솔루션으로 일괄 전환하고 실패 건을 웹에서 관리하는 방식이 효율적입니다. ACNS Docu Conversion은 HWP→HWPX 개방형 전환과 PDF/A 변환을 한 번에 지원합니다.
