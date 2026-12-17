@@ -12,7 +12,7 @@ UPDATED = "2026-12-17"
 
 PRODUCTS = [
  dict(
-  slug="docu-check-i", detail="https://www.acns.co.kr/site/docu-checki-v30.html", name="Docu Check-i", ver="V3.0", ko="전자기록물 오류·손상 자동 검출 솔루션",
+  slug="docu-check-i", hl=("지원 포맷", "37종"), detail="https://www.acns.co.kr/site/docu-checki-v30.html", name="Docu Check-i", ver="V3.0", ko="전자기록물 오류·손상 자동 검출 솔루션",
   cat="전자기록물 품질검증", stage="생산·검증",
   definition="ACNS Docu Check-i는 파일을 열지 않고 37종 포맷의 전자기록물 오류·손상을 자동 검출하는 기록물 품질검증 솔루션입니다.",
   meta="파일을 열지 않고 37종 포맷의 전자기록물 오류·손상을 자동 검출. 클라우드 온나라 결재 단계 사전검증, 49개 기관 공동이용, GS인증 1등급.",
@@ -38,7 +38,7 @@ PRODUCTS = [
   kw="e-record-damage-check",
  ),
  dict(
-  slug="docu-conversion", detail="https://www.acns.co.kr/site/docu-conversion-v20.html", name="Docu Conversion", ver="V2.0 Enterprise", ko="인메모리 기반 고성능 PDF 변환 솔루션",
+  slug="docu-conversion", hl=("출력 형식", "5종"), detail="https://www.acns.co.kr/site/docu-conversion-v20.html", name="Docu Conversion", ver="V2.0 Enterprise", ko="인메모리 기반 고성능 PDF 변환 솔루션",
   cat="전자문서 변환", stage="변환",
   definition="ACNS Docu Conversion은 변환 엔진을 메모리에 상주시켜 한글·오피스 문서를 PDF/A 등으로 대량 변환하는 고성능 전자문서 변환 솔루션입니다.",
   meta="HWP·오피스 문서를 PDF·PDF/A·이미지로 대량 변환하고 HWP→HWPX 개방형 포맷 일괄 전환까지 지원. 인메모리 엔진, 웹 모니터링, GS인증 1등급.",
@@ -65,7 +65,7 @@ PRODUCTS = [
   kw="hwpx-pdfa-conversion",
  ),
  dict(
-  slug="docu-viewer", detail="https://www.acns.co.kr/site/docu-viewer-v20.html", name="Docu Viewer", ver="V2.0", ko="무설치 HTML5 실시간 스트리밍 문서뷰어",
+  slug="docu-viewer", hl=("첫 페이지 표시", "3초 이내(시험)"), detail="https://www.acns.co.kr/site/docu-viewer-v20.html", name="Docu Viewer", ver="V2.0", ko="무설치 HTML5 실시간 스트리밍 문서뷰어",
   cat="웹 문서뷰어", stage="열람·접근성",
   definition="ACNS Docu Viewer는 플러그인 설치 없이 PDF·이미지를 브라우저에서 페이지 단위로 스트리밍 열람하는 HTML5 문서뷰어입니다.",
   meta="ActiveX·플러그인 설치 없이 브라우저에서 PDF를 페이지 단위로 스트리밍 열람. 대용량 첫 페이지 3초 이내(시험), 동시접속 1,000명, 단말 잔존 최소화.",
@@ -92,7 +92,7 @@ PRODUCTS = [
   kw="no-install-web-viewer",
  ),
  dict(
-  slug="docu-braille", detail="https://www.acns.co.kr/site/docu-braille-v10.html", name="Docu Braille", ver="V1.0", ko="시각장애인 정보접근성 향상 전자점자 솔루션",
+  slug="docu-braille", hl=("점역 정확도", "평균 96%"), detail="https://www.acns.co.kr/site/docu-braille-v10.html", name="Docu Braille", ver="V1.0", ko="시각장애인 정보접근성 향상 전자점자 솔루션",
   cat="전자점자 · 정보접근성", stage="열람·접근성",
   definition="ACNS Docu Braille은 웹페이지와 첨부문서를 서버에서 자동 점역해 전자점자로 제공하는 정보접근성 솔루션입니다.",
   meta="웹페이지·첨부문서를 서버에서 자동 점역해 전자점자로 제공. 점자법 제12조의2 대응, 점역 정확도 평균 96%(1급 점역사 검증), 6개 은행 적용, GS인증 1등급.",
@@ -118,7 +118,7 @@ PRODUCTS = [
   kw="braille-obligation",
  ),
  dict(
-  slug="docu-ad", detail="https://www.acns.co.kr/site/docu-ad-v10.html", name="Docu AD", ver="V1.0", ko="전자문서 출력계층 개인정보보호 솔루션",
+  slug="docu-ad", hl=("개인정보 자동탐지", "18종"), detail="https://www.acns.co.kr/site/docu-ad-v10.html", name="Docu AD", ver="V1.0", ko="전자문서 출력계층 개인정보보호 솔루션",
   cat="개인정보 마스킹", stage="보호·발급",
   definition="ACNS Docu AD는 원본은 그대로 두고 화면·인쇄·파일 출력 시 권한별로 개인정보를 마스킹하는 출력계층 개인정보보호 솔루션입니다.",
   meta="원본 변경 없이 화면·인쇄·파일 출력 시 권한별 개인정보 동적 마스킹. 개인정보 18종 자동탐지, 등록특허 3종, GS인증 1등급, AI 답변 참조문서 보호.",
@@ -144,7 +144,7 @@ PRODUCTS = [
   kw="print-masking",
  ),
  dict(
-  slug="docu-filter", detail="https://www.acns.co.kr/site/docu-filter-v10.html", name="Docu Filter", ver="V1.0", ko="AI·RAG를 위한 전자문서 구조화 추출 솔루션",
+  slug="docu-filter", hl=("문서 형식별 전용 파서", "9종"), detail="https://www.acns.co.kr/site/docu-filter-v10.html", name="Docu Filter", ver="V1.0", ko="AI·RAG를 위한 전자문서 구조화 추출 솔루션",
   cat="RAG 문서 전처리", stage="추천·정제",
   definition="ACNS Docu Filter는 AI·RAG가 문서를 누락 없이 구조 그대로 읽도록 9종 전용 파서로 구조화 추출하는 엔진입니다.",
   meta="HWP·PDF·오피스 문서를 AI·RAG용으로 구조화 추출. 글상자·중첩표 누락 방지, 병합셀 표 구조 보존, 블록 ID 위치 근거 제공. 전용 파서 9종.",
@@ -171,7 +171,7 @@ PRODUCTS = [
   kw="rag-document-parsing",
  ),
  dict(
-  slug="docu-ai", detail=None, name="Docu AI", ver="V2.0", ko="업무정보 보안등급 자동 추천 AI",
+  slug="docu-ai", hl=("보안등급 자동 추천", "C · S · O"), detail=None, name="Docu AI", ver="V2.0", ko="업무정보 보안등급 자동 추천 AI",
   cat="업무정보 보안등급 자동 추천", stage="추천·정제",
   definition="ACNS Docu AI는 업무 맥락을 분석해 업무정보 보안등급(C/S/O)을 자동 추천하는 AI 솔루션입니다.",
   meta="업무정보 보안등급 자동 추천. 업무 맥락 분석으로 기밀(C)·민감(S)·공개(O) 등급을 추천하고 근거를 기록. N2SF 대응, 기관 내부 서버 설치형.",
@@ -197,7 +197,7 @@ PRODUCTS = [
   kw="n2sf-security-grade",
  ),
  dict(
-  slug="docu-r2", detail=None, name="Docu R2", ver="V1.0", ko="개인정보보호형 고속 대량 전자문서 생성·발급 솔루션",
+  slug="docu-r2", hl=("1,000쪽 PDF 생성", "1.5초(개발PC)"), detail=None, name="Docu R2", ver="V1.0", ko="개인정보보호형 고속 대량 전자문서 생성·발급 솔루션",
   cat="보안 전자문서 대량 발급", stage="보호·발급",
   definition="ACNS Docu R2는 대량 발급 문서의 보안필드만 암호화해 지정 열람처에서만 원본을 보여주는 개인정보보호형 전자문서 발급 솔루션입니다.",
   meta="고지서·증명서 등 대량 발급 PDF의 보안필드만 암호화. 일반 뷰어에서는 마스킹, 지정 열람처에서만 원본 복원. 특허 제10-2917379호, 1,000쪽 PDF 1.5초(개발PC 실측).",

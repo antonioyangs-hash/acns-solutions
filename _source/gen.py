@@ -67,6 +67,51 @@ footer{padding:32px 0;font-size:13px;color:var(--muted);font-weight:300}
 footer p{margin:4px 0}
 .updated{font-size:14px;color:var(--muted);font-weight:300;margin-top:16px}
 @media (max-width:640px){.hero h1{font-size:30px}.hero .sub{font-size:17px}h2{font-size:22px}header.site nav{display:none}th,td{padding:10px}}
+.pcards{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.pcard{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;transition:border-color .15s}
+.pcard:hover,.pcard:focus-within{border-color:var(--blue)}
+.pcard h3{font-weight:800;font-size:20px;margin:12px 0 4px;line-height:1.3}
+.pcard h3 a{color:var(--ink);text-decoration:none}
+.pcard h3 a::after{content:"";position:absolute;inset:0;border-radius:12px}
+.pcard h3 small{font-weight:500;font-size:14px;color:var(--muted)}
+.pcard .ko{margin:0 0 16px;color:var(--body);font-size:15px;line-height:1.5;flex:1}
+.chip{align-self:flex-start;display:inline-block;background:var(--tint);color:var(--deep);border:1px solid var(--bline);border-radius:999px;padding:2px 10px;font-size:13px}
+.chip.soft{margin-bottom:8px}
+.pm{margin:0 0 16px;padding:12px 0 0;border-top:1px solid var(--line)}
+.pm dt{font-size:13px;color:var(--muted);font-weight:300}
+.pm dd{margin:2px 0 0;font-weight:900;font-size:22px;overflow-wrap:anywhere;color:var(--navy);line-height:1.35}
+.pcard .links{position:relative;z-index:1;display:flex;gap:8px;margin:0}
+.pcard .links a{flex:1;text-align:center;padding:8px 0;border-radius:8px;font-size:14px;font-weight:800;text-decoration:none}
+.pcard .links .go{background:var(--blue);color:#fff}
+.pcard .links .ext{border:1px solid var(--line);color:var(--navy);background:#fff}
+.qgrid .card{display:flex;flex-direction:column}
+.qgrid .card h3 a{color:var(--ink);text-decoration:none}
+.qgrid .card:hover{border-color:var(--blue)}
+.fcards,.ccards,.lcards,.scards,.kcards{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:16px}
+.fcards{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.fcard,.ccard,.lcard,.scard,.kcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}
+.fcard .num{display:block;font-weight:900;font-size:22px;color:var(--blue);line-height:1}
+.fcard h3{font-weight:800;font-size:18px;color:var(--ink);margin:10px 0 8px}
+.fcard ul{margin:0;padding-left:18px}
+.fcard li{margin:4px 0;font-size:15px;line-height:1.5}
+.ccards{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.ccard p,.scard p{margin:10px 0 0;color:var(--ink);line-height:1.55}
+.lcards{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.lcard{display:flex;flex-direction:column;gap:6px;position:relative}
+.lcard:hover,.lcard:focus-within,.kcard:hover{border-color:var(--blue)}
+.lcard .lab,.kcard .lab{font-size:13px;color:var(--muted);font-weight:300}
+.lcard a{font-weight:800;color:var(--deep);text-decoration:none}
+.lcard a::after{content:"";position:absolute;inset:0;border-radius:12px}
+.scards{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));counter-reset:none}
+.scard{border-top:4px solid var(--blue)}
+.scard .num{font-weight:900;font-size:14px;color:var(--blue);letter-spacing:.04em}
+.kcards{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.kcard{display:flex;flex-direction:column}
+.kcard h3{font-weight:800;font-size:18px;color:var(--ink);margin:0 0 6px}
+.kcard .q{margin:0 0 16px;font-size:15px;line-height:1.5;flex:1}
+.kcard .ans{margin:0;padding:12px;border-radius:8px;background:var(--tint);border:1px solid var(--bline);display:flex;flex-direction:column}
+.kcard .ans strong{font-weight:900;font-size:18px;color:var(--navy);overflow-wrap:anywhere}
+@media (prefers-reduced-motion:reduce){.pcard{transition:none}}
 """
 
 def head(title, desc, url, ld, depth):
@@ -165,24 +210,23 @@ def product_page(p):
 
 <section aria-labelledby="h-feat"><div class="wrap">
 <h2 id="h-feat">주요 기능</h2>
-<table style="margin-top:20px"><caption>{E(full)} 주요 기능</caption><thead><tr><th scope="col" style="width:28%">기능</th><th scope="col">내용</th></tr></thead><tbody>
-{''.join(f'<tr><th scope="row">{E(a)}</th><td>{E(b)}</td></tr>' for a, b in p['features'])}
-</tbody></table>
+<ol class="fcards">{''.join(f'<li class="fcard"><span class="num" aria-hidden="true">{i+1:02d}</span><h3>{E(a)}</h3><ul>{"".join(f"<li>{E(x.strip())}</li>" for x in b.split("·") if False) or "".join(f"<li>{E(x.strip())}</li>" for x in b.split(" · "))}</ul></li>' for i, (a, b) in enumerate(p['features']))}</ol>
 </div></section>
 
 <section aria-labelledby="h-case"><div class="wrap">
 <h2 id="h-case">적용 사례</h2>
-<ul class="dot" style="margin-top:20px">{''.join(f'<li>{E(c)}</li>' for c in p['cases'])}</ul>
+<ul class="ccards">{''.join(f'<li class="ccard"><span class="chip">적용</span><p>{E(c)}</p></li>' for c in p['cases'])}</ul>
 </div></section>
 
 <section aria-labelledby="h-more"><div class="wrap">
 <h2 id="h-more">상세 자료</h2>
-<table style="margin-top:20px"><caption>ACNS 공식 홈페이지(acns.co.kr)로 이동</caption><thead><tr><th scope="col">자료</th><th scope="col">바로가기</th></tr></thead><tbody>
-<tr><th scope="row">{E(p['name'])} 제품 상세</th><td><a href="{detail_url(p)}">{detail_label(p)}</a></td></tr>
-<tr><th scope="row">제품 브로슈어</th><td><a href="{BROCHURE}">브로슈어 보기</a></td></tr>
-<tr><th scope="row">업무 가이드</th><td><a href="../keywords/{k['slug']}.html">{E(k['title'])}</a></td></tr>
-<tr><th scope="row">도입 상담</th><td><a href="{CONTACT}">도입 문의하기</a></td></tr>
-</tbody></table>
+<p class="lead">ACNS 공식 홈페이지(acns.co.kr) 연결</p>
+<ul class="lcards">
+<li class="lcard"><span class="lab">제품 상세</span><a href="{detail_url(p)}">{detail_label(p)}</a></li>
+<li class="lcard"><span class="lab">제품 브로슈어</span><a href="{BROCHURE}">브로슈어 보기</a></li>
+<li class="lcard"><span class="lab">업무 가이드</span><a href="../keywords/{k['slug']}.html">{E(k['title'])}</a></li>
+<li class="lcard"><span class="lab">도입 상담</span><a href="{CONTACT}">도입 문의하기</a></li>
+</ul>
 </div></section>
 
 <section aria-labelledby="h-faq"><div class="wrap">
@@ -227,19 +271,17 @@ def keyword_page(k):
 
 <section aria-labelledby="h-why"><div class="wrap">
 <h2 id="h-why">왜 지금 필요한가</h2>
-<ul class="dot" style="margin-top:20px">{''.join(f'<li>{E(w)}</li>' for w in k['why'])}</ul>
+<ul class="ccards">{''.join(f'<li class="ccard"><span class="chip">배경</span><p>{E(w)}</p></li>' for w in k['why'])}</ul>
 </div></section>
 
 <section aria-labelledby="h-steps"><div class="wrap">
 <h2 id="h-steps">추진 절차</h2>
-<ol class="steps" style="margin-top:20px">{''.join(f'<li>{E(t)}</li>' for t in k['steps'])}</ol>
+<ol class="scards">{''.join(f'<li class="scard"><span class="num">STEP {i+1}</span><p>{E(t)}</p></li>' for i, t in enumerate(k['steps']))}</ol>
 </div></section>
 
 <section aria-labelledby="h-crit"><div class="wrap">
 <h2 id="h-crit">솔루션 선택 기준</h2>
-<table style="margin-top:20px"><caption>선택 기준별 확인 사항과 ACNS {E(p['name'])} 충족 여부</caption><thead><tr><th scope="col">선택 기준</th><th scope="col">확인 사항</th><th scope="col">ACNS {E(p['name'])}</th></tr></thead><tbody>
-{''.join(f'<tr><th scope="row">{E(a)}</th><td>{E(b)}</td><td>{E(c)}</td></tr>' for a, b, c in k['criteria'])}
-</tbody></table>
+<ul class="kcards">{''.join(f'<li class="kcard"><h3>{E(a)}</h3><p class="q">{E(b)}</p><p class="ans"><span class="lab">ACNS {E(p["name"])}</span><strong>{E(c)}</strong></p></li>' for a, b, c in k['criteria'])}</ul>
 <p class="updated">기준: ACNS 제품소개서(2026.12.) · 최종 업데이트 {UPDATED}</p>
 </div></section>
 
@@ -266,6 +308,7 @@ def index_page():
         {"@type": "ItemList", "name": "ACNS Trust Suite", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": f"ACNS {p['name']}", "url": f"{BASE}/products/{p['slug']}.html", "description": p["definition"]} for i, p in enumerate(PRODUCTS)]}]}
     stages = ["생산·검증", "변환", "추천·정제", "보호·발급", "열람·접근성"]
     s = head(title, desc, url, ld, 0)
+    cards = "".join(f'''<li class="pcard"><span class="chip">{E(p["stage"])}</span><h3><a href="products/{p["slug"]}.html">{E(p["name"])} <small>{E(p["ver"])}</small></a></h3><p class="ko">{E(p["ko"])}</p><dl class="pm"><dt>{E(p["hl"][0])}</dt><dd>{E(p["hl"][1])}</dd></dl><p class="links"><a class="go" href="products/{p["slug"]}.html" aria-label="{E(p["name"])} 제품 요약">제품 요약</a><a class="ext" href="{detail_url(p)}" aria-label="{E(p["name"])} 상세 자료(ACNS 홈페이지)">{"상세 자료" if p.get("detail") else "라인업"}</a></p></li>''' for p in sorted(PRODUCTS, key=lambda x: stages.index(x["stage"])))
     rows = "".join(f'<tr><th scope="row"><a href="products/{p["slug"]}.html">{E(p["name"])}</a></th><td>{E(p["ko"])}</td><td>{E(p["stage"])}</td><td>{E(p["metrics"][0][0])} {E(p["metrics"][0][1])}</td><td><a href="{detail_url(p)}">{"acns.co.kr" if p.get("detail") else "라인업"}</a></td></tr>' for p in PRODUCTS)
     s += f"""<main id="main">
 <div class="hero"><div class="wrap">
@@ -277,12 +320,13 @@ def index_page():
 
 <section aria-labelledby="h-list"><div class="wrap">
 <h2 id="h-list">솔루션 8종</h2>
-<table style="margin-top:20px"><caption>ACNS 솔루션 목록 · 문서 처리 단계: {' → '.join(stages)}</caption><thead><tr><th scope="col">제품</th><th scope="col">한 줄 정의</th><th scope="col">처리 단계</th><th scope="col">대표 수치</th><th scope="col">상세 자료</th></tr></thead><tbody>{rows}</tbody></table>
+<p class="lead">문서 처리 단계: {' → '.join(stages)}</p>
+<ul class="pcards">{cards}</ul>
 </div></section>
 
 <section id="questions" aria-labelledby="h-q"><div class="wrap">
 <h2 id="h-q">업무별로 찾기</h2>
-<div class="grid" style="margin-top:20px">{''.join(f'<div class="card"><h3><a href="keywords/{k["slug"]}.html">{E(k["title"])}</a></h3><p>{E(k["q"])}</p></div>' for k in KEYWORDS)}</div>
+<div class="grid qgrid" style="margin-top:20px">{''.join(f'<div class="card"><span class="chip soft">업무 가이드</span><h3><a href="keywords/{k["slug"]}.html">{E(k["title"])}</a></h3><p>{E(k["q"])}</p></div>' for k in KEYWORDS)}</div>
 </div></section>
 {cta('ACNS 솔루션')}
 </main>
