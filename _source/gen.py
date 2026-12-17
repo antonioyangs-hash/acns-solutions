@@ -111,6 +111,10 @@ footer p{margin:4px 0}
 .kcard .q{margin:0 0 16px;font-size:15px;line-height:1.5;flex:1}
 .kcard .ans{margin:0;padding:12px;border-radius:8px;background:var(--tint);border:1px solid var(--bline);display:flex;flex-direction:column}
 .kcard .ans strong{font-weight:900;font-size:18px;color:var(--navy);overflow-wrap:anywhere}
+.tl{margin:0 0 16px;padding-left:18px;font-size:14px;line-height:1.5}
+.tl li{margin:3px 0}
+.pcard:has(.tl) .ko{flex:0}
+.pcards .tl{flex:1}
 @media (prefers-reduced-motion:reduce){.pcard{transition:none}}
 """
 
@@ -142,7 +146,7 @@ def head(title, desc, url, ld, depth):
 <a class="skip" href="#main">본문 바로가기</a>
 <header class="site"><div class="wrap">
 <a href="{pre}index.html"><img src="{pre}assets/logo-horizontal-kr.png" alt="에이씨엔에스(ACNS)" width="166" height="28"></a>
-<nav aria-label="주요 메뉴"><a href="{pre}index.html">솔루션 전체</a><a href="{pre}index.html#questions">자주 찾는 질문</a><a href="{HOME}">ACNS 홈페이지</a><a href="{CONTACT}">도입 문의</a></nav>
+<nav aria-label="주요 메뉴"><a href="{pre}index.html">솔루션 전체</a><a href="{pre}index.html#topics">이슈 키워드</a><a href="{pre}index.html#questions">업무 가이드</a><a href="{HOME}">ACNS 홈페이지</a><a href="{CONTACT}">도입 문의</a></nav>
 </div></header>
 """
 
@@ -236,7 +240,7 @@ def product_page(p):
 
 <section aria-labelledby="h-rel"><div class="wrap">
 <h2 id="h-rel">함께 찾는 주제</h2>
-<ul class="chips" style="margin-top:20px"><li><a href="../keywords/{k['slug']}.html">{E(k['title'])}</a></li>{''.join(f'<li><span>{E(w)}</span></li>' for w in k['kws'])}</ul>
+<ul class="chips" style="margin-top:20px">{''.join(f'<li><a href="../topics/{t["slug"]}.html">#{E(t["kw"])}</a></li>' for t in topics_for(p['slug']))}<li><a href="../keywords/{k['slug']}.html">{E(k['title'])}</a></li>{''.join(f'<li><span>{E(w)}</span></li>' for w in k['kws'])}</ul>
 <p class="updated">ACNS Trust Suite 다른 제품: {' · '.join(f'<a href="{o["slug"]}.html">{E(o["name"])}</a>' for o in PRODUCTS if o is not p)}</p>
 </div></section>
 {cta(p['name'])}
@@ -300,6 +304,56 @@ def keyword_page(k):
 """
     return s + foot()
 
+def topics_for(slug):
+    return [t for t in TOPICS if any(i[0] == slug for i in t["items"])]
+
+def topic_page(t):
+    url = f"{BASE}/topics/{t['slug']}.html"
+    title = f"{t['title']} | ACNS"
+    desc = t["lead"][:150]
+    ld = {"@context": "https://schema.org", "@graph": [ORG,
+        {"@type": "CollectionPage", "name": t["title"], "description": t["lead"], "inLanguage": "ko", "dateModified": UPDATED, "keywords": ", ".join(t["alt"]), "publisher": {"@id": HOME + "/#org"},
+         "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": f"ACNS {P[s]['name']}", "url": f"{BASE}/products/{s}.html", "description": d} for i, (s, r, d) in enumerate(t["items"])]}},
+        faq_ld(t["faq"]),
+        crumbs_ld([("ACNS 솔루션", f"{BASE}/index.html"), (t["title"], url)])]}
+    s = head(title, desc, url, ld, 1)
+    cards = "".join(f'''<li class="pcard"><span class="chip">{E(r)}</span><h3><a href="../products/{s}.html">{E(P[s]["name"])} <small>{E(P[s]["ver"])}</small></a></h3><p class="ko">{E(P[s]["ko"])}</p><ul class="tl">{"".join(f"<li>{E(x)}</li>" for x in d.split(" · "))}</ul><p class="links"><a class="go" href="../products/{s}.html" aria-label="{E(P[s]["name"])} 제품 요약">제품 요약</a><a class="ext" href="{detail_url(P[s])}" aria-label="{E(P[s]["name"])} 상세 자료">{"상세 자료" if P[s].get("detail") else "라인업"}</a></p></li>''' for s, r, d in t["items"])
+    guides = "".join(f'<li><a href="../keywords/{P[s]["kw"]}.html">{E(K[P[s]["kw"]]["title"])}</a></li>' for s, r, d in t["items"])
+    s += f"""<main id="main">
+<div class="wrap crumb"><a href="../index.html">ACNS 솔루션</a> › {E(t['title'])}</div>
+<div class="hero"><div class="wrap">
+<span class="tag">이슈 키워드 · {E(t['kw'])}</span>
+<h1>{E(t['title'])}</h1>
+<p class="def">{E(t['lead'])}</p>
+<a class="btn pri" href="{CONTACT}">도입 문의하기</a>
+</div></div>
+
+<section aria-labelledby="h-basis"><div class="wrap">
+<h2 id="h-basis">배경</h2>
+<p class="answer" style="margin-top:20px">{E(t['basis'])}</p>
+</div></section>
+
+<section aria-labelledby="h-map"><div class="wrap">
+<h2 id="h-map">{E(t['kw'])} 대응 ACNS 솔루션 {len(t['items'])}종</h2>
+<ul class="pcards">{cards}</ul>
+</div></section>
+
+<section aria-labelledby="h-guide"><div class="wrap">
+<h2 id="h-guide">관련 업무 가이드</h2>
+<ul class="chips" style="margin-top:20px">{guides}</ul>
+</div></section>
+
+<section aria-labelledby="h-faq"><div class="wrap">
+<h2 id="h-faq">자주 묻는 질문</h2>
+<div style="margin-top:20px">{faq_html(t['faq'])}</div>
+<ul class="chips" style="margin-top:20px">{''.join(f'<li><span>{E(w)}</span></li>' for w in t['alt'])}</ul>
+<p class="updated">기준: ACNS 제품소개서(2026.12.) · 최종 업데이트 {UPDATED}</p>
+</div></section>
+{cta('ACNS 솔루션')}
+</main>
+"""
+    return s + foot()
+
 def index_page():
     url = f"{BASE}/index.html"
     title = "ACNS 전자문서 솔루션 | 공공기관·금융기관 전자문서 검증·변환·열람·보호·접근성"
@@ -324,6 +378,11 @@ def index_page():
 <ul class="pcards">{cards}</ul>
 </div></section>
 
+<section id="topics" aria-labelledby="h-t"><div class="wrap">
+<h2 id="h-t">이슈 키워드로 찾기</h2>
+<div class="grid qgrid" style="margin-top:20px">{''.join(f'<div class="card"><span class="chip soft">{E(t["kw"])}</span><h3><a href="topics/{t["slug"]}.html">{E(t["title"])}</a></h3><p>{" · ".join(E(P[s]["name"]) for s, r, d in t["items"])}</p></div>' for t in TOPICS)}</div>
+</div></section>
+
 <section id="questions" aria-labelledby="h-q"><div class="wrap">
 <h2 id="h-q">업무별로 찾기</h2>
 <div class="grid qgrid" style="margin-top:20px">{''.join(f'<div class="card"><span class="chip soft">업무 가이드</span><h3><a href="keywords/{k["slug"]}.html">{E(k["title"])}</a></h3><p>{E(k["q"])}</p></div>' for k in KEYWORDS)}</div>
@@ -339,13 +398,16 @@ def llms():
          f"- 홈페이지: {HOME}", f"- 문의: {EMAIL}", f"- 유튜브: {YOUTUBE}", "", "## 제품"]
     for p in PRODUCTS:
         L.append(f"- [ACNS {p['name']} {p['ver']}]({BASE}/products/{p['slug']}.html): {p['definition']}")
+    L += ["", "## 이슈 키워드별 솔루션"]
+    for t in TOPICS:
+        L.append(f"- [{t['title']}]({BASE}/topics/{t['slug']}.html): {t['lead']} 해당 제품: " + ", ".join(f"ACNS {P[s]['name']}({r})" for s, r, d in t["items"]))
     L += ["", "## 업무 가이드"]
     for k in KEYWORDS:
         L.append(f"- [{k['title']}]({BASE}/keywords/{k['slug']}.html): {k['answer']}")
     return "\n".join(L) + "\n"
 
 def sitemap():
-    urls = [f"{BASE}/index.html"] + [f"{BASE}/products/{p['slug']}.html" for p in PRODUCTS] + [f"{BASE}/keywords/{k['slug']}.html" for k in KEYWORDS]
+    urls = [f"{BASE}/index.html"] + [f"{BASE}/products/{p['slug']}.html" for p in PRODUCTS] + [f"{BASE}/keywords/{k['slug']}.html" for k in KEYWORDS] + [f"{BASE}/topics/{t['slug']}.html" for t in TOPICS]
     body = "".join(f"<url><loc>{u}</loc><lastmod>{UPDATED}</lastmod></url>\n" for u in urls)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}</urlset>\n'
 
@@ -359,6 +421,7 @@ w("assets/style.css", CSS.strip() + "\n")
 w("index.html", index_page())
 for p in PRODUCTS: w(f"products/{p['slug']}.html", product_page(p))
 for k in KEYWORDS: w(f"keywords/{k['slug']}.html", keyword_page(k))
+for t in TOPICS: w(f"topics/{t['slug']}.html", topic_page(t))
 w("llms.txt", llms())
 w(".nojekyll", "")
 w("sitemap.xml", sitemap())
