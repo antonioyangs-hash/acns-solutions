@@ -79,7 +79,8 @@
   }
 
   async function timingFor(clip, part) {
-    const sp = await speech(clip), segs = sp.segs, dur = Math.min(sp.dur, part.max || 10);
+    const sp = await speech(clip), off = part.offset || 0, dur = Math.min(sp.dur - off, part.max || 10);
+    const segs = sp.segs.filter(s => s[1] > off + 0.05 && s[0] < off + dur).map(s => [Math.max(0, s[0] - off), s[1] - off]);
     let qEnd = 0, qStart = 0;
     if (part.q) {
       qStart = segs[0] ? segs[0][0] : 0.2; qEnd = segs.length ? segs[0][1] : 2;
@@ -138,6 +139,7 @@
     g.gain.linearRampToValueAtTime(0.16, n + starts[T.length - 1] + 0.3);
     g.gain.setValueAtTime(0.16, n + clipTotal - 0.2); g.gain.linearRampToValueAtTime(0.55, n + clipTotal + 0.2);
     g.gain.setValueAtTime(0.55, n + total - 0.6); g.gain.linearRampToValueAtTime(0, n + total);
+    for (let i = 0; i < vids.length; i++) { vids[i].currentTime = ep.parts[i].offset || 0; await new Promise(r => vids[i].onseeked = r); }
     rec.start(250); bg.start(); await vids[0].play();
     const t0 = performance.now(); let cur = 0;
     await new Promise(res => {
@@ -145,7 +147,7 @@
         const t = (performance.now() - t0) / 1000;
         let k = 0; while (k < T.length - 1 && t >= starts[k + 1]) k++;
         if (t >= clipTotal) { vids.forEach(v => v.pause()); }
-        else if (k !== cur) { vids[cur].pause(); cur = k; vids[k].currentTime = 0; vids[k].play(); }
+        else if (k !== cur) { vids[cur].pause(); cur = k; vids[k].play(); }
         frame(t); if (t < total) requestAnimationFrame(tick); else res();
       };
       requestAnimationFrame(tick);
