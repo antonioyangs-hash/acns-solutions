@@ -41,19 +41,17 @@
 
 <section aria-labelledby="h-why"><div class="wrap">
 <h2 id="h-why">왜 지금 필요한가</h2>
-<ul class="dot" style="margin-top:20px"><li>문서 파싱 오류는 RAG 전 단계로 전파(해외 연구 다수)</li><li>공공 AI 전환 · 중앙부처 「온AI」 확산 계획</li><li>공공문서 특유의 HWP 중첩표·병합셀</li></ul>
+<ul class="ccards"><li class="ccard"><span class="chip">배경</span><p>문서 파싱 오류는 RAG 전 단계로 전파(해외 연구 다수)</p></li><li class="ccard"><span class="chip">배경</span><p>공공 AI 전환 · 중앙부처 「온AI」 확산 계획</p></li><li class="ccard"><span class="chip">배경</span><p>공공문서 특유의 HWP 중첩표·병합셀</p></li></ul>
 </div></section>
 
 <section aria-labelledby="h-steps"><div class="wrap">
 <h2 id="h-steps">추진 절차</h2>
-<ol class="steps" style="margin-top:20px"><li>대상 문서 형식 분포 파악(HWP·PDF·오피스)</li><li>형식별 전용 파서로 구조화 추출</li><li>표는 병합 구조 보존 + 행별 문장 변환</li><li>블록 ID로 답변 근거 위치 연결</li></ol>
+<ol class="scards"><li class="scard"><span class="num">STEP 1</span><p>대상 문서 형식 분포 파악(HWP·PDF·오피스)</p></li><li class="scard"><span class="num">STEP 2</span><p>형식별 전용 파서로 구조화 추출</p></li><li class="scard"><span class="num">STEP 3</span><p>표는 병합 구조 보존 + 행별 문장 변환</p></li><li class="scard"><span class="num">STEP 4</span><p>블록 ID로 답변 근거 위치 연결</p></li></ol>
 </div></section>
 
 <section aria-labelledby="h-crit"><div class="wrap">
 <h2 id="h-crit">솔루션 선택 기준</h2>
-<table style="margin-top:20px"><caption>선택 기준별 확인 사항과 ACNS Docu Filter 충족 여부</caption><thead><tr><th scope="col">선택 기준</th><th scope="col">확인 사항</th><th scope="col">ACNS Docu Filter</th></tr></thead><tbody>
-<tr><th scope="row">형식별 전용 파서</th><td>HWP·HWPX 직접 해석</td><td>9종</td></tr><tr><th scope="row">누락 방지</th><td>글상자·중첩표</td><td>지원</td></tr><tr><th scope="row">표 구조 보존</th><td>병합셀·PDF 괘선 표</td><td>지원</td></tr><tr><th scope="row">위치 근거</th><td>블록 ID·페이지·셀</td><td>지원</td></tr><tr><th scope="row">출력</th><td>RAG 친화 형식</td><td>JSON·HTML·Markdown·Text</td></tr>
-</tbody></table>
+<ul class="kcards"><li class="kcard"><h3>형식별 전용 파서</h3><p class="q">HWP·HWPX 직접 해석</p><p class="ans"><span class="lab">ACNS Docu Filter</span><strong>9종</strong></p></li><li class="kcard"><h3>누락 방지</h3><p class="q">글상자·중첩표</p><p class="ans"><span class="lab">ACNS Docu Filter</span><strong>지원</strong></p></li><li class="kcard"><h3>표 구조 보존</h3><p class="q">병합셀·PDF 괘선 표</p><p class="ans"><span class="lab">ACNS Docu Filter</span><strong>지원</strong></p></li><li class="kcard"><h3>위치 근거</h3><p class="q">블록 ID·페이지·셀</p><p class="ans"><span class="lab">ACNS Docu Filter</span><strong>지원</strong></p></li><li class="kcard"><h3>출력</h3><p class="q">RAG 친화 형식</p><p class="ans"><span class="lab">ACNS Docu Filter</span><strong>JSON·HTML·Markdown·Text</strong></p></li></ul>
 <p class="updated">기준: ACNS 제품소개서(2026.12.) · 최종 업데이트 2026-12-17</p>
 </div></section>
 

@@ -76,4 +76,28 @@ footer p{margin:4px 0}
 .qgrid .card{display:flex;flex-direction:column}
 .qgrid .card h3 a{color:var(--ink);text-decoration:none}
 .qgrid .card:hover{border-color:var(--blue)}
+.fcards,.ccards,.lcards,.scards,.kcards{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:16px}
+.fcards{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.fcard,.ccard,.lcard,.scard,.kcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}
+.fcard .num{display:block;font-weight:900;font-size:22px;color:var(--blue);line-height:1}
+.fcard h3{font-weight:800;font-size:18px;color:var(--ink);margin:10px 0 8px}
+.fcard ul{margin:0;padding-left:18px}
+.fcard li{margin:4px 0;font-size:15px;line-height:1.5}
+.ccards{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.ccard p,.scard p{margin:10px 0 0;color:var(--ink);line-height:1.55}
+.lcards{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.lcard{display:flex;flex-direction:column;gap:6px;position:relative}
+.lcard:hover,.lcard:focus-within,.kcard:hover{border-color:var(--blue)}
+.lcard .lab,.kcard .lab{font-size:13px;color:var(--muted);font-weight:300}
+.lcard a{font-weight:800;color:var(--deep);text-decoration:none}
+.lcard a::after{content:"";position:absolute;inset:0;border-radius:12px}
+.scards{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));counter-reset:none}
+.scard{border-top:4px solid var(--blue)}
+.scard .num{font-weight:900;font-size:14px;color:var(--blue);letter-spacing:.04em}
+.kcards{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.kcard{display:flex;flex-direction:column}
+.kcard h3{font-weight:800;font-size:18px;color:var(--ink);margin:0 0 6px}
+.kcard .q{margin:0 0 16px;font-size:15px;line-height:1.5;flex:1}
+.kcard .ans{margin:0;padding:12px;border-radius:8px;background:var(--tint);border:1px solid var(--bline);display:flex;flex-direction:column}
+.kcard .ans strong{font-weight:900;font-size:18px;color:var(--navy);overflow-wrap:anywhere}
 @media (prefers-reduced-motion:reduce){.pcard{transition:none}}
