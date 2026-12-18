@@ -130,6 +130,7 @@ def head(title, desc, url, ld, depth):
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{url}">
+<link rel="alternate" type="application/rss+xml" title="ACNS 전자문서 솔루션" href="{BASE}/rss.xml">
 <meta name="robots" content="index,follow,max-snippet:-1">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="(주)에이씨엔에스(ACNS)">
@@ -427,3 +428,30 @@ w(".nojekyll", "")
 w("sitemap.xml", sitemap())
 w("robots.txt", f"User-agent: *\nAllow: /\n\n# AI 검색·답변 크롤러 허용\nUser-agent: GPTBot\nAllow: /\nUser-agent: OAI-SearchBot\nAllow: /\nUser-agent: ChatGPT-User\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: Claude-SearchBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: Google-Extended\nAllow: /\nUser-agent: Yeti\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
 print("ok")
+
+def rss():
+    from email.utils import format_datetime
+    from datetime import datetime, timezone
+    d = format_datetime(datetime.fromisoformat(UPDATED + "T09:00:00+09:00"))
+    items = []
+    for p in PRODUCTS:
+        items.append((f"ACNS {p['name']} {p['ver']} · {p['ko']}", f"{BASE}/products/{p['slug']}.html", p["definition"]))
+    for t in TOPICS:
+        items.append((t["title"], f"{BASE}/topics/{t['slug']}.html", t["lead"]))
+    for k in KEYWORDS:
+        items.append((k["title"], f"{BASE}/keywords/{k['slug']}.html", k["answer"]))
+    body = "".join(f"<item><title>{E(a)}</title><link>{b}</link><guid>{b}</guid><description>{E(c)}</description><pubDate>{d}</pubDate></item>\n" for a, b, c in items)
+    return f'''<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>ACNS 전자문서 솔루션</title>
+<link>{BASE}/</link>
+<atom:link href="{BASE}/rss.xml" rel="self" type="application/rss+xml"/>
+<description>(주)에이씨엔에스(ACNS) 전자문서 솔루션 8종, 이슈 키워드, 업무 가이드</description>
+<language>ko</language>
+<lastBuildDate>{d}</lastBuildDate>
+{body}</channel>
+</rss>
+'''
+
+w("rss.xml", rss())
