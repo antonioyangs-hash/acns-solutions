@@ -47,5 +47,12 @@
   "t": "결재는 끝났는데 첨부파일이 묵비권? 주무관의 기록물 점검 #Shorts",
   "desc": "전자기록물 오류·손상 자동 검출: 결재 시 또는 결재 완료 후 이관 전 검사(기관 정책에 따라 선택), 37종 포맷 오류·손상 검사\n👉 키워드 가이드: https://antonioyangs-hash.github.io/acns-solutions/topics/security.html?utm_source=youtube&utm_medium=shorts&utm_campaign=2026w53_ep06\n👉 제품 상세: https://www.acns.co.kr/site/docu-checki-v30.html?utm_source=youtube&utm_medium=shorts&utm_campaign=2026w53_ep06\n\nAI 동물 인터뷰 | Docu Check-i\n도입 문의: https://www.acns.co.kr/support.html?type=sales\n#기록물관리 #전자결재 #공무원",
   "tags": "보안,전자기록물,첨부파일,전자결재,기록물이관,오류검사,손상검사,공무원,DocuCheck-i,ACNS"
+ },
+ {
+  "key": "EP07",
+  "d": "미정",
+  "t": "최신 데이터도 찾는 AI가 우리 문서는 못 읽는다? HWP 앞에서 침묵한 AI #Shorts",
+  "desc": "AI 활용용 입력 문서 표준화: HWP → HWPX 등 개방형 포맷 변환, RAG 시스템 연계\n👉 키워드 가이드: https://antonioyangs-hash.github.io/acns-solutions/topics/security.html?utm_source=youtube&utm_medium=shorts&utm_campaign=2026w53_ep07\n👉 제품 상세: https://www.acns.co.kr/site/docu-conversion-v20.html?utm_source=youtube&utm_medium=shorts&utm_campaign=2026w53_ep07\n\nAI 동물 인터뷰 | Docu Conversion\n도입 문의: https://www.acns.co.kr/support.html?type=sales\n#RAG #HWPX #공무원",
+  "tags": "AI,RAG,HWPX,HWP변환,문서변환,생성형AI,공무원,DocuConversion,ACNS"
  }
 ]
