@@ -132,6 +132,7 @@
       captionBox(x, P.hook || ep.hook, 150, 66, k > 0 ? C.blue : C.navy, '#FFFFFF', C.yel);
       if (P.q && lt >= tm.qStart - 0.1 && lt < tm.qEnd + 0.15) captionBox(x, [P.q], P.subY || 1440, 56, 'rgba(0,0,0,0.82)', C.yel, C.yel);
       tm.aTimes.forEach(([s0, e0], i) => { if (lt >= s0 - 0.05 && lt < e0) captionBox(x, P.a[i].split('\n'), P.subY || 1440, 60, 'rgba(0,0,0,0.82)', '#FFFFFF', C.yel); });
+      (P.labels || []).forEach(L => { if (lt >= L.s && lt < L.e) captionBox(x, [L.t], L.y || 900, L.size || 52, L.bg || '#FFFFFF', L.fg || '#111111', C.yel); });
       x.fillStyle = 'rgba(255,255,255,0.85)'; x.font = '700 28px Pretendard'; x.textAlign = 'right'; x.fillText('AI 생성 영상', W - 40, 70); x.textAlign = 'center';
     }
     frame(0);
