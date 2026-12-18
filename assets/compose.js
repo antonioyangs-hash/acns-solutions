@@ -127,6 +127,7 @@
       const lt = t - starts[k], v = vids[k], P = ep.parts[k], tm = T[k];
       const vw = v.videoWidth, vh = v.videoHeight, s = Math.max(W / vw, H / vh) * (P.zoom || 1), ay = P.anchorY ?? 0.5;
       x.drawImage(v, (W - vw * s) / 2, (H - vh * s) * ay, vw * s, vh * s);
+      (P.masks || []).forEach(M => { if (lt >= (M.s ?? 0) && lt < (M.e ?? 99)) { x.save(); x.beginPath(); M.poly.forEach(([px, py], i) => { const X = (W - vw * s) / 2 + px * vw * s, Y = (H - vh * s) * ay + py * vh * s; i ? x.lineTo(X, Y) : x.moveTo(X, Y); }); x.closePath(); x.clip(); x.filter = `blur(${M.blur || 36}px)`; x.drawImage(v, (W - vw * s) / 2, (H - vh * s) * ay, vw * s, vh * s); x.filter = 'none'; x.fillStyle = M.tint || 'rgba(10,20,40,0.45)'; x.fill(); x.restore(); } });
       if (k > 0 && lt < 0.12) { x.fillStyle = `rgba(255,255,255,${1 - lt / 0.12})`; x.fillRect(0, 0, W, H); }
       if (P.tag) drawTag(x, P.tag, ep.end.product);
       captionBox(x, P.hook || ep.hook, 150, 66, k > 0 ? C.blue : C.navy, '#FFFFFF', C.yel);
