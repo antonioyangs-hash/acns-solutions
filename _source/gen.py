@@ -116,16 +116,19 @@ footer p{margin:4px 0}
 .pcard:has(.tl) .ko{flex:0}
 .pcards .tl{flex:1}
 @media (prefers-reduced-motion:reduce){.pcard{transition:none}}
+.video{position:relative;margin-top:20px;aspect-ratio:16/9;max-width:880px;border-radius:12px;overflow:hidden;background:#0b1b3a}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 """
 
-def head(title, desc, url, ld, depth):
+def head(title, desc, url, ld, depth, video=False):
     pre = "../" * depth
+    frame = "https://www.youtube-nocookie.com" if video else "'none'"
     return f"""<!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src {frame}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
@@ -184,6 +187,19 @@ def cta(name):
 <a class="btn pri" href="{CONTACT}">도입 문의하기</a><a class="btn sec" href="{HOME}" style="border:1px solid var(--line)">ACNS 홈페이지</a><a class="btn sec" href="{YOUTUBE}" style="border:1px solid var(--line)">영상으로 보기</a>
 </div></section>"""
 
+def video_ld(p, page_url):
+    v = VIDEOS[p["slug"]]
+    return {"@type": "VideoObject", "name": v["title"], "description": p["definition"], "thumbnailUrl": f"https://i.ytimg.com/vi/{v['long']}/hqdefault.jpg", "uploadDate": VIDEO_DATE, "embedUrl": f"https://www.youtube-nocookie.com/embed/{v['long']}", "url": f"https://www.youtube.com/watch?v={v['long']}", "inLanguage": "ko", "publisher": {"@id": HOME + "/#org"}, "isPartOf": {"@id": page_url}}
+
+def video_html(p, hid="h-video"):
+    v = VIDEOS[p["slug"]]
+    return f"""<section aria-labelledby="{hid}"><div class="wrap">
+<h2 id="{hid}">영상으로 보기</h2>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{v['long']}?rel=0" title="{E(v['title'])}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-presentation allow-popups"></iframe></div>
+<p class="updated"><a href="https://www.youtube.com/watch?v={v['long']}">유튜브에서 보기</a> · <a href="https://www.youtube.com/shorts/{v['short']}">1분 쇼츠로 보기</a> · <a href="{YOUTUBE}">ACNS 유튜브 채널</a></p>
+</div></section>
+"""
+
 def product_page(p):
     url = f"{BASE}/products/{p['slug']}.html"
     k = K[p["kw"]]
@@ -192,8 +208,8 @@ def product_page(p):
     ld = {"@context": "https://schema.org", "@graph": [ORG,
         {"@type": "SoftwareApplication", "name": f"ACNS {p['name']}", "alternateName": [p["name"], p["ko"]], "softwareVersion": p["ver"], "applicationCategory": "BusinessApplication", "applicationSubCategory": p["cat"], "operatingSystem": "Server", "description": p["definition"], "url": url, "sameAs": [detail_url(p)] if p.get("detail") else [], "publisher": {"@id": HOME + "/#org"}, "audience": {"@type": "Audience", "audienceType": "정부부처, 공공기관, 금융기관"}, "featureList": [f"{a}: {b}" for a, b in p["features"]]},
         faq_ld(p["faq"]),
-        crumbs_ld([("ACNS 솔루션", f"{BASE}/index.html"), (p["name"], url)])]}
-    s = head(title, p["meta"], url, ld, 1)
+        crumbs_ld([("ACNS 솔루션", f"{BASE}/index.html"), (p["name"], url)]), video_ld(p, url)]}
+    s = head(title, p["meta"], url, ld, 1, video=True)
     s += f"""<main id="main">
 <div class="wrap crumb"><a href="../index.html">ACNS 솔루션</a> › {E(p['name'])}</div>
 <div class="hero"><div class="wrap">
@@ -204,6 +220,7 @@ def product_page(p):
 <a class="btn pri" href="{detail_url(p)}">{detail_label(p)}</a><a class="btn sec" href="{CONTACT}">도입 문의하기</a>
 </div></div>
 
+{video_html(p)}
 <section aria-labelledby="h-metrics"><div class="wrap">
 <h2 id="h-metrics">핵심 수치·인증</h2>
 <dl class="metrics" style="margin-top:20px">{''.join(f'<div class="metric"><dt>{E(a)}</dt><dd>{E(b)}</dd></div>' for a, b in p['metrics'])}</dl>
@@ -261,8 +278,8 @@ def keyword_page(k):
         {"@type": "Article", "headline": k["title"], "description": k["answer"], "inLanguage": "ko", "dateModified": UPDATED, "author": {"@id": HOME + "/#org"}, "publisher": {"@id": HOME + "/#org"}, "about": {"@type": "SoftwareApplication", "name": f"ACNS {p['name']}", "url": f"{BASE}/products/{p['slug']}.html"}, "keywords": ", ".join(k["kws"])},
         {"@type": "HowTo", "name": k["title"], "step": [{"@type": "HowToStep", "position": i + 1, "text": t} for i, t in enumerate(k["steps"])]},
         faq_ld(faq),
-        crumbs_ld([("ACNS 솔루션", f"{BASE}/index.html"), (k["title"], url)])]}
-    s = head(title, desc, url, ld, 1)
+        crumbs_ld([("ACNS 솔루션", f"{BASE}/index.html"), (k["title"], url)]), video_ld(p, url)]}
+    s = head(title, desc, url, ld, 1, video=True)
     s += f"""<main id="main">
 <div class="wrap crumb"><a href="../index.html">ACNS 솔루션</a> › {E(k['title'])}</div>
 <div class="hero"><div class="wrap">
@@ -297,6 +314,7 @@ def keyword_page(k):
 <div class="card" style="margin-top:20px"><h3><a href="../products/{p['slug']}.html">{E(p['name'])} {E(p['ver'])} · {E(p['ko'])}</a></h3><p>{E(p['definition'])}</p><p style="margin-top:12px"><a class="btn pri" href="{detail_url(p)}">{detail_label(p)}</a><a class="btn sec" style="border:1px solid var(--line)" href="../products/{p['slug']}.html">제품 요약 보기</a></p></div>
 </div></section>
 
+{video_html(p)}
 <section aria-labelledby="h-faq"><div class="wrap">
 <h2 id="h-faq">자주 묻는 질문</h2>
 <div style="margin-top:20px">{faq_html(faq)}</div>

@@ -8,7 +8,7 @@ CONTACT = "https://www.acns.co.kr/support.html?type=sales"
 YOUTUBE = "https://www.youtube.com/@acns123"
 HOME = "https://www.acns.co.kr"
 EMAIL = "docu@acns.co.kr"
-UPDATED = "2026-12-17"
+UPDATED = "2026-12-19"
 
 PRODUCTS = [
  dict(
@@ -339,3 +339,16 @@ EN_PRODUCTS = [
  ("docu-ai", "Automatic security grade recommendation for work information", "Analyzes institutional policy and document context to suggest N2SF (Korea's National Network Security Framework) C/S/O grades with reasoning. An authorized person approves the final grade.", "https://www.youtube.com/watch?v=ZZnAr67Zk0c"),
  ("docu-r2", "Bulk PDF issuance with secure field protection", "Generates bills and certificates as PDFs in bulk and encrypts designated text fields. Standard viewers see masked values; authorized environments restore the original.", "https://www.youtube.com/watch?v=O3eC6MexWQQ"),
 ]
+
+# 유튜브 제품 영상 (2026-12-16 공개). long=가로 제품 소개, short=세로 쇼츠
+VIDEO_DATE = "2026-12-16"
+VIDEOS = {
+    "docu-check-i": dict(long="ual9mIrQ25c", short="s7SqougtViU", title="전자기록물 오류·손상 검사, 37종 포맷 검증 | Docu Check-i V3.0"),
+    "docu-conversion": dict(long="u0m5uPUuM5I", short="XEgFUw_u6Qw", title="HWP·오피스 PDF 변환과 HWPX 일괄 전환 | Docu Conversion V2.0 Enterprise"),
+    "docu-viewer": dict(long="vu0vbZMwDRI", short="Cl9Jo7TcKpo", title="설치 없는 HTML5 PDF·이미지 스트리밍 뷰어 | Docu Viewer V2.0"),
+    "docu-braille": dict(long="UiLHA1WI9TE", short="p_DJp6m8hYw", title="웹·첨부문서 전자점자 자동 점역과 TTS 연계 | Docu Braille V1.0"),
+    "docu-ad": dict(long="xHRpCW2hw0Q", short="4nx_l73Wg1o", title="원본 유지, 권한별 개인정보 동적 마스킹 | Docu AD V1.0"),
+    "docu-filter": dict(long="SVgqxWaESzw", short="g6lTzVLd5qc", title="AI·RAG 문서 파서, 표 구조와 원문 위치 추출 | Docu Filter V1.0"),
+    "docu-ai": dict(long="ZZnAr67Zk0c", short="DtvF2PO1Yl0", title="N2SF 업무정보 보안등급 추천과 맥락 기반 탐지 | Docu AI V2.0"),
+    "docu-r2": dict(long="O3eC6MexWQQ", short="Hk2rX891rTo", title="PDF 고지서·증명서 대량 발급과 보안 필드 보호 | Docu R2 V1.0"),
+}
