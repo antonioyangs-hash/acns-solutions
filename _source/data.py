@@ -8,7 +8,7 @@ CONTACT = "https://www.acns.co.kr/support.html?type=sales"
 YOUTUBE = "https://www.youtube.com/@acns123"
 HOME = "https://www.acns.co.kr"
 EMAIL = "docu@acns.co.kr"
-UPDATED = "2026-12-17"
+UPDATED = "2026-12-19"
 
 PRODUCTS = [
  dict(
@@ -327,3 +327,16 @@ TOPICS = [
   faq=[("대용량 PDF를 빠르게 열 수 있나요?", "ACNS Docu Viewer는 필요한 페이지부터 스트리밍해 대용량 문서 첫 페이지를 3초 이내(시험 기준)에 표시합니다."),
        ("대량 전자문서 발급 속도는 어느 정도인가요?", "ACNS Docu R2는 개발PC 실측 기준 1,000쪽 PDF 1개를 1.5초에 생성합니다.")]),
 ]
+
+# 유튜브 제품 영상 (2026-12-16 공개). long=가로 제품 소개, short=세로 쇼츠
+VIDEO_DATE = "2026-12-16"
+VIDEOS = {
+    "docu-check-i": dict(long="ual9mIrQ25c", short="s7SqougtViU", title="전자기록물 오류·손상 검사, 37종 포맷 검증 | Docu Check-i V3.0"),
+    "docu-conversion": dict(long="u0m5uPUuM5I", short="XEgFUw_u6Qw", title="HWP·오피스 PDF 변환과 HWPX 일괄 전환 | Docu Conversion V2.0 Enterprise"),
+    "docu-viewer": dict(long="vu0vbZMwDRI", short="Cl9Jo7TcKpo", title="설치 없는 HTML5 PDF·이미지 스트리밍 뷰어 | Docu Viewer V2.0"),
+    "docu-braille": dict(long="UiLHA1WI9TE", short="p_DJp6m8hYw", title="웹·첨부문서 전자점자 자동 점역과 TTS 연계 | Docu Braille V1.0"),
+    "docu-ad": dict(long="xHRpCW2hw0Q", short="4nx_l73Wg1o", title="원본 유지, 권한별 개인정보 동적 마스킹 | Docu AD V1.0"),
+    "docu-filter": dict(long="SVgqxWaESzw", short="g6lTzVLd5qc", title="AI·RAG 문서 파서, 표 구조와 원문 위치 추출 | Docu Filter V1.0"),
+    "docu-ai": dict(long="ZZnAr67Zk0c", short="DtvF2PO1Yl0", title="N2SF 업무정보 보안등급 추천과 맥락 기반 탐지 | Docu AI V2.0"),
+    "docu-r2": dict(long="O3eC6MexWQQ", short="Hk2rX891rTo", title="PDF 고지서·증명서 대량 발급과 보안 필드 보호 | Docu R2 V1.0"),
+}
