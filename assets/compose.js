@@ -2,7 +2,7 @@
 // 입력: Gemini 클립 Blob + 에피소드 메타 → 1080x1920 영상 (자막·명찰·엔드카드·배경음악)
 (function () {
   const RAW = 'https://raw.githubusercontent.com/antonioyangs-hash/acns-solutions/media/assets/';
-  const W = 1080, H = 1920, END = 3.0;
+  const W = 1080, H = 1920, END = 3.0, HOLD = 1.0;
   const C = { navy: '#102757', blue: '#246BEB', yel: '#FFC930', red: '#EF4D2A', lblue: '#3467B1', ink: '#111111' };
 
   async function loadFonts() {
@@ -119,12 +119,12 @@
     const chunks = []; rec.ondataavailable = e => e.data.size && chunks.push(e.data);
     const done = new Promise(r => rec.onstop = r);
     const starts = []; let acc = 0; T.forEach(t => { starts.push(acc); acc += t.dur; });
-    const clipTotal = acc, total = clipTotal + END;
+    const clipTotal = acc, hold = ep.hold ?? HOLD, endAt = clipTotal + hold, total = endAt + END;
 
     function frame(t) {
-      if (t >= clipTotal) return drawEnd(x, ep, t - clipTotal, logo);
+      if (t >= endAt) return drawEnd(x, ep, t - endAt, logo);
       let k = 0; while (k < T.length - 1 && t >= starts[k + 1]) k++;
-      const lt = t - starts[k], v = vids[k], P = ep.parts[k], tm = T[k];
+      const lt = Math.min(t - starts[k], T[k].dur - 0.02), v = vids[k], P = ep.parts[k], tm = T[k];
       const vw = v.videoWidth, vh = v.videoHeight, s = Math.max(W / vw, H / vh) * (P.zoom || 1), ay = P.anchorY ?? 0.5;
       x.drawImage(v, (W - vw * s) / 2, (H - vh * s) * ay, vw * s, vh * s);
       (P.masks || []).forEach(M => { if (lt >= (M.s ?? 0) && lt < (M.e ?? 99)) { x.save(); x.beginPath(); M.poly.forEach(([px, py], i) => { const X = (W - vw * s) / 2 + px * vw * s, Y = (H - vh * s) * ay + py * vh * s; i ? x.lineTo(X, Y) : x.moveTo(X, Y); }); x.closePath(); x.clip(); x.filter = `blur(${M.blur || 36}px)`; x.drawImage(v, (W - vw * s) / 2, (H - vh * s) * ay, vw * s, vh * s); x.filter = 'none'; x.fillStyle = M.tint || 'rgba(10,20,40,0.45)'; x.fill(); x.restore(); } });
@@ -140,7 +140,7 @@
     const n = ctx.currentTime;
     g.gain.setValueAtTime(0.07, n); g.gain.setValueAtTime(0.07, n + starts[T.length - 1]);
     g.gain.linearRampToValueAtTime(0.16, n + starts[T.length - 1] + 0.3);
-    g.gain.setValueAtTime(0.16, n + clipTotal - 0.2); g.gain.linearRampToValueAtTime(0.55, n + clipTotal + 0.2);
+    g.gain.setValueAtTime(0.16, n + endAt - 0.2); g.gain.linearRampToValueAtTime(0.55, n + endAt + 0.2);
     g.gain.setValueAtTime(0.55, n + total - 0.6); g.gain.linearRampToValueAtTime(0, n + total);
     for (let i = 0; i < vids.length; i++) { const o = ep.parts[i].offset || 0; if (Math.abs(vids[i].currentTime - o) > 0.01) { const p = new Promise(r => vids[i].onseeked = r); vids[i].currentTime = o; await p; } }
     rec.start(250); bg.start(); await vids[0].play();
