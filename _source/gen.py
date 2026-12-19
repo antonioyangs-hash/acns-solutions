@@ -133,7 +133,7 @@ def head(title, desc, url, ld, depth, video=False):
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{url}">
-<link rel="alternate" type="application/rss+xml" title="ACNS 전자문서 솔루션" href="{BASE}/rss.xml">
+{ALT if url.endswith("/index.html") and "/en/" not in url else ""}<link rel="alternate" type="application/rss+xml" title="ACNS 전자문서 솔루션" href="{BASE}/rss.xml">
 <meta name="robots" content="index,follow,max-snippet:-1">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="(주)에이씨엔에스(ACNS)">
@@ -150,7 +150,7 @@ def head(title, desc, url, ld, depth, video=False):
 <a class="skip" href="#main">본문 바로가기</a>
 <header class="site"><div class="wrap">
 <a href="{pre}index.html"><img src="{pre}assets/logo-horizontal-kr.png" alt="에이씨엔에스(ACNS)" width="166" height="28"></a>
-<nav aria-label="주요 메뉴"><a href="{pre}index.html">솔루션 전체</a><a href="{pre}index.html#topics">이슈 키워드</a><a href="{pre}index.html#questions">업무 가이드</a><a href="{HOME}">ACNS 홈페이지</a><a href="{CONTACT}">도입 문의</a></nav>
+<nav aria-label="주요 메뉴"><a href="{pre}index.html">솔루션 전체</a><a href="{pre}index.html#topics">이슈 키워드</a><a href="{pre}index.html#questions">업무 가이드</a><a href="{HOME}">ACNS 홈페이지</a><a href="{CONTACT}">도입 문의</a><a href="{pre}en/index.html" hreflang="en" lang="en">English</a></nav>
 </div></header>
 """
 
@@ -160,6 +160,8 @@ def foot():
 <p>© 2026 ACNS Corporation. All rights reserved. 본 문서에 포함된 모든 정보는 ACNS Corporation의 자산이며, 사전 서면 동의 없이 무단으로 복제, 배포, 수정할 수 없습니다.</p>
 </div></footer>
 </body></html>"""
+
+ALT = f'<link rel="alternate" hreflang="ko" href="{BASE}/index.html">\n<link rel="alternate" hreflang="en" href="{BASE}/en/index.html">\n'
 
 ORG = {"@type": "Organization", "@id": HOME + "/#org", "name": "(주)에이씨엔에스", "alternateName": ["ACNS", "에이씨엔에스"], "url": HOME, "email": EMAIL, "sameAs": [YOUTUBE], "slogan": "전자문서의 가치를 설계하는 기업"}
 
@@ -411,6 +413,64 @@ def index_page():
 """
     return s + foot()
 
+def en_page():
+    url = f"{BASE}/en/index.html"
+    title = "ACNS Document Solutions | Electronic Document Validation, Conversion, Viewing, Privacy & Accessibility"
+    desc = "ACNS builds electronic document solutions for government, public and financial institutions in Korea: records validation, HWP/PDF conversion, no-install viewer, braille, personal data masking, RAG parsing, security grading and secure PDF issuance."
+    ld = {"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": HOME + "/#org", "name": "ACNS Co., Ltd.", "alternateName": ["ACNS", "(주)에이씨엔에스"], "url": HOME, "email": EMAIL, "sameAs": [YOUTUBE]},
+        {"@type": "ItemList", "name": "ACNS Trust Suite", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": f"ACNS {P[s]['name']}", "description": d} for i, (s, h, d, v) in enumerate(EN_PRODUCTS)]}]}
+    cards = "".join(f'<div class="card"><span class="chip soft">{E(P[s]["name"])} {E(P[s]["ver"])}</span><h3>{E(h)}</h3><p>{E(d)}</p><p class="links"><a href="{v}">Watch the video (English subtitles)</a> · <a href="../products/{s}.html" hreflang="ko">Korean page</a></p></div>' for s, h, d, v in EN_PRODUCTS)
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>{E(title)}</title>
+<meta name="description" content="{E(desc)}">
+<link rel="canonical" href="{url}">
+<link rel="alternate" hreflang="en" href="{url}">
+<link rel="alternate" hreflang="ko" href="{BASE}/index.html">
+<meta name="robots" content="index,follow,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{E(title)}">
+<meta property="og:description" content="{E(desc)}">
+<meta property="og:url" content="{url}">
+<meta property="og:locale" content="en_US">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a href="index.html"><img src="../assets/logo-horizontal-kr.png" alt="ACNS" width="166" height="28"></a>
+<nav aria-label="Main menu"><a href="../index.html" hreflang="ko">한국어</a><a href="{YOUTUBE}">YouTube</a><a href="mailto:{EMAIL}">Contact</a></nav>
+</div></header>
+<main id="main">
+<div class="hero"><div class="wrap">
+<span class="tag">ACNS Trust Suite 2027</span>
+<h1>Electronic documents for the public sector,<br>from validation to viewing</h1>
+<p class="def">ACNS Co., Ltd. is a Korean electronic document company. We design validation, conversion, viewing, accessibility and personal data protection as one structure, serving government, public and financial institutions with 8 solutions.</p>
+<a class="btn pri" href="mailto:{EMAIL}">Contact us</a><a class="btn sec" href="{YOUTUBE}">YouTube channel (English subtitles)</a>
+</div></div>
+<section aria-labelledby="h-list"><div class="wrap">
+<h2 id="h-list">8 solutions</h2>
+<p class="lead">Product names are official. Detailed product pages are in Korean.</p>
+<div class="grid" style="margin-top:20px">{cards}</div>
+</div></section>
+<section class="cta" aria-labelledby="cta-h"><div class="wrap">
+<h2 id="cta-h">Talk to us</h2>
+<p>Email {EMAIL} · Phone +82-70-8803-2018 · <a href="{HOME}">{HOME.replace('https://','')}</a> (Korean)</p>
+</div></section>
+</main>
+<footer><div class="wrap">
+<p>ACNS Co., Ltd. · <a href="{HOME}">{HOME.replace('https://','')}</a> · {EMAIL} · <a href="{YOUTUBE}">YouTube</a></p>
+<p>© 2026 ACNS Corporation. All rights reserved.</p>
+</div></footer>
+</body></html>"""
+
 def llms():
     L = ["# (주)에이씨엔에스(ACNS) 전자문서 솔루션", "",
          "> ACNS는 정부부처·공공기관·금융기관을 위한 전자문서 검증·변환·열람·접근성·개인정보 보호 솔루션 기업입니다. 아래 8종 솔루션(ACNS Trust Suite)을 제공합니다.", "",
@@ -426,7 +486,7 @@ def llms():
     return "\n".join(L) + "\n"
 
 def sitemap():
-    urls = [f"{BASE}/index.html"] + [f"{BASE}/products/{p['slug']}.html" for p in PRODUCTS] + [f"{BASE}/keywords/{k['slug']}.html" for k in KEYWORDS] + [f"{BASE}/topics/{t['slug']}.html" for t in TOPICS]
+    urls = [f"{BASE}/index.html", f"{BASE}/en/index.html"] + [f"{BASE}/products/{p['slug']}.html" for p in PRODUCTS] + [f"{BASE}/keywords/{k['slug']}.html" for k in KEYWORDS] + [f"{BASE}/topics/{t['slug']}.html" for t in TOPICS]
     body = "".join(f"<url><loc>{u}</loc><lastmod>{UPDATED}</lastmod></url>\n" for u in urls)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}</urlset>\n'
 
@@ -438,6 +498,7 @@ def w(path, text):
 
 w("assets/style.css", CSS.strip() + "\n")
 w("index.html", index_page())
+w("en/index.html", en_page())
 for p in PRODUCTS: w(f"products/{p['slug']}.html", product_page(p))
 for k in KEYWORDS: w(f"keywords/{k['slug']}.html", keyword_page(k))
 for t in TOPICS: w(f"topics/{t['slug']}.html", topic_page(t))

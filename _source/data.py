@@ -328,6 +328,18 @@ TOPICS = [
        ("대량 전자문서 발급 속도는 어느 정도인가요?", "ACNS Docu R2는 개발PC 실측 기준 1,000쪽 PDF 1개를 1.5초에 생성합니다.")]),
 ]
 
+# English hub page (en/index.html) for overseas visitors. Text mirrors the English YouTube descriptions.
+EN_PRODUCTS = [
+ ("docu-check-i", "Electronic records error & damage detection", "Detects errors and damage in electronic records by analyzing byte structure, without opening the file. Checks 37 formats (29 document, 8 image), including HWP, HWPX, DOCX and PDF.", "https://www.youtube.com/watch?v=ual9mIrQ25c"),
+ ("docu-conversion", "High-speed HWP & Office to PDF conversion", "A memory-resident engine converts Hangul (HWP) and Office documents to PDF, PDF/A-1 and images, with batch HWP-to-HWPX conversion and web-based job monitoring.", "https://www.youtube.com/watch?v=u0m5uPUuM5I"),
+ ("docu-viewer", "No-install HTML5 streaming document viewer", "Opens PDFs and images in the browser from the page you need, with no installation. Memory-based display minimizes traces left on the device; watermark, download and print permissions are controlled.", "https://www.youtube.com/watch?v=vu0vbZMwDRI"),
+ ("docu-braille", "Automatic electronic braille for web pages & documents", "Translates web pages and attachments (HTML, HWP, Word, PDF, EPUB, DAISY, ODT, TXT) into electronic braille on the server, with original/braille review and text-to-speech integration.", "https://www.youtube.com/watch?v=UiLHA1WI9TE"),
+ ("docu-ad", "Role-based personal data masking at output", "Keeps the original document and masks personal data by permission and purpose on screen, in print and in file output. Detects 18 types of personal data plus custom patterns.", "https://www.youtube.com/watch?v=xHRpCW2hw0Q"),
+ ("docu-filter", "Document parser for AI & RAG", "Extracts 9 formats, including HWP, HWPX, Office and PDF, by structural unit, preserving tables, block IDs and source locations. Outputs JSON, HTML, Markdown or Text.", "https://www.youtube.com/watch?v=SVgqxWaESzw"),
+ ("docu-ai", "Automatic security grade recommendation for work information", "Analyzes institutional policy and document context to suggest N2SF (Korea's National Network Security Framework) C/S/O grades with reasoning. An authorized person approves the final grade.", "https://www.youtube.com/watch?v=ZZnAr67Zk0c"),
+ ("docu-r2", "Bulk PDF issuance with secure field protection", "Generates bills and certificates as PDFs in bulk and encrypts designated text fields. Standard viewers see masked values; authorized environments restore the original.", "https://www.youtube.com/watch?v=O3eC6MexWQQ"),
+]
+
 # 유튜브 제품 영상 (2026-12-16 공개). long=가로 제품 소개, short=세로 쇼츠
 VIDEO_DATE = "2026-12-16"
 VIDEOS = {
