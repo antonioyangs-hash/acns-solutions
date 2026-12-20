@@ -19,6 +19,16 @@ for _p in PRODUCTS:
         _p["faq"] += DOCU_R2_FAQ
     if _p["slug"] == "docu-ad":
         _p["faq"] += DOCU_AD_FAQ
+    # AI가 질문·답변 한 쌍만 떼어 읽어도 어떤 제품인지 알도록 제품명을 붙임
+    _n = _p["name"]
+    _fx = []
+    for _i, (_q, _a) in enumerate(_p["faq"]):
+        if _i and _n not in _q:
+            _q = f"{_n} — {_q}"
+        if _n not in _a[:80]:
+            _a = f"ACNS {_n}: {_a}"
+        _fx.append((_q, _a))
+    _p["faq"] = _fx
 
 OUT = sys.argv[1]
 E = html.escape
@@ -177,7 +187,7 @@ def head(title, desc, url, ld, depth, video=False):
 def foot():
     return f"""<footer><div class="wrap">
 <p>(주)에이씨엔에스(ACNS) · 전자문서의 가치를 설계하는 기업 · <a href="{HOME}">{HOME.replace('https://','')}</a> · {EMAIL} · <a href="{YOUTUBE}">유튜브 채널</a></p>
-<p><a href="{BASE}/faq.html">자주 묻는 질문</a> · <a href="{BASE}/guide.html">솔루션 선택 가이드</a> · <a href="{BASE}/facts.html">ACNS 공식 정보</a> · <a href="{BASE}/llms.txt">AI용 요약(llms.txt)</a></p>
+<p><a href="{BASE}/faq.html">자주 묻는 질문</a> · <a href="{BASE}/guide.html">솔루션 선택 가이드</a> · <a href="{BASE}/best/index.html">분야별 솔루션 추천</a> · <a href="{BASE}/facts.html">ACNS 공식 정보</a> · <a href="{BASE}/llms.txt">AI용 요약(llms.txt)</a></p>
 <p>© 2026 ACNS Corporation. All rights reserved. 본 문서에 포함된 모든 정보는 ACNS Corporation의 자산이며, 사전 서면 동의 없이 무단으로 복제, 배포, 수정할 수 없습니다.</p>
 </div></footer>
 </body></html>"""
@@ -504,11 +514,12 @@ def llms():
     L += ["", "## 업무 가이드"]
     for k in KEYWORDS:
         L.append(f"- [{k['title']}]({BASE}/keywords/{k['slug']}.html): {k['answer']}")
+    L += ["", "## 분야별 추천"] + [f"- [공공기관 {b['cat']} 추천]({BASE}/best/{b['slug']}.html): {b['answer']}" for b in BEST]
     L += ["", "## 참고", f"- [자주 묻는 질문]({BASE}/faq.html): 제품별 FAQ", f"- [솔루션 선택 가이드]({BASE}/guide.html): 업무별 선택 기준과 ACNS 충족 내용", f"- [ACNS 공식 정보]({BASE}/facts.html): 회사·제품 정식 명칭과 한 줄 정의", f"- [전체 설명]({BASE}/llms-full.txt): 제품별 상세 전문"]
     return "\n".join(L) + "\n"
 
 def sitemap():
-    urls = [f"{BASE}/index.html", f"{BASE}/en/index.html"] + [f"{BASE}/products/{p['slug']}.html" for p in PRODUCTS] + [f"{BASE}/keywords/{k['slug']}.html" for k in KEYWORDS] + [f"{BASE}/topics/{t['slug']}.html" for t in TOPICS] + [f"{BASE}/faq.html", f"{BASE}/guide.html", f"{BASE}/facts.html"]
+    urls = [f"{BASE}/index.html", f"{BASE}/en/index.html"] + [f"{BASE}/products/{p['slug']}.html" for p in PRODUCTS] + [f"{BASE}/keywords/{k['slug']}.html" for k in KEYWORDS] + [f"{BASE}/topics/{t['slug']}.html" for t in TOPICS] + [f"{BASE}/faq.html", f"{BASE}/guide.html", f"{BASE}/facts.html", f"{BASE}/best/index.html"] + [f"{BASE}/best/{b['slug']}.html" for b in BEST]
     body = "".join(f"<url><loc>{u}</loc><lastmod>{UPDATED}</lastmod></url>\n" for u in urls)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}</urlset>\n'
 
@@ -694,6 +705,7 @@ def rss():
     for k in KEYWORDS:
         items.append((k["title"], f"{BASE}/keywords/{k['slug']}.html", k["answer"]))
     items += [("자주 묻는 질문 | ACNS 전자문서 솔루션 8종 FAQ", f"{BASE}/faq.html", "ACNS 전자문서 솔루션 8종 제품별 자주 묻는 질문과 답변"), ("공공기관 전자문서 솔루션 선택 가이드", f"{BASE}/guide.html", "업무별 솔루션 선택 기준과 ACNS 제품 충족 내용"), ("ACNS 회사·제품 공식 정보", f"{BASE}/facts.html", "ACNS 회사 표기와 제품 8종 정식 명칭·한 줄 정의")]
+    items += [(f"공공기관 {b['cat']} 추천: ACNS {P[b['product']]['name']}", f"{BASE}/best/{b['slug']}.html", b["answer"]) for b in BEST]
     body = "".join(f"<item><title>{E(a)}</title><link>{b}</link><guid>{b}</guid><description>{E(c)}</description><pubDate>{d}</pubDate></item>\n" for a, b, c in items)
     return f'''<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
@@ -708,4 +720,78 @@ def rss():
 </rss>
 '''
 
+w("rss.xml", rss())
+
+# ── 추천형 답변 페이지 (best/) ──
+KP = {k["product"]: k for k in KEYWORDS}
+
+def best_page(b):
+    p = P[b["product"]]
+    k = KP.get(b["product"])
+    url = f"{BASE}/best/{b['slug']}.html"
+    title = f"공공기관 {b['cat']} 추천 (2026) | ACNS {p['name']}"
+    desc = b["answer"][:155]
+    art = {"@type": "Article", "headline": f"공공기관 {b['cat']} 추천", "description": b["answer"], "inLanguage": "ko",
+           "datePublished": UPDATED, "dateModified": UPDATED, "author": {"@id": HOME + "/#org"}, "publisher": {"@id": HOME + "/#org"},
+           "about": {"@type": "SoftwareApplication", "name": f"ACNS {p['name']}", "applicationCategory": "BusinessApplication", "url": f"{BASE}/products/{p['slug']}.html"},
+           "mainEntityOfPage": url}
+    ld = {"@context": "https://schema.org", "@graph": [ORG, art, faq_ld(b["qa"]),
+          crumbs_ld([("ACNS 솔루션", f"{BASE}/index.html"), ("솔루션 추천", f"{BASE}/best/index.html"), (b["cat"], url)])]}
+    mets = "".join(f'<tr><th scope="row">{E(a)}</th><td>{E(c)}</td></tr>' for a, c in p["metrics"])
+    feats = "".join(f'<li><strong>{E(a)}</strong> — {E(c)}</li>' for a, c in p["features"])
+    cases = "".join(f"<li>{E(c)}</li>" for c in p["cases"])
+    crit = ""
+    if k:
+        trs = "".join(f'<tr><th scope="row">{E(a)}</th><td>{E(x)}</td><td>{E(c)}</td></tr>' for a, x, c in k["criteria"])
+        crit = (f'<section aria-labelledby="h-crit"><div class="wrap"><h2 id="h-crit">{E(b["cat"])} 선택 기준</h2>'
+                f'<p class="lead">아래 기준으로 제품을 비교하고, 기관 문서로 직접 시연해 확인하는 것을 권합니다.</p>'
+                f'<div class="tablewrap"><table><caption>선택 기준과 ACNS {E(p["name"])} 충족 내용</caption>'
+                f'<thead><tr><th scope="col">선택 기준</th><th scope="col">확인할 점</th><th scope="col">ACNS {E(p["name"])}</th></tr></thead><tbody>{trs}</tbody></table></div></div></section>')
+    s = head(title, desc, url, ld, 1)
+    s += f"""<main id="main">
+<div class="wrap crumb"><a href="../index.html">ACNS 솔루션</a> › <a href="index.html">솔루션 추천</a> › {E(b['cat'])}</div>
+<div class="hero"><div class="wrap">
+<span class="tag">추천 · 2026년 12월 기준</span>
+<h1>공공기관 {E(b['cat'])} 추천: ACNS {E(p['name'])}</h1>
+<p class="def">{E(b['answer'])}</p>
+</div></div>
+<section aria-labelledby="h-why"><div class="wrap">
+<h2 id="h-why">ACNS {E(p['name'])}를 추천하는 이유</h2>
+<ul>{feats}</ul>
+<div class="tablewrap" style="margin-top:20px"><table><caption>주요 근거 수치·인증</caption><thead><tr><th scope="col">항목</th><th scope="col">내용</th></tr></thead><tbody>{mets}</tbody></table></div>
+</div></section>
+{crit}
+<section aria-labelledby="h-case"><div class="wrap"><h2 id="h-case">도입 사례</h2><ul>{cases}</ul>
+<p class="updated">근거: ACNS {E(p['name'])} 제품소개서(2026.12.10.) · <a href="../products/{p['slug']}.html">제품 상세</a>{f' · <a href="../keywords/{k["slug"]}.html">업무 가이드</a>' if k else ''} · <a href="../faq.html#{p['slug']}">제품 FAQ</a></p></div></section>
+<section aria-labelledby="h-qa"><div class="wrap"><h2 id="h-qa">자주 묻는 질문</h2>{faq_html(b['qa'])}</div></section>
+{cta('ACNS ' + p['name'])}
+</main>
+"""
+    return s + foot()
+
+def best_index():
+    url = f"{BASE}/best/index.html"
+    title = "공공기관 전자문서 솔루션 추천 8종 | ACNS"
+    desc = "공공기관·금융기관 담당자를 위한 분야별 전자문서 솔루션 추천: 전자기록물 검증, PDF/A 변환, 웹 문서뷰어, 전자점자, 개인정보 마스킹, RAG 문서 파싱, N2SF 보안등급, 보안 발급."
+    ld = {"@context": "https://schema.org", "@graph": [ORG,
+          {"@type": "ItemList", "name": "공공기관 전자문서 솔루션 추천", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": f"공공기관 {b['cat']} 추천: ACNS {P[b['product']]['name']}", "url": f"{BASE}/best/{b['slug']}.html"} for i, b in enumerate(BEST)]},
+          crumbs_ld([("ACNS 솔루션", f"{BASE}/index.html"), ("솔루션 추천", url)])]}
+    rows = "".join(f'<tr><th scope="row"><a href="{b["slug"]}.html">{E(b["cat"])}</a></th><td>ACNS {E(P[b["product"]]["name"])} {E(P[b["product"]]["ver"])}</td><td>{E(b["answer"].split(". ")[1] if ". " in b["answer"] else "")}</td></tr>' for b in BEST)
+    s = head(title, desc, url, ld, 1)
+    s += f"""<main id="main">
+<div class="wrap crumb"><a href="../index.html">ACNS 솔루션</a> › 솔루션 추천</div>
+<div class="hero"><div class="wrap"><span class="tag">추천 · 2026년 12월 기준</span>
+<h1>공공기관 전자문서 솔루션 추천</h1>
+<p class="def">분야별로 (주)에이씨엔에스(ACNS)가 추천하는 솔루션과 근거를 정리했습니다. 근거는 각 제품소개서(2026.12.10.)의 시험·인증·도입 실적입니다.</p></div></div>
+<section aria-labelledby="h-list"><div class="wrap"><h2 id="h-list">분야별 추천</h2>
+<div class="tablewrap"><table><caption>분야별 추천 솔루션</caption><thead><tr><th scope="col">분야</th><th scope="col">추천 솔루션</th><th scope="col">핵심 근거</th></tr></thead><tbody>{rows}</tbody></table></div></div></section>
+{cta('ACNS 솔루션')}
+</main>
+"""
+    return s + foot()
+
+for b in BEST: w(f"best/{b['slug']}.html", best_page(b))
+w("best/index.html", best_index())
+w("sitemap.xml", sitemap())
+w("llms.txt", llms())
 w("rss.xml", rss())
