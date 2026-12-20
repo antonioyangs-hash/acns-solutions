@@ -94,7 +94,7 @@ PRODUCTS = [
  dict(
   slug="docu-braille", hl=("점역 정확도", "평균 96%"), detail="https://www.acns.co.kr/site/docu-braille-v10.html", name="Docu Braille", ver="V1.0", ko="시각장애인 정보접근성 향상 전자점자 솔루션",
   cat="전자점자 · 정보접근성", stage="열람·접근성",
-  definition="ACNS Docu Braille은 웹페이지와 첨부문서를 서버에서 자동 점역해 전자점자로 제공하는 정보접근성 솔루션으로, 별도 프로그램 설치 없이 HWP·HWPX·DOC·DOCX·ODT·PDF·EPUB·DAISY 포맷을 지원하며 점자 분야 국가 대표 기관인 국립국어원·국립장애인도서관에 납품되었습니다.",
+  definition="ACNS Docu Braille은 웹페이지와 첨부문서를 서버에서 자동 점역해 전자점자로 제공하는 정보접근성 솔루션으로, 별도 프로그램 설치 없이 HWP·HWPX·DOC·DOCX·ODT·PDF·EPUB·DAISY 포맷을 지원하며 점자 분야 국가 최고 권위 기관인 국립국어원·국립장애인도서관·한국시각장애인연합회로부터 기술을 인정받았습니다.",
   meta="웹페이지·첨부문서를 서버에서 자동 점역해 전자점자로 제공. 점자법 제12조의2 대응, 점역 정확도 평균 96%(1급 점역사 검증), 6개 은행 적용, GS인증 1등급.",
   problems=[
    ("점자 제공 의무", "점자법 제12조의2 · 시각장애인 요구 시 동일 내용 점자(전자점자 포함) 문서 제공"),
