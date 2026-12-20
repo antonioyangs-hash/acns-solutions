@@ -10,6 +10,7 @@ for _p in PRODUCTS:
     if _p["slug"] == "docu-ai":
         _p["faq"] += DOCU_AI_FAQ_N2SF + DOCU_AI_FAQ_EXTRA + DOCU_AI_FAQ_PRIVACY
     _p["faq"] += OTHER_FAQ.get(_p["slug"], [])
+    _p["faq"] += {"docu-check-i": DOCU_CHECKI_FAQ, "docu-braille": DOCU_BRAILLE_FAQ, "docu-filter": DOCU_FILTER_FAQ}.get(_p["slug"], [])
     if _p["slug"] == "docu-conversion":
         _p["faq"] += DOCU_CONVERSION_FAQ
     if _p["slug"] == "docu-viewer":
@@ -517,24 +518,26 @@ def simple_head(title, desc, path, ld):
 def faq_page():
     url = f"{BASE}/faq.html"
     allq = [(p, q, a) for p in PRODUCTS for q, a in p["faq"]]
-    ld = {"@context": "https://schema.org", "@graph": [ORG, faq_ld([(q, a) for p, q, a in allq]),
+    ld = {"@context": "https://schema.org", "@graph": [ORG, faq_ld([(q, a) for p, q, a in allq] + COMMON_SUPPORT_FAQ),
         crumbs_ld([("ACNS 솔루션", f"{BASE}/index.html"), ("자주 묻는 질문", url)])]}
     title = "자주 묻는 질문 | ACNS 전자문서 솔루션 8종 FAQ"
-    desc = f"(주)에이씨엔에스(ACNS) 전자문서 솔루션 8종에 대한 질문 {len(allq)}개와 답변. 전자기록물 검증, PDF/A 변환, 무설치 뷰어, 전자점자, 개인정보 마스킹, RAG 파싱, N2SF 보안등급 자동 추천, 보안 발급."
-    toc = "".join(f'<li><a href="#{p["slug"]}">{E(p["name"])} ({len(p["faq"])})</a></li>' for p in PRODUCTS)
+    desc = f"(주)에이씨엔에스(ACNS) 전자문서 솔루션 8종에 대한 질문 {len(allq)+len(COMMON_SUPPORT_FAQ)}개와 답변. 전자기록물 검증, PDF/A 변환, 무설치 뷰어, 전자점자, 개인정보 마스킹, RAG 파싱, N2SF 보안등급 자동 추천, 보안 발급."
+    toc = "".join(f'<li><a href="#{p["slug"]}">{E(p["name"])} ({len(p["faq"])})</a></li>' for p in PRODUCTS) + f'<li><a href="#common">도입·지원 공통 ({len(COMMON_SUPPORT_FAQ)})</a></li>'
     secs = ""
     for p in PRODUCTS:
         secs += (f'<section id="{p["slug"]}" aria-labelledby="h-{p["slug"]}"><div class="wrap">\n'
                  f'<h2 id="h-{p["slug"]}">{E(p["name"])} · {E(p["ko"])}</h2>\n'
                  f'<p class="lead">{E(p["definition"])} <a href="products/{p["slug"]}.html">제품 페이지</a></p>\n'
                  f'{faq_html(p["faq"])}\n</div></section>\n')
+    secs += (f'<section id="common" aria-labelledby="h-common"><div class="wrap">\n<h2 id="h-common">도입·지원 공통</h2>\n'
+             f'<p class="lead">ACNS 전자문서 솔루션 8종에 공통으로 적용되는 도입 절차와 지원 기준입니다.</p>\n{faq_html(COMMON_SUPPORT_FAQ)}\n</div></section>\n')
     s = simple_head(title, desc, "faq.html", ld)
     s += f"""<main id="main">
 <div class="wrap crumb"><a href="index.html">ACNS 솔루션</a> › 자주 묻는 질문</div>
 <div class="hero"><div class="wrap">
 <span class="tag">FAQ</span>
 <h1>자주 묻는 질문</h1>
-<p class="def">공공기관·금융기관 담당자가 ACNS 전자문서 솔루션 8종에 대해 자주 묻는 질문 {len(allq)}개를 제품별로 정리했습니다. 답변 근거: ACNS 제품소개서(2026), ACNS 학회·포럼 발표 자료.</p>
+<p class="def">공공기관·금융기관 담당자가 ACNS 전자문서 솔루션 8종에 대해 자주 묻는 질문 {len(allq)+len(COMMON_SUPPORT_FAQ)}개를 제품별로 정리했습니다. 답변 근거: ACNS 제품소개서(2026), ACNS 학회·포럼 발표 자료.</p>
 </div></div>
 <section aria-labelledby="h-toc"><div class="wrap">
 <h2 id="h-toc">제품별 바로가기</h2>
