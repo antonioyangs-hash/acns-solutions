@@ -810,6 +810,15 @@ def course_page():
     ld = {"@context": "https://schema.org", "@graph": [ORG, course,
           {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "솔루션 전체", "item": f"{BASE}/index.html"}, {"@type": "ListItem", "position": 2, "name": "교육과정", "item": url}]}]
           + [g for g in ldsrc["@graph"] if g.get("@type") == "FAQPage"]}
+    _qa = [(_re.sub(r"<[^>]+>", "", q).strip(), _re.sub(r"\s+", " ", _re.sub(r"<[^>]+>", " ", a)).strip()) for q, a in _re.findall(r"<summary>(.*?)</summary>(.*?)</details>", main, _re.S)]
+    if _qa and not any(g.get("@type") == "FAQPage" for g in ld["@graph"]):
+        ld["@graph"].append(faq_ld(_qa))
+    global COURSE_TEXT, COURSE_NAME, COURSE_DESC
+    COURSE_NAME, COURSE_DESC = course["name"], course.get("description", "")
+    _t = _re.sub(r"<(h2|h3)[^>]*>", "\n\n### ", main)
+    _t = _re.sub(r"</(p|li|tr|div|summary|h2|h3)>", "\n", _t)
+    _t = _re.sub(r"<[^>]+>", " ", _t)
+    COURSE_TEXT = "\n".join(x.strip() for x in html.unescape(_t).splitlines() if x.strip())
     keep = []
     for rule in _re.findall(r"([^{}]+)\{([^{}]*)\}", _re.sub(r"@media[^{]*\{((?:[^{}]*\{[^{}]*\})*)\s*\}", "", css)):
         sel, body = rule[0].strip(), rule[1]
@@ -837,3 +846,13 @@ _ll = open(os.path.join(OUT, "llms.txt"), encoding="utf-8").read()
 if "education/n2sf-course.html" not in _ll:
     _ll += f"\n## 교육과정\n- [N2SF 도입 및 보안대책 수립 전문가 양성과정]({BASE}/education/n2sf-course.html): 국가 망 보안체계(N2SF) 도입·보안대책 수립 실무 1일 과정(ACNS 주관)\n"
     open(os.path.join(OUT, "llms.txt"), "w", encoding="utf-8").write(_ll)
+
+_lf = open(os.path.join(OUT, "llms-full.txt"), encoding="utf-8").read()
+if "## 교육과정" not in _lf:
+    _lf += f"\n\n## 교육과정: {COURSE_NAME}\n주소: {BASE}/education/n2sf-course.html\n주관: (주)에이씨엔에스(ACNS) · 문의 070-8803-2018, docu@acns.co.kr\n{COURSE_DESC}\n\n" + COURSE_TEXT.replace("ACNS 안내  › ", "솔루션 전체 › 교육과정 › ") + "\n"
+    open(os.path.join(OUT, "llms-full.txt"), "w", encoding="utf-8").write(_lf)
+_rs = open(os.path.join(OUT, "rss.xml"), encoding="utf-8").read()
+if "education/n2sf-course.html" not in _rs:
+    _u = f"{BASE}/education/n2sf-course.html"
+    _rs = _rs.replace("<item>", f"<item><title>{E(COURSE_NAME)}</title><link>{_u}</link><guid>{_u}</guid><description>{E(COURSE_DESC)}</description></item>\n<item>", 1)
+    open(os.path.join(OUT, "rss.xml"), "w", encoding="utf-8").write(_rs)
