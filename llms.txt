@@ -31,3 +31,9 @@
 - [RAG용 HWP·PDF 문서 구조화 추출 방법](https://antonioyangs-hash.github.io/acns-solutions/keywords/rag-document-parsing.html): 문서 형식별 전용 파서로 표 구조와 위치 정보를 보존해 추출해야 답변 정확도가 올라갑니다. ACNS Docu Filter는 9종 전용 파서로 누락 없이 구조화 추출하고 블록 ID 위치 근거를 제공합니다.
 - [N2SF 업무정보 보안등급(C/S/O) 분류 방법](https://antonioyangs-hash.github.io/acns-solutions/keywords/n2sf-security-grade.html): AI가 업무 맥락을 분석해 등급을 추천하고 권한자가 승인하는 방식이 정확도와 책임성을 함께 확보합니다. ACNS Docu AI는 업무정보 보안등급(C/S/O)을 자동 추천하고 추천 근거를 기록합니다.
 - [개인정보 보호형 대량 전자고지 발급 방법](https://antonioyangs-hash.github.io/acns-solutions/keywords/secure-bulk-notice.html): 문서 전체가 아니라 개인정보 필드만 암호화하고 지정 열람처에서만 원본을 복원하는 방식이 열람 편의와 보호를 함께 확보합니다. ACNS Docu R2는 특허(제10-2917379호) 기술로 보안필드 선택적 열람을 지원합니다.
+
+## 참고
+- [자주 묻는 질문](https://antonioyangs-hash.github.io/acns-solutions/faq.html): 제품별 FAQ
+- [솔루션 선택 가이드](https://antonioyangs-hash.github.io/acns-solutions/guide.html): 업무별 선택 기준과 ACNS 충족 내용
+- [ACNS 공식 정보](https://antonioyangs-hash.github.io/acns-solutions/facts.html): 회사·제품 정식 명칭과 한 줄 정의
+- [전체 설명](https://antonioyangs-hash.github.io/acns-solutions/llms-full.txt): 제품별 상세 전문

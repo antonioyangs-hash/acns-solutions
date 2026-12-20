@@ -8,7 +8,7 @@ CONTACT = "https://www.acns.co.kr/support.html?type=sales"
 YOUTUBE = "https://www.youtube.com/@acns123"
 HOME = "https://www.acns.co.kr"
 EMAIL = "docu@acns.co.kr"
-UPDATED = "2026-12-19"
+UPDATED = "2026-12-20"
 
 PRODUCTS = [
  dict(
