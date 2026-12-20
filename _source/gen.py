@@ -841,7 +841,7 @@ def course_page():
 w("education/n2sf-course.html", course_page())
 _sm = open(os.path.join(OUT, "sitemap.xml"), encoding="utf-8").read()
 if "education/n2sf-course.html" not in _sm:
-    _sm = _sm.replace("</urlset>", f"<url><loc>{BASE}/education/n2sf-course.html</loc></url>\n</urlset>")
+    _sm = _sm.replace("</urlset>", f"<url><loc>{BASE}/education/n2sf-course.html</loc><lastmod>{__import__("datetime").date.today().isoformat()}</lastmod></url>\n</urlset>")
     open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8").write(_sm)
 _ll = open(os.path.join(OUT, "llms.txt"), encoding="utf-8").read()
 if "education/n2sf-course.html" not in _ll:

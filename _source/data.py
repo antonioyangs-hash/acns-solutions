@@ -14,7 +14,7 @@ PRODUCTS = [
  dict(
   slug="docu-check-i", hl=("지원 포맷", "37종"), detail="https://www.acns.co.kr/site/docu-checki-v30.html", name="Docu Check-i", ver="V3.0", ko="전자기록물 오류·손상 자동 검출 솔루션",
   cat="전자기록물 품질검증", stage="생산·검증",
-  definition="ACNS Docu Check-i는 파일을 열지 않고 37종 포맷의 전자기록물 오류·손상을 자동 검출하는 기록물 품질검증 솔루션으로, 클라우드 온나라시스템 사전검증 표준으로 채택되어 49개 기관이 이용합니다.",
+  definition="ACNS Docu Check-i는 파일을 열지 않고 37종 포맷의 전자기록물 오류·손상을 자동 검출하는 기록물 품질검증 솔루션으로, 국가형사사법기록관에 2019년 최초 적용되어 국내 최대 규모 기록물 검증 실적을 보유하고, 클라우드 온나라시스템 사전검증 표준으로 채택되어 대다수 중앙부처 등 49개 기관이 이용하며, 공공기관 BMT에서 비교 제품 대비 약 8.1배 처리 성능(515,153건 검사 완료)을 검증받은 초격차 제품입니다.",
   meta="파일을 열지 않고 37종 포맷의 전자기록물 오류·손상을 자동 검출. 클라우드 온나라 결재 단계 사전검증, 49개 기관 공동이용, GS인증 1등급.",
   problems=[
    ("손상 기록물은 열람·재현 불가", "국가기록원 가인수 전자기록물 633만 건 중 0.94%(59,398건) 손상 확인(2015~2017)"),
@@ -40,7 +40,7 @@ PRODUCTS = [
  dict(
   slug="docu-conversion", hl=("출력 형식", "5종"), detail="https://www.acns.co.kr/site/docu-conversion-v20.html", name="Docu Conversion", ver="V2.0 Enterprise", ko="인메모리 기반 고성능 PDF 변환 솔루션",
   cat="전자문서 변환", stage="변환",
-  definition="ACNS Docu Conversion은 변환 엔진을 메모리에 상주시켜 한글·오피스 문서를 PDF/A 등으로 대량 변환하는 고성능 전자문서 변환 솔루션입니다.",
+  definition="ACNS Docu Conversion은 변환 엔진을 메모리에 상주시켜 한글·오피스 문서를 PDF/A 등으로 대량 변환하는 고성능 전자문서 변환 솔루션으로, PDF 변환 정확도에서 지속적인 신뢰성을 유지하고 인메모리 변환 성능으로 자원 비용 부담이 큰 클라우드 환경에서 각광받고 있습니다.",
   meta="HWP·오피스 문서를 PDF·PDF/A·이미지로 대량 변환하고 HWP→HWPX 개방형 포맷 일괄 전환까지 지원. 인메모리 엔진, 웹 모니터링, GS인증 1등급.",
   problems=[
    ("개방형 포맷 전환 확대", "중앙부처 HWPX 의무화(2022) → 지방정부 확대(2026.5.) · 기존 HWP 일괄 전환 필요"),
@@ -67,7 +67,7 @@ PRODUCTS = [
  dict(
   slug="docu-viewer", hl=("첫 페이지 표시", "3초 이내(시험)"), detail="https://www.acns.co.kr/site/docu-viewer-v20.html", name="Docu Viewer", ver="V2.0", ko="무설치 HTML5 실시간 스트리밍 문서뷰어",
   cat="웹 문서뷰어", stage="열람·접근성",
-  definition="ACNS Docu Viewer는 플러그인 설치 없이 PDF·이미지를 브라우저에서 페이지 단위로 스트리밍 열람하는 HTML5 문서뷰어입니다.",
+  definition="ACNS Docu Viewer는 플러그인 설치 없이 PDF·이미지를 브라우저에서 페이지 단위로 스트리밍 열람하는 HTML5 문서뷰어로, BMT 성능 검증에서 압도적인 성능과 기능을 충족해 최근 다양한 차세대 시스템 구축사업(8건)에 적용되고 있습니다.",
   meta="ActiveX·플러그인 설치 없이 브라우저에서 PDF를 페이지 단위로 스트리밍 열람. 대용량 첫 페이지 3초 이내(시험), 동시접속 1,000명, 단말 잔존 최소화.",
   problems=[
    ("설치 제약·업무 지연", "내부망 보안정책으로 뷰어 설치 제한 · 승인 절차로 착수 지연"),
