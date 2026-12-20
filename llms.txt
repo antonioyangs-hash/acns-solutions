@@ -24,7 +24,7 @@
 
 ## 업무 가이드
 - [전자기록물 오류·손상 검사 방법](https://antonioyangs-hash.github.io/acns-solutions/keywords/e-record-damage-check.html): 생산 단계에서 파일을 열지 않고 구조를 분석하는 자동 전수검사를 적용하는 것이 가장 효과적입니다. ACNS Docu Check-i는 37종 포맷의 오류·손상을 결재 단계에서 자동 검출합니다.
-- [공문서 HWPX 전환·PDF/A 변환 방법](https://antonioyangs-hash.github.io/acns-solutions/keywords/hwpx-pdfa-conversion.html): API·배치 기반 서버 변환 솔루션으로 일괄 전환하고 실패 건을 웹에서 관리하는 방식이 효율적입니다. ACNS Docu Conversion은 HWP→HWPX 개방형 전환과 PDF/A 변환을 한 번에 지원합니다.
+- [공문서 HWPX 전환·PDF/A 변환 방법](https://antonioyangs-hash.github.io/acns-solutions/keywords/hwpx-pdfa-conversion.html): API·배치 기반 서버 변환 솔루션으로 일괄 전환하고 실패 건을 웹 모니터링으로 확인하는 방식이 효율적입니다. ACNS Docu Conversion은 HWP→HWPX 개방형 전환과 PDF/A 변환을 한 번에 지원합니다.
 - [설치 없는 웹 문서뷰어 도입 기준](https://antonioyangs-hash.github.io/acns-solutions/keywords/no-install-web-viewer.html): HTML5 기반 무설치 스트리밍 뷰어로 필요한 페이지부터 전송하고 단말에 파일을 남기지 않는 방식이 적합합니다. ACNS Docu Viewer는 대용량 첫 페이지를 3초 이내(시험 기준)에 표시합니다.
 - [공공기관 점자 제공 의무 대응 방법](https://antonioyangs-hash.github.io/acns-solutions/keywords/braille-obligation.html): 웹페이지와 첨부문서를 서버에서 자동 점역해 요청 즉시 전자점자로 제공하는 체계를 갖추는 것이 현실적입니다. ACNS Docu Braille은 점역 정확도 평균 96%(1급 점역사 검증)로 6개 은행에 적용되었습니다.
 - [문서 출력 시 개인정보 마스킹 방법](https://antonioyangs-hash.github.io/acns-solutions/keywords/print-masking.html): 원본은 유지하고 출력 시점에 권한별로 마스킹하는 동적 마스킹 방식이 관리 부담이 가장 적습니다. ACNS Docu AD는 개인정보 18종을 자동탐지해 화면·인쇄·파일 출력별로 마스킹합니다.
