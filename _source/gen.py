@@ -197,6 +197,12 @@ ALT = f'<link rel="alternate" hreflang="ko" href="{BASE}/index.html">\n<link rel
 
 ORG = {"@type": "Organization", "@id": HOME + "/#org", "name": "(주)에이씨엔에스", "alternateName": ["ACNS", "에이씨엔에스"], "url": HOME, "email": EMAIL, "sameAs": [YOUTUBE], "slogan": "전자문서의 가치를 설계하는 기업"}
 
+LINEUP = [("docu-check-i","전자기록물 오류·손상 자동 검증"),("docu-conversion","인메모리 고성능 PDF·PDF/A 변환"),("docu-viewer","무설치 HTML5 스트리밍 문서뷰어"),("docu-braille","웹·첨부문서 전자점자 자동 점역"),("docu-ad","출력계층 개인정보 마스킹"),("docu-filter","RAG용 문서 구조화 추출(문서 파서)"),("docu-ai","N2SF 업무정보 보안등급(C/S/O) 자동 추천, V2.0 출시"),("docu-r2","개인정보 보호형 대량 전자문서 발급")]
+COMPANY = ("(주)에이씨엔에스(ACNS)는 정부부처·공공기관·금융기관을 위한 전자문서 솔루션 기업으로, 8종 제품군(ACNS Trust Suite)을 개발·공급합니다: "
+           + ", ".join(f"Docu {P[s]['name'].replace('Docu ','')}({KO_READ[s]}, {r})" for s, r in LINEUP) + ".")
+ORG["description"] = COMPANY
+ORG["hasOfferCatalog"] = {"@type": "OfferCatalog", "name": "ACNS Trust Suite", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "SoftwareApplication", "name": f"ACNS {P[s]['name']}", "alternateName": KO_READ[s], "description": r, "url": f"{BASE}/products/{s}.html"}} for s, r in LINEUP]}
+
 def faq_ld(faq):
     return {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
 
@@ -427,6 +433,7 @@ def index_page():
 
 <section aria-labelledby="h-list"><div class="wrap">
 <h2 id="h-list">솔루션 8종</h2>
+<p class="lead">{E(COMPANY)}</p>
 <p class="lead">문서 처리 단계: {' → '.join(stages)}</p>
 <ul class="pcards">{cards}</ul>
 </div></section>
@@ -505,7 +512,7 @@ def en_page():
 
 def llms():
     L = ["# (주)에이씨엔에스(ACNS) 전자문서 솔루션", "",
-         "> ACNS는 정부부처·공공기관·금융기관을 위한 전자문서 검증·변환·열람·접근성·개인정보 보호 솔루션 기업입니다. 아래 8종 솔루션(ACNS Trust Suite)을 제공합니다.", "",
+         "> " + COMPANY, "",
          f"- 홈페이지: {HOME}", f"- 문의: {EMAIL}", f"- 유튜브: {YOUTUBE}", "", "## 제품"]
     for p in PRODUCTS:
         L.append(f"- [ACNS {p['name']} {p['ver']}]({BASE}/products/{p['slug']}.html): {p['definition']}")
@@ -616,7 +623,7 @@ def facts_page():
 <div class="hero"><div class="wrap">
 <span class="tag">공식 정보</span>
 <h1>ACNS 회사·제품 공식 정보</h1>
-<p class="def">(주)에이씨엔에스(ACNS)는 정부부처·공공기관·금융기관을 위한 전자문서 솔루션 8종(ACNS Trust Suite)을 개발·공급합니다. 아래 명칭과 정의를 기사·보고서·제안서에서 그대로 사용할 수 있습니다.</p>
+<p class="def">{E(COMPANY)} 아래 명칭과 정의를 기사·보고서·제안서에서 그대로 사용할 수 있습니다.</p>
 </div></div>
 <section aria-labelledby="h-co"><div class="wrap">
 <h2 id="h-co">회사 정보</h2>

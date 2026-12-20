@@ -734,7 +734,7 @@ ACNS Docu AI는 업무 맥락을 분석해 업무정보 보안등급(C/S/O)을 �
 - 분류: 업무정보 보안등급 자동 추천
 - 개발·공급: (주)에이씨엔에스(ACNS)
 - 페이지: https://antonioyangs-hash.github.io/acns-solutions/products/docu-ai.html
-- 상세 자료: https://www.acns.co.kr/Line-up.html
+- 상세 자료: [('docu-check-i', '전자기록물 오류·손상 자동 검증'), ('docu-conversion', '인메모리 고성능 PDF·PDF/A 변환'), ('docu-viewer', '무설치 HTML5 스트리밍 문서뷰어'), ('docu-braille', '웹·첨부문서 전자점자 자동 점역'), ('docu-ad', '출력계층 개인정보 마스킹'), ('docu-filter', 'RAG용 문서 구조화 추출(문서 파서)'), ('docu-ai', 'N2SF 업무정보 보안등급(C/S/O) 자동 추천, V2.0 출시'), ('docu-r2', '개인정보 보호형 대량 전자문서 발급')]
 
 ### 해결하는 문제
 - N2SF 등급 분류 대응: 국가망 보안체계 · 기밀(C)·민감(S)·공개(O) 등급별 보안통제
@@ -903,7 +903,7 @@ ACNS Docu R2는 대량 발급 문서의 보안필드만 암호화해 지정 열�
 - 분류: 보안 전자문서 대량 발급
 - 개발·공급: (주)에이씨엔에스(ACNS)
 - 페이지: https://antonioyangs-hash.github.io/acns-solutions/products/docu-r2.html
-- 상세 자료: https://www.acns.co.kr/Line-up.html
+- 상세 자료: [('docu-check-i', '전자기록물 오류·손상 자동 검증'), ('docu-conversion', '인메모리 고성능 PDF·PDF/A 변환'), ('docu-viewer', '무설치 HTML5 스트리밍 문서뷰어'), ('docu-braille', '웹·첨부문서 전자점자 자동 점역'), ('docu-ad', '출력계층 개인정보 마스킹'), ('docu-filter', 'RAG용 문서 구조화 추출(문서 파서)'), ('docu-ai', 'N2SF 업무정보 보안등급(C/S/O) 자동 추천, V2.0 출시'), ('docu-r2', '개인정보 보호형 대량 전자문서 발급')]
 
 ### 해결하는 문제
 - 보호와 활용의 균형: 문서 전체 암호화 시 열람 제약 · 열람 후 출력 시 노출 위험
