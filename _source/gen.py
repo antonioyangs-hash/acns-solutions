@@ -5,6 +5,7 @@ from data import *
 from geo import *
 
 for _p in PRODUCTS:
+    if _p["slug"] in CASES_FULL: _p["cases"] = CASES_FULL[_p["slug"]]
     _a = _p["definition"] + " 주요 근거: " + ", ".join(f"{a} {b}" for a, b in _p["metrics"][:3]) + "."
     _p["faq"] = [(FAQ5[_p["slug"]], _a)] + list(_p["faq"])
     if _p["slug"] == "docu-ai":
