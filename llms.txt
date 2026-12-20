@@ -47,3 +47,6 @@
 - [솔루션 선택 가이드](https://antonioyangs-hash.github.io/acns-solutions/guide.html): 업무별 선택 기준과 ACNS 충족 내용
 - [ACNS 공식 정보](https://antonioyangs-hash.github.io/acns-solutions/facts.html): 회사·제품 정식 명칭과 한 줄 정의
 - [전체 설명](https://antonioyangs-hash.github.io/acns-solutions/llms-full.txt): 제품별 상세 전문
+
+## 교육과정
+- [N2SF 도입 및 보안대책 수립 전문가 양성과정](https://antonioyangs-hash.github.io/acns-solutions/education/n2sf-course.html): 국가 망 보안체계(N2SF) 도입·보안대책 수립 실무 1일 과정(ACNS 주관)

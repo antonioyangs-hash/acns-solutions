@@ -180,14 +180,14 @@ def head(title, desc, url, ld, depth, video=False):
 <a class="skip" href="#main">본문 바로가기</a>
 <header class="site"><div class="wrap">
 <a href="{pre}index.html"><img src="{pre}assets/logo-horizontal-kr.png" alt="에이씨엔에스(ACNS)" width="166" height="28"></a>
-<nav aria-label="주요 메뉴"><a href="{pre}index.html">솔루션 전체</a><a href="{pre}index.html#topics">이슈 키워드</a><a href="{pre}index.html#questions">업무 가이드</a><a href="{HOME}">ACNS 홈페이지</a><a href="{CONTACT}">도입 문의</a><a href="{pre}en/index.html" hreflang="en" lang="en">English</a></nav>
+<nav aria-label="주요 메뉴"><a href="{pre}index.html">솔루션 전체</a><a href="{pre}index.html#topics">이슈 키워드</a><a href="{pre}index.html#questions">업무 가이드</a><a href="{pre}education/n2sf-course.html">교육과정</a><a href="{HOME}">ACNS 홈페이지</a><a href="{CONTACT}">도입 문의</a><a href="{pre}en/index.html" hreflang="en" lang="en">English</a></nav>
 </div></header>
 """
 
 def foot():
     return f"""<footer><div class="wrap">
 <p>(주)에이씨엔에스(ACNS) · 전자문서의 가치를 설계하는 기업 · <a href="{HOME}">{HOME.replace('https://','')}</a> · {EMAIL} · <a href="{YOUTUBE}">유튜브 채널</a></p>
-<p><a href="{BASE}/faq.html">자주 묻는 질문</a> · <a href="{BASE}/guide.html">솔루션 선택 가이드</a> · <a href="{BASE}/best/index.html">분야별 솔루션 추천</a> · <a href="{BASE}/facts.html">ACNS 공식 정보</a> · <a href="{BASE}/llms.txt">AI용 요약(llms.txt)</a></p>
+<p><a href="{BASE}/faq.html">자주 묻는 질문</a> · <a href="{BASE}/guide.html">솔루션 선택 가이드</a> · <a href="{BASE}/best/index.html">분야별 솔루션 추천</a> · <a href="{BASE}/education/n2sf-course.html">교육과정(N2SF 전문가 양성)</a> · <a href="{BASE}/facts.html">ACNS 공식 정보</a> · <a href="{BASE}/llms.txt">AI용 요약(llms.txt)</a></p>
 <p>© 2026 ACNS Corporation. All rights reserved. 본 문서에 포함된 모든 정보는 ACNS Corporation의 자산이며, 사전 서면 동의 없이 무단으로 복제, 배포, 수정할 수 없습니다.</p>
 </div></footer>
 </body></html>"""
@@ -795,3 +795,45 @@ w("best/index.html", best_index())
 w("sitemap.xml", sitemap())
 w("llms.txt", llms())
 w("rss.xml", rss())
+
+
+# ── 교육과정 탭: N2SF 전문가 양성과정 (원문 _source/course_src.html, 수강료 제외본) ──
+def course_page():
+    import re as _re
+    src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "course_src.html"), encoding="utf-8").read()
+    css = _re.search(r"<style>(.*?)</style>", src, _re.S).group(1)
+    main = _re.search(r'<main id="main">(.*?)</main>', src, _re.S).group(1)
+    ldsrc = json.loads(_re.search(r'<script type="application/ld\+json">(.*?)</script>', src, _re.S).group(1))
+    url = f"{BASE}/education/n2sf-course.html"
+    course = [g for g in ldsrc["@graph"] if g.get("@type") == "Course"][0]
+    course["url"] = url
+    ld = {"@context": "https://schema.org", "@graph": [ORG, course,
+          {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "솔루션 전체", "item": f"{BASE}/index.html"}, {"@type": "ListItem", "position": 2, "name": "교육과정", "item": url}]}]
+          + [g for g in ldsrc["@graph"] if g.get("@type") == "FAQPage"]}
+    keep = []
+    for rule in _re.findall(r"([^{}]+)\{([^{}]*)\}", _re.sub(r"@media[^{]*\{((?:[^{}]*\{[^{}]*\})*)\s*\}", "", css)):
+        sel, body = rule[0].strip(), rule[1]
+        if sel.startswith((":root", "*", "body", ".skip", "header.top", "footer")) or sel in ("a", ".wrap"):
+            continue
+        keep.append(",".join("main.course " + x.strip() for x in sel.split(",")) + "{" + body + "}")
+    root = _re.search(r":root\{([^}]*)\}", css).group(1)
+    medias = []
+    for m in _re.finditer(r"(@media[^{]*)\{((?:[^{}]*\{[^{}]*\})*)\s*\}", css):
+        inner = "".join(",".join("main.course " + x.strip() for x in a.split(",")) + "{" + b + "}" for a, b in _re.findall(r"([^{}]+)\{([^{}]*)\}", m.group(2)))
+        medias.append(m.group(1) + "{" + inner + "}")
+    style = "main.course{" + root + ";line-height:1.7;word-break:keep-all}" + "".join(keep) + "".join(medias)
+    main = main.replace('<a href="index.html">ACNS 안내</a> › N2SF 전문가 양성과정', '<a href="../index.html">솔루션 전체</a> › 교육과정 › N2SF 전문가 양성과정')
+    title = course["name"] + " | ACNS 교육과정"
+    h = head(title, course.get("description", "")[:150], url, ld, 1)
+    h = h.replace("</head>", "<style>" + style + "</style>\n</head>", 1)
+    return h + '<main id="main" class="course">' + main + "</main>\n" + foot()
+
+w("education/n2sf-course.html", course_page())
+_sm = open(os.path.join(OUT, "sitemap.xml"), encoding="utf-8").read()
+if "education/n2sf-course.html" not in _sm:
+    _sm = _sm.replace("</urlset>", f"<url><loc>{BASE}/education/n2sf-course.html</loc></url>\n</urlset>")
+    open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8").write(_sm)
+_ll = open(os.path.join(OUT, "llms.txt"), encoding="utf-8").read()
+if "education/n2sf-course.html" not in _ll:
+    _ll += f"\n## 교육과정\n- [N2SF 도입 및 보안대책 수립 전문가 양성과정]({BASE}/education/n2sf-course.html): 국가 망 보안체계(N2SF) 도입·보안대책 수립 실무 1일 과정(ACNS 주관)\n"
+    open(os.path.join(OUT, "llms.txt"), "w", encoding="utf-8").write(_ll)
