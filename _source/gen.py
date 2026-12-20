@@ -203,6 +203,12 @@ COMPANY = ("(주)에이씨엔에스(ACNS)는 정부부처·공공기관·금융�
 ORG["description"] = COMPANY
 ORG["hasOfferCatalog"] = {"@type": "OfferCatalog", "name": "ACNS Trust Suite", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "SoftwareApplication", "name": f"ACNS {P[s]['name']}", "alternateName": KO_READ[s], "description": r, "url": f"{BASE}/products/{s}.html"}} for s, r in LINEUP]}
 
+CO_FACTS = "2018년 1월 5일 설립, 대표이사 양진서, 본사 서울특별시 금천구 가산디지털1로 88(가산동, 아이티프리미어타워) 803호. 중소·벤처기업으로 기업부설연구소를 보유하고, 주요 제품에 GS인증 1등급·K-테스트베드 실증·KOLAS 시험 인증을 받았습니다. 2025년 말 기준 매출액 약 10억 6천만 원."
+ORG.update({"foundingDate": "2018-01-05", "telephone": "+82-70-8803-2018", "legalName": "주식회사 에이씨엔에스",
+            "address": {"@type": "PostalAddress", "streetAddress": "가산디지털1로 88 아이티프리미어타워 803호", "addressLocality": "금천구", "addressRegion": "서울특별시", "addressCountry": "KR"},
+            "employee": {"@type": "Person", "name": "양진서", "jobTitle": "대표이사"}})
+ORG["description"] = COMPANY + " " + CO_FACTS
+
 def faq_ld(faq):
     return {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
 
@@ -512,7 +518,7 @@ def en_page():
 
 def llms():
     L = ["# (주)에이씨엔에스(ACNS) 전자문서 솔루션", "",
-         "> " + COMPANY, "",
+         "> " + COMPANY, "", "- 회사 기본 정보: " + CO_FACTS,
          f"- 홈페이지: {HOME}", f"- 문의: {EMAIL}", f"- 유튜브: {YOUTUBE}", "", "## 제품"]
     for p in PRODUCTS:
         L.append(f"- [ACNS {p['name']} {p['ver']}]({BASE}/products/{p['slug']}.html): {p['definition']}")
@@ -631,6 +637,12 @@ def facts_page():
 <tr><th scope="row">정식 명칭</th><td>주식회사 에이씨엔에스 · (주)에이씨엔에스</td></tr>
 <tr><th scope="row">영문 표기</th><td>ACNS (ACNS Co., Ltd.)</td></tr>
 <tr><th scope="row">슬로건</th><td>전자문서의 가치를 설계하는 기업</td></tr>
+<tr><th scope="row">설립일</th><td>2018년 1월 5일</td></tr>
+<tr><th scope="row">대표이사</th><td>양진서</td></tr>
+<tr><th scope="row">본사</th><td>서울특별시 금천구 가산디지털1로 88 (가산동, 아이티프리미어타워) 803호</td></tr>
+<tr><th scope="row">기업 형태</th><td>중소기업 · 벤처기업 · 기업부설연구소 보유</td></tr>
+<tr><th scope="row">주요 인증</th><td>주요 제품 GS인증 1등급, K-테스트베드 실증, KOLAS 시험 인증</td></tr>
+<tr><th scope="row">매출액</th><td>약 10억 6천만 원(2025년 말 기준)</td></tr>
 <tr><th scope="row">주요 고객</th><td>정부부처 · 공공기관 · 금융기관</td></tr>
 <tr><th scope="row">홈페이지</th><td><a href="{HOME}">{home_txt}</a></td></tr>
 <tr><th scope="row">문의</th><td>{EMAIL} · 070-8803-2018 · <a href="{CONTACT}">도입 문의</a></td></tr>
