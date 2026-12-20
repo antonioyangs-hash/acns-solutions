@@ -10,6 +10,8 @@ for _p in PRODUCTS:
     if _p["slug"] == "docu-ai":
         _p["faq"] += DOCU_AI_FAQ_N2SF + DOCU_AI_FAQ_EXTRA + DOCU_AI_FAQ_PRIVACY
     _p["faq"] += OTHER_FAQ.get(_p["slug"], [])
+    if _p["slug"] == "docu-r2":
+        _p["faq"] += DOCU_R2_FAQ
     if _p["slug"] == "docu-ad":
         _p["faq"] += DOCU_AD_FAQ
 
