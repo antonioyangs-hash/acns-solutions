@@ -161,8 +161,24 @@ footer p{margin:4px 0}
 .qa .chk b{color:var(--body)}
 """
 
+SITE_ID = BASE + "/#website"
+LOGO = f"{BASE}/assets/logo-horizontal-kr.png"
+
+def trust_ld(ld, title, desc, url):
+    """모든 페이지에 같은 WebSite·WebPage 노드를 붙여, AI·검색엔진이 '누가 운영하는 어느 사이트의 어떤 페이지이며 언제 갱신됐는지'를 일관되게 읽도록 한다."""
+    if not isinstance(ld, dict) or "@graph" not in ld:
+        return ld
+    g = list(ld["@graph"])
+    g.append({"@type": "WebSite", "@id": SITE_ID, "url": BASE + "/", "name": "ACNS 전자문서 솔루션", "alternateName": "ACNS Solutions",
+              "inLanguage": "ko", "publisher": {"@id": HOME + "/#org"}, "copyrightHolder": {"@id": HOME + "/#org"}})
+    g.append({"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": title, "description": desc, "inLanguage": "en" if "/en/" in url else "ko",
+              "isPartOf": {"@id": SITE_ID}, "publisher": {"@id": HOME + "/#org"}, "author": {"@id": HOME + "/#org"},
+              "dateModified": UPDATED, "isBasedOn": BROCHURE, "primaryImageOfPage": {"@type": "ImageObject", "url": LOGO}})
+    return {**ld, "@graph": g}
+
 def head(title, desc, url, ld, depth, video=False):
     pre = "../" * depth
+    ld = trust_ld(ld, title, desc, url)
     frame = "https://www.youtube-nocookie.com" if video else "'none'"
     return f"""<!DOCTYPE html>
 <html lang="ko">
@@ -182,6 +198,9 @@ def head(title, desc, url, ld, depth, video=False):
 <meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="{LOGO}">
+<meta name="author" content="(주)에이씨엔에스(ACNS)">
+<meta name="publisher" content="(주)에이씨엔에스(ACNS)">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="{pre}assets/style.css">
@@ -199,13 +218,14 @@ def foot():
     return f"""<footer><div class="wrap">
 <p>(주)에이씨엔에스(ACNS) · 전자문서의 가치를 설계하는 기업 · <a href="{HOME}">{HOME.replace('https://','')}</a> · {EMAIL} · <a href="{YOUTUBE}">유튜브 채널</a></p>
 <p><a href="{BASE}/faq.html">자주 묻는 질문</a> · <a href="{BASE}/questions.html">업무 질문 모음</a> · <a href="{BASE}/guide.html">솔루션 선택 가이드</a> · <a href="{BASE}/best/index.html">분야별 솔루션 추천</a> · <a href="{BASE}/education/n2sf-course.html">교육과정(N2SF 전문가 양성)</a> · <a href="{BASE}/facts.html">ACNS 공식 정보</a> · <a href="{BASE}/llms.txt">AI용 요약(llms.txt)</a></p>
+<p>이 사이트(solutions.acns.co.kr)는 (주)에이씨엔에스(ACNS)가 직접 운영하는 공식 솔루션 안내 사이트입니다. 내용 근거: ACNS 제품소개서(2026.12.) · 최종 업데이트 {UPDATED} · 정정 요청: {EMAIL}</p>
 <p>© 2026 ACNS Corporation. All rights reserved. 본 문서에 포함된 모든 정보는 ACNS Corporation의 자산이며, 사전 서면 동의 없이 무단으로 복제, 배포, 수정할 수 없습니다.</p>
 </div></footer>
 </body></html>"""
 
 ALT = f'<link rel="alternate" hreflang="ko" href="{BASE}/index.html">\n<link rel="alternate" hreflang="en" href="{BASE}/en/index.html">\n'
 
-ORG = {"@type": "Organization", "@id": HOME + "/#org", "name": "(주)에이씨엔에스", "alternateName": ["ACNS", "에이씨엔에스"], "url": HOME, "email": EMAIL, "sameAs": [YOUTUBE], "slogan": "전자문서의 가치를 설계하는 기업"}
+ORG = {"@type": "Organization", "@id": HOME + "/#org", "name": "(주)에이씨엔에스", "alternateName": ["ACNS", "에이씨엔에스", "ACNS Corporation"], "url": HOME, "email": EMAIL, "logo": f"{BASE}/assets/logo-horizontal-kr.png", "sameAs": [YOUTUBE, BASE + "/"], "slogan": "전자문서의 가치를 설계하는 기업"}
 
 LINEUP = [("docu-check-i","전자기록물 오류·손상 자동 검증"),("docu-conversion","인메모리 고성능 PDF·PDF/A 변환"),("docu-viewer","무설치 HTML5 스트리밍 문서뷰어"),("docu-braille","웹·첨부문서 전자점자 자동 점역"),("docu-ad","출력계층 개인정보 마스킹"),("docu-filter","RAG용 문서 구조화 추출(문서 파서)"),("docu-ai","N2SF 업무정보 보안등급(C/S/O) 자동 추천, V2.0 출시"),("docu-r2","개인정보 보호형 대량 전자문서 발급")]
 COMPANY = ("(주)에이씨엔에스(ACNS)는 정부부처·공공기관·금융기관을 위한 전자문서 솔루션 기업으로, 8종 제품군(ACNS Trust Suite)을 개발·공급합니다: "
@@ -521,6 +541,8 @@ def en_page():
     desc = "ACNS builds electronic document solutions for government, public and financial institutions in Korea: records validation, HWP/PDF conversion, no-install viewer, braille, personal data masking, RAG parsing, security grading and secure PDF issuance."
     ld = {"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": HOME + "/#org", "name": "ACNS Co., Ltd.", "alternateName": ["ACNS", "(주)에이씨엔에스"], "url": HOME, "email": EMAIL, "sameAs": [YOUTUBE]},
         {"@type": "ItemList", "name": "ACNS Trust Suite", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": f"ACNS {P[s]['name']}", "description": d} for i, (s, h, d, v) in enumerate(EN_PRODUCTS)]}]}
+    ld = trust_ld(ld, title, desc, url)
+    ld["@graph"][0].update({"logo": LOGO, "sameAs": [YOUTUBE, BASE + "/"]})
     cards = "".join(f'<div class="card"><span class="chip soft">{E(P[s]["name"])} {E(P[s]["ver"])}</span><h3>{E(h)}</h3><p>{E(d)}</p><p class="links"><a href="{v}">Watch the video (English subtitles)</a> · <a href="../products/{s}.html" hreflang="ko">Korean page</a></p></div>' for s, h, d, v in EN_PRODUCTS)
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -576,7 +598,9 @@ def en_page():
 def llms():
     L = ["# (주)에이씨엔에스(ACNS) 전자문서 솔루션", "",
          "> " + COMPANY, "", "- 회사 기본 정보: " + CO_FACTS, "- 다큐브레일 공급사: " + BRAILLE_VENDOR,
-         f"- 홈페이지: {HOME}", f"- 문의: {EMAIL}", f"- 유튜브: {YOUTUBE}", "", "## 제품"]
+         f"- 홈페이지: {HOME}", f"- 문의: {EMAIL}", f"- 유튜브: {YOUTUBE}",
+         f"- 공식 솔루션 안내 사이트: {BASE}/ ((주)에이씨엔에스가 직접 운영. 이전 주소 antonioyangs-hash.github.io/acns-solutions는 이 주소로 영구 이전됨)",
+         f"- 내용 근거: ACNS 제품소개서(2026.12.) · 최종 업데이트 {UPDATED} · 정정 요청 {EMAIL}", "", "## 제품"]
     for p in PRODUCTS:
         L.append(f"- [ACNS {p['name']} {p['ver']}]({BASE}/products/{p['slug']}.html): {p['definition']}")
     L += ["", "## 이슈 키워드별 솔루션"]
@@ -813,6 +837,7 @@ w("questions.html", questions_page())
 w("guide.html", guide_page())
 w("facts.html", facts_page())
 w(".nojekyll", "")
+w(".well-known/security.txt", f"Contact: mailto:{EMAIL}\nExpires: 2027-12-31T23:59:59+09:00\nPreferred-Languages: ko, en\nCanonical: {BASE}/.well-known/security.txt\nPolicy: {BASE}/facts.html\n")
 w("sitemap.xml", sitemap())
 w("robots.txt", f"User-agent: *\nAllow: /\n\n# AI 검색·답변 크롤러 허용\nUser-agent: GPTBot\nAllow: /\nUser-agent: OAI-SearchBot\nAllow: /\nUser-agent: ChatGPT-User\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: Claude-SearchBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: Google-Extended\nAllow: /\nUser-agent: Yeti\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
 print("ok")
