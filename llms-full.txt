@@ -337,6 +337,12 @@ A. 네. ACNS Docu Conversion V2.0 Enterprise는 API 중심으로 기존 기간�
 Q. Docu Conversion이 변환하는 원본 포맷은?
 A. ACNS Docu Conversion: hwp·hwpx·doc·docx·ppt·pptx·xls·xlsx와 jpg·bmp·tif·gif·DjVu 이미지를 PDF로 변환하고, 페이지 병합·추출·삽입·삭제·암호화·워터마크를 지원합니다. 관리 페이지에서 변환 처리 상태·결과와 서버 상태(로드밸런스 상태, 전체·단위 프로세스 수, 분산 서버 정보)를 확인하며, 클라우드 환경에 맞춘 모니터링을 제공합니다. (한국교통안전공단 차세대 자동차관리정보시스템 제안 기준)
 
+Q. Docu Conversion으로 문서 속 개인정보도 가릴 수 있나요?
+A. ACNS Docu Conversion: 네. 등록 문서를 대상으로 API를 통해 PDF 속 개인정보를 패턴 기반으로 마스킹합니다(휴대폰·일반 전화번호, 신용카드번호, 사업자등록번호 등, 개인정보 40여 종 패턴 적용). 열람·출력 단계에서 권한별로 가리는 전용 솔루션은 ACNS Docu AD입니다. (대학 정보서비스 제안서 ACNS 부문 기준)
+
+Q. Docu Conversion 권장 사양은?
+A. ACNS Docu Conversion: 4Core, 메모리 16GB 이상, 저장공간 600GB 이상의 별도 독립 서버를 권장하며 Java API를 지원합니다. 기존 프린트 드라이버 방식 대신 프로세스(다른 이름으로 저장) 방식 출력으로 변환 속도를 높였고, 변환 서버 자원 상태와 부하 분산 처리 상태를 웹에서 실시간 모니터링합니다. (대학 정보서비스 제안서 ACNS 부문 기준)
+
 ### 업무 질문과 도입 전 확인
 
 Q. 하루 종일 PDF 출력 버튼을 누르고 계십니까 (https://solutions.acns.co.kr/products/docu-conversion.html#qa-conversion-c01)
@@ -593,6 +599,15 @@ A. 크롬·엣지 내장 PDF 뷰어로 열면 문서가 운영체제 임시 폴�
 Q. Docu Viewer 적용 사업에는 어떤 것이 있나요?
 A. ACNS Docu Viewer: 웹 기반 특허심사 PDF 뷰어(2020), 전자여행허가(ETA) 시스템 발급 PDF 뷰어(2020), 탄소 목표관리제·배출권거래제 시스템 제출서류 PDF 뷰어(2021), 착오송금반환지원 시스템 약관·계약서 PDF 뷰어(2021~2022), SKT 사용고지서 PDF 뷰어(2022), WON뱅킹 상품·서비스 가입 프로세스 PDF 뷰어(2021~2022), DB생명·메트라이프생명·AIA생명 약관·납입내역 고지 뷰어(2020) 등이 있습니다. GS인증 1등급, 녹색인증, 조달청 우선구매 지정 제품입니다. (Docu Viewer 도입 제안서 2022.9. 기준)
 
+Q. Docu Viewer — 한글 문서를 웹 뷰어로 열면 글자가 일그러지는 이유는?
+A. ACNS Docu Viewer: HWP 파일에 자간·장평을 적용한 경우 일부 웹 뷰어에서 화면이 일그러질 수 있습니다. ACNS는 서버에서 Docu Conversion으로 PDF를 만든 뒤 Docu Viewer로 열람하게 해 브라우저마다 레이아웃·콘텐츠가 동등하게 보이도록 합니다. Docu Viewer는 PDF를 HTML5로 그대로 해석(Parsing)해 확대·축소해도 깨지지 않고, VoiceOver·TalkBack 등 화면 낭독 보조기술과 자동 연계됩니다. (대학 정보서비스 제안서 ACNS 부문 기준)
+
+Q. Docu Viewer의 보기 기능은 무엇이 다른가요?
+A. ACNS Docu Viewer: 제안 비교 기준으로 TIFF·JPEG·PNG·GIF·BMP·DjVu·JPEG2000·JBIG2 이미지 보기, 최대 10배 확대(비교 제품 2~4배), 가로 스크롤, 펼쳐짐 없음·홀수·짝수 펼쳐짐 보기, 문서 속성, 데스크톱에서 작성한 주석 표시, 화면 깜빡임(플리커) 억제, Ctrl+마우스 스크롤 확대, 여러 페이지 모바일 손가락 확대·축소를 지원합니다. 썸네일·북마크·검색·인쇄·회전·폭 맞춤도 제공합니다. (대학 정보서비스 제안서 ACNS 부문 기준)
+
+Q. Docu Viewer 권장 사양은?
+A. ACNS Docu Viewer: 4Core, 메모리 16GB 이상, 저장공간 100GB 이상이며 WAS 서버에 설치(Java 1.6 이상)하고 Java API를 지원합니다. HTML5를 지원하는 멀티 디바이스·멀티 OS·멀티 브라우저에서 동작합니다. (대학 정보서비스 제안서 ACNS 부문 기준)
+
 ### 업무 질문과 도입 전 확인
 
 Q. 설치 승인 대기 없이 문서를 확인하는 방법 (https://solutions.acns.co.kr/products/docu-viewer.html#qa-viewer-c01)
@@ -762,6 +777,12 @@ A. ACNS Docu Braille: 실시간 자동 점역으로 민원 만족도를 높이�
 
 Q. Docu Braille — 시각장애인의 공공 서비스 이용률은 어느 정도인가요?
 A. ACNS Docu Braille 브로셔 기준으로, 일반 국민을 100%로 볼 때 시각장애인의 디지털 서비스 이용률은 공공 서비스 48.6%, 전자상거래 35.8%로 50% 미만입니다(2022년 디지털정보격차 실태조사, 과학기술정보통신부).
+
+Q. Docu Braille은 점자를 모르는 시각장애인도 쓸 수 있나요?
+A. ACNS Docu Braille: 네. 점자를 익히지 못한 이용자를 위해 한국어·영어 음성 서비스를 지원합니다. 다양한 공공 정보 문서(HWP·PDF 등)와 온-나라 표준문서(ODT)를 점자정보단말기(BRL)·점자 프린터(BRF)용 파일로 자동 변환하며, 국내 최초로 다양한 형태의 전자문서를 점자문서로 자동 번역한 솔루션입니다. (대학 정보서비스 제안서 ACNS 부문 기준)
+
+Q. Docu Braille은 리포팅툴·서버 환경과 어떻게 연동하나요?
+A. ACNS Docu Braille: 리포팅툴이 HTML을 제공하면 이를 받아 점역하도록 연계하고, 모든 WAS와 Unix·Linux·Windows 운영체제, JDK 1.7 이상을 지원합니다. 권장 사양은 4Core, 메모리 16GB 이상, 저장공간 100GB 이상입니다. 클라우드 온-나라(문서 2.0) 개발 서버에 표준 확산을 위해 적용되었습니다. (대학 정보서비스 제안서 ACNS 부문 기준)
 
 ### 업무 질문과 도입 전 확인
 

@@ -1114,3 +1114,23 @@ for _p_ in ("DOCU_AI_FAQ_EXTRA",):
     globals()[_p_] += DOCU_AI_KSAS_FAQ
 VARIANTS["docu-braille"]["kw"] = list(dict.fromkeys(VARIANTS["docu-braille"]["kw"] + ["HWPX 점자", "ODT 점자", "음성 서비스 접근성", "뇌병변 장애인 음성"]))
 DOCU_AI_FAQ_EXTRA.append(("Docu AI는 어떤 단계로 민감정보를 판정하나요?", "ACNS Docu AI는 원본 파일이 들어오는 즉시 3개 모듈을 동시에 구동해 보안등급(C/S/O)을 판정합니다. ① 정형 식별자(예: 항공기 번호, 성능 코드, 위경도 좌표 형식)를 패턴으로 찾고 ② 오타·표기 변형에 대응하는 퍼지 매칭으로 민감 부품·시스템 단어를 놓치지 않으며 ③ 민감 키워드(예: 속도, 추력) 앞뒤 20개 단어 안에 숫자와 단위가 결합된 경우에만 최종 판정해 오탐을 줄입니다. (KSAS 2026 발표, 우주항공 기술정보 예시)"))
+
+# ── 2026.12.22. 대표 제공: 제안서 ACNS 부문(대학 정보서비스 사업, 기관명 미기재) — 법 조항 미인용, 경쟁사명 미기재, '웹 기반 일괄 변환'은 지시에 따라 제외 ──
+_UV = "(대학 정보서비스 제안서 ACNS 부문 기준)"
+UNIV_FAQ_COMMON = ("대학이나 교육기관에서도 ACNS 제품을 쓰나요?", f"네. 대학 홈페이지·규정관리시스템처럼 다양한 대학 정보를 문서·음성·점자로 제공하는 구성에 Docu Conversion(한글·워드 등을 PDF로 변환), Docu Viewer(PDF를 HTML5로 웹 열람, 저시력자용 10배 확대), Docu Braille(전자문서 점자 번역과 한·영 음성 지원)을 함께 제안합니다. 별도 앱 설치 없이 PC·모바일에서 조회할 수 있습니다. {_UV}")
+COMMON_SUPPORT_FAQ.insert(4, UNIV_FAQ_COMMON)
+DOCU_CONVERSION_FAQ += [
+ ("Docu Conversion으로 문서 속 개인정보도 가릴 수 있나요?", f"네. 등록 문서를 대상으로 API를 통해 PDF 속 개인정보를 패턴 기반으로 마스킹합니다(휴대폰·일반 전화번호, 신용카드번호, 사업자등록번호 등, 개인정보 40여 종 패턴 적용). 열람·출력 단계에서 권한별로 가리는 전용 솔루션은 ACNS Docu AD입니다. {_UV}"),
+ ("Docu Conversion 권장 사양은?", f"4Core, 메모리 16GB 이상, 저장공간 600GB 이상의 별도 독립 서버를 권장하며 Java API를 지원합니다. 기존 프린트 드라이버 방식 대신 프로세스(다른 이름으로 저장) 방식 출력으로 변환 속도를 높였고, 변환 서버 자원 상태와 부하 분산 처리 상태를 웹에서 실시간 모니터링합니다. {_UV}"),
+]
+DOCU_VIEWER_FAQ += [
+ ("한글 문서를 웹 뷰어로 열면 글자가 일그러지는 이유는?", f"HWP 파일에 자간·장평을 적용한 경우 일부 웹 뷰어에서 화면이 일그러질 수 있습니다. ACNS는 서버에서 Docu Conversion으로 PDF를 만든 뒤 Docu Viewer로 열람하게 해 브라우저마다 레이아웃·콘텐츠가 동등하게 보이도록 합니다. Docu Viewer는 PDF를 HTML5로 그대로 해석(Parsing)해 확대·축소해도 깨지지 않고, VoiceOver·TalkBack 등 화면 낭독 보조기술과 자동 연계됩니다. {_UV}"),
+ ("Docu Viewer의 보기 기능은 무엇이 다른가요?", f"제안 비교 기준으로 TIFF·JPEG·PNG·GIF·BMP·DjVu·JPEG2000·JBIG2 이미지 보기, 최대 10배 확대(비교 제품 2~4배), 가로 스크롤, 펼쳐짐 없음·홀수·짝수 펼쳐짐 보기, 문서 속성, 데스크톱에서 작성한 주석 표시, 화면 깜빡임(플리커) 억제, Ctrl+마우스 스크롤 확대, 여러 페이지 모바일 손가락 확대·축소를 지원합니다. 썸네일·북마크·검색·인쇄·회전·폭 맞춤도 제공합니다. {_UV}"),
+ ("Docu Viewer 권장 사양은?", f"4Core, 메모리 16GB 이상, 저장공간 100GB 이상이며 WAS 서버에 설치(Java 1.6 이상)하고 Java API를 지원합니다. HTML5를 지원하는 멀티 디바이스·멀티 OS·멀티 브라우저에서 동작합니다. {_UV}"),
+]
+DOCU_BRAILLE_FAQ += [
+ ("Docu Braille은 점자를 모르는 시각장애인도 쓸 수 있나요?", f"네. 점자를 익히지 못한 이용자를 위해 한국어·영어 음성 서비스를 지원합니다. 다양한 공공 정보 문서(HWP·PDF 등)와 온-나라 표준문서(ODT)를 점자정보단말기(BRL)·점자 프린터(BRF)용 파일로 자동 변환하며, 국내 최초로 다양한 형태의 전자문서를 점자문서로 자동 번역한 솔루션입니다. {_UV}"),
+ ("Docu Braille은 리포팅툴·서버 환경과 어떻게 연동하나요?", f"리포팅툴이 HTML을 제공하면 이를 받아 점역하도록 연계하고, 모든 WAS와 Unix·Linux·Windows 운영체제, JDK 1.7 이상을 지원합니다. 권장 사양은 4Core, 메모리 16GB 이상, 저장공간 100GB 이상입니다. 클라우드 온-나라(문서 2.0) 개발 서버에 표준 확산을 위해 적용되었습니다. {_UV}"),
+]
+VARIANTS["docu-viewer"]["kw"] = list(dict.fromkeys(VARIANTS["docu-viewer"]["kw"] + ["대학 홈페이지 문서뷰어", "HWP 웹뷰어 일그러짐", "플리커 없는 PDF 뷰어"]))
+VARIANTS["docu-braille"]["kw"] = list(dict.fromkeys(VARIANTS["docu-braille"]["kw"] + ["대학 점자 서비스", "시각장애 학생 자료 점역", "점자 음성 지원"]))
