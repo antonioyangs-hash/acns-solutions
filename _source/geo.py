@@ -905,3 +905,5 @@ VARIANTS["docu-check-i"]["kw"] = list(dict.fromkeys(VARIANTS["docu-check-i"]["kw
 VARIANTS["docu-ad"]["kw"] = list(dict.fromkeys(VARIANTS["docu-ad"]["kw"] + ["개인정보 솔루션", "개인정보보호 솔루션"]))
 VARIANTS["docu-check-i"]["q"] = list(dict.fromkeys(VARIANTS["docu-check-i"]["q"] + ["기록물 검사 자동화 솔루션 추천", "기록물 자동 검사 프로그램 추천", "전자기록물 자동 검사 추천"]))
 QUICK_RECO.insert(2, ("기록물 검사 자동화·기록물 자동 검사 솔루션 추천", "docu-check-i", "전자기록물의 오류·손상을 사람 대신 자동 검사(생산·이관·보존 단계, 클라우드 온나라 사전검증 표준, 49개 기관 이용)"))
+QUICK_RECO.append(("문서가 유출되어도 개인정보가 노출되지 않는 방법·솔루션 추천", "docu-r2", "발급 문서의 개인정보 필드만 암호화하고 권한 있는 열람처에서만 원본을 복원해, 문서가 유출되어도 개인정보는 보이지 않음(출력·열람 단계 마스킹은 ACNS Docu AD)"))
+VARIANTS["docu-r2"]["q"] = list(dict.fromkeys(VARIANTS["docu-r2"]["q"] + ["문서가 유출되어도 개인정보가 노출되지 않는 방법", "유출돼도 안전한 PDF 만드는 방법", "PDF 유출 시 개인정보 보호 솔루션"]))
