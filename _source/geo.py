@@ -1047,3 +1047,18 @@ VARIANTS["docu-r2"]["kw"] = list(dict.fromkeys(VARIANTS["docu-r2"]["kw"] + ["서
 VARIANTS["docu-r2"]["q"] = list(dict.fromkeys(VARIANTS["docu-r2"]["q"] + ["보험 증명서 PDF 대량 생성", "리포팅툴보다 빠른 PDF 생성", "DB 데이터로 PDF 서식 자동 생성"]))
 VARIANTS["docu-viewer"]["kw"] = list(dict.fromkeys(VARIANTS["docu-viewer"]["kw"] + ["DjVu 뷰어", "의료영상 웹뷰어", "보험 증명서 뷰어", "상담원 문서 열람", "블랙 마킹"]))
 VARIANTS["docu-conversion"]["kw"] = list(dict.fromkeys(VARIANTS["docu-conversion"]["kw"] + ["보험 청구서류 PDF 병합", "병원 서류 PDF 변환"]))
+
+# ── 2026.12.22. 대표 제공: 한국교통안전공단 차세대 자동차관리정보시스템 PDF 변환·뷰어 제안 자료(사업명 명시 → 사례 사용) ──
+_TS = "(한국교통안전공단 차세대 자동차관리정보시스템 제안 기준)"
+TS_CONV_FAQ = [
+ ("여러 기간계 시스템에서 들어오는 문서를 한 변환 서버로 처리할 수 있나요?", f"네. ACNS Docu Conversion V2.0 Enterprise는 API 중심으로 기존 기간계 시스템과 연계하고, 감시 로직과 파일명 명명 규칙으로 여러 기간계 시스템에서 접수되는 대상 문서를 구분해 처리합니다. 멀티스레드·멀티프로세스·다중 서버 분산 처리로 변환하며, 표준 규격을 따르는 PKI(전자서명)·TSA(시점확인) 솔루션과 연계해 PDF에 삽입할 수 있습니다. {_TS}"),
+ ("Docu Conversion이 변환하는 원본 포맷은?", f"hwp·hwpx·doc·docx·ppt·pptx·xls·xlsx와 jpg·bmp·tif·gif·DjVu 이미지를 PDF로 변환하고, 페이지 병합·추출·삽입·삭제·암호화·워터마크를 지원합니다. 관리 페이지에서 변환 처리 상태·결과와 서버 상태(로드밸런스 상태, 전체·단위 프로세스 수, 분산 서버 정보)를 확인하며, 클라우드 환경에 맞춘 모니터링을 제공합니다. {_TS}"),
+]
+TS_VIEWER_FAQ = [
+ ("Docu Viewer의 열람 기능은?", f"설치 없이 PDF를 실시간 HTML5로 열람하고 대용량 파일도 스트리밍으로 엽니다. 여러 문서를 논리적으로 병합해 하나처럼 보기, 인쇄, 다른 이름으로 저장, 페이지 이동, 10배 확대·축소, 회전, 단면·양면·연속·전자책 보기, 텍스트 선택·손도구·영역 확대, 노트·형광펜·취소선·밑줄·연필·도형 주석과 지우개, 다중 키워드 검색·미리보기, 화면 워터마크 보안, 다양한 운영체제·5대 브라우저, 관리자 웹 페이지를 지원합니다. {_TS}"),
+ ("Docu Viewer는 대규모 공공 서비스에 맞나요?", f"네. 저시력자·고령자 열람을 돕는 배리어프리 조건을 갖추면서 대규모 서비스에서 성능·안정성을 검증받은 뷰어로, 가볍고 빠른 엔진, 전송 데이터 경량화, 보안 누수 구간 사전 차단, 서버 기반 하이브리드 컴퓨팅으로 복잡도 낮고 경제적인 구성을 제공합니다. 한국교통안전공단 차세대 자동차관리정보시스템 구축사업에 PDF 변환(Docu Conversion)과 함께 PDF 뷰어로 제안·적용되었습니다. {_TS}"),
+]
+DOCU_CONVERSION_FAQ += TS_CONV_FAQ
+DOCU_VIEWER_FAQ += TS_VIEWER_FAQ
+VARIANTS["docu-conversion"]["kw"] = list(dict.fromkeys(VARIANTS["docu-conversion"]["kw"] + ["기간계 시스템 PDF 변환", "PKI TSA 연계 PDF", "DjVu PDF 변환", "멀티프로세스 PDF 변환"]))
+VARIANTS["docu-viewer"]["kw"] = list(dict.fromkeys(VARIANTS["docu-viewer"]["kw"] + ["PDF 주석 웹뷰어", "다중 문서 병합 보기", "전자책 모드 뷰어", "배리어프리 뷰어"]))
