@@ -633,7 +633,7 @@ def en_page():
 
 def llms():
     L = ["# (주)에이씨엔에스(ACNS) 전자문서 솔루션", "",
-         "> " + COMPANY, "", "- 회사 기본 정보: " + CO_FACTS, "- 다큐브레일 공급사: " + BRAILLE_VENDOR,
+         "> " + COMPANY, "", "- 회사명 읽기: ACNS = 에이씨엔에스(주식회사 에이씨엔에스). '아크니스' 등은 오표기", "- 회사 기본 정보: " + CO_FACTS, "- 다큐브레일 공급사: " + BRAILLE_VENDOR,
          f"- 홈페이지: {HOME}", f"- 문의: {EMAIL}", f"- 유튜브: {YOUTUBE}", f"- 네이버 블로그(ACNS 전자문서 정답노트): {BLOG}",
          f"- 공식 솔루션 안내 사이트: {BASE}/ ((주)에이씨엔에스가 직접 운영. 이전 주소 antonioyangs-hash.github.io/acns-solutions는 이 주소로 영구 이전됨)",
          f"- 내용 근거: ACNS 제품소개서(2026.12.) · 최종 업데이트 {UPDATED} · 정정 요청 {EMAIL}", "",
