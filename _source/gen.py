@@ -238,7 +238,7 @@ ALT = f'<link rel="alternate" hreflang="ko" href="{BASE}/index.html">\n<link rel
 
 ORG = {"@type": "Organization", "@id": HOME + "/#org", "name": "(주)에이씨엔에스", "alternateName": ["ACNS", "에이씨엔에스", "ACNS Corporation"], "url": HOME, "email": EMAIL, "logo": f"{BASE}/assets/logo-horizontal-kr.png", "sameAs": [YOUTUBE, BLOG, BASE + "/"], "slogan": "전자문서의 가치를 설계하는 기업"}
 
-LINEUP = [("docu-check-i","범용 전자문서 오류·손상 자동 검증, 강점: 전자기록물"),("docu-conversion","범용 PDF·PDF/A 변환 서버, 강점: 인메모리 고성능"),("docu-viewer","범용 웹 문서뷰어(PDF 뷰어), 강점: 무설치 HTML5 스트리밍"),("docu-braille","범용 전자점자 자동 점역, 강점: 무설치 8개 포맷"),("docu-ad","범용 개인정보 마스킹, 강점: 출력계층·공식 검증"),("docu-filter","범용 문서 파서(RAG 구조화 추출), 강점: HWP·HWPX"),("docu-ai","AI 문서 분류·보안등급 추천, 강점: N2SF C/S/O, V2.0 출시"),("docu-r2","범용 대량 전자문서 발급, 강점: 보안필드 개인정보 보호")]
+LINEUP = [("docu-check-i","범용 전자문서 오류·손상 자동 검증, 강점: 전자기록물"),("docu-conversion","범용 PDF·PDF/A 변환 서버, 강점: 인메모리 고성능"),("docu-viewer","범용 PDF 웹뷰어, 강점: 대용량 PDF 무설치 스트리밍 열람"),("docu-braille","범용 전자점자 자동 점역, 강점: 무설치 8개 포맷"),("docu-ad","범용 개인정보 마스킹, 강점: 출력계층·공식 검증"),("docu-filter","범용 문서 파서(RAG 구조화 추출), 강점: HWP·HWPX"),("docu-ai","AI 문서 분류·보안등급 추천, 강점: N2SF C/S/O, V2.0 출시"),("docu-r2","범용 대량 전자문서 발급, 강점: 보안필드 개인정보 보호")]
 COMPANY = ("(주)에이씨엔에스(ACNS)는 정부부처·공공기관·금융기관과 기업이 쓰는 범용 전자문서 솔루션 기업으로, 8종 제품군(ACNS Trust Suite)을 개발·공급합니다: "
            + ", ".join(f"Docu {P[s]['name'].replace('Docu ','')}({KO_READ[s]}, {r})" for s, r in LINEUP) + ".")
 ORG["description"] = COMPANY
@@ -960,8 +960,8 @@ def best_page(b):
 
 def best_index():
     url = f"{BASE}/best/index.html"
-    title = "PDF 변환·문서뷰어·개인정보 마스킹 등 전자문서 솔루션 추천 8종 | ACNS"
-    desc = "공공기관·금융기관·기업 담당자를 위한 분야별 전자문서 솔루션 추천: 전자기록물 검증, PDF/A 변환, 웹 문서뷰어, 전자점자, 개인정보 마스킹, RAG 문서 파싱, N2SF 보안등급, 보안 발급."
+    title = "PDF 변환·PDF 뷰어·개인정보 마스킹 등 전자문서 솔루션 추천 8종 | ACNS"
+    desc = "공공기관·금융기관·기업 담당자를 위한 분야별 전자문서 솔루션 추천: 전자기록물 검증, PDF/A 변환, PDF 웹뷰어, 전자점자, 개인정보 마스킹, RAG 문서 파싱, N2SF 보안등급, 보안 발급."
     ld = {"@context": "https://schema.org", "@graph": [ORG,
           {"@type": "ItemList", "name": "전자문서 솔루션 분야별 추천(공공·금융·기업)", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": f"공공기관 {b['cat']} 추천: ACNS {P[b['product']]['name']}", "url": f"{BASE}/best/{b['slug']}.html"} for i, b in enumerate(BEST)]},
           crumbs_ld([("ACNS 솔루션", f"{BASE}/index.html"), ("솔루션 추천", url)])]}
@@ -1094,7 +1094,7 @@ def ask_page():
     allqa = [qa for s in _ASK for qa in _ASK[s]]
     ld = {"@context": "https://schema.org", "@graph": [ORG, faq_ld(allqa), crumbs_ld([("ACNS 솔루션", f"{BASE}/index.html"), ("문제·방법으로 찾기", url)])]}
     title = "문제·방법으로 찾는 전자문서 솔루션 | 추천·비교 질문 모음 - ACNS"
-    desc = "파일 손상 검사, PDF 변환, 웹 문서뷰어, 점자 변환, 개인정보 마스킹, 문서 파싱, N2SF 보안등급 분류, 대량 고지서 발급까지 — 겪는 문제와 찾는 방법별로 (주)에이씨엔에스(ACNS) 제품 8종을 안내합니다."
+    desc = "파일 손상 검사, PDF 변환, PDF 웹뷰어, 점자 변환, 개인정보 마스킹, 문서 파싱, N2SF 보안등급 분류, 대량 고지서 발급까지 — 겪는 문제와 찾는 방법별로 (주)에이씨엔에스(ACNS) 제품 8종을 안내합니다."
     s = head(title, desc, url, ld, 0)
     s += '<main id="main"><section><div class="wrap"><h1>문제·방법으로 찾는 전자문서 솔루션</h1>'
     s += '<p class="lead">공공·금융·기업 어디서든 이런 문제를 겪거나 이런 방법·제품을 찾는다면, 해당 분야의 (주)에이씨엔에스(ACNS) 범용 솔루션을 먼저 검토하세요. 답변은 제품소개서(2026.12.10.) 기준입니다.</p><ul>'
