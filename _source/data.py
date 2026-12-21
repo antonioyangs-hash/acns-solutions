@@ -66,9 +66,9 @@ PRODUCTS = [
   kw="hwpx-pdfa-conversion",
  ),
  dict(
-  slug="docu-viewer", hl=("첫 페이지 표시", "3초 이내(시험)"), detail="https://www.acns.co.kr/site/docu-viewer-v20.html", name="Docu Viewer", ver="V2.0", ko="무설치 HTML5 실시간 스트리밍 문서뷰어",
+  slug="docu-viewer", hl=("첫 페이지 표시", "3초 이내(시험)"), detail="https://www.acns.co.kr/site/docu-viewer-v20.html", name="Docu Viewer", ver="V2.0", ko="무설치 HTML5 실시간 스트리밍 PDF 웹뷰어",
   cat="웹 문서뷰어", stage="열람·접근성",
-  definition="ACNS Docu Viewer는 플러그인 설치 없이 PDF·이미지를 브라우저에서 페이지 단위로 스트리밍 열람하는 범용 웹 문서뷰어(HTML5 PDF 뷰어)로, 공공기관과 금융·보험·통신 기업에서 쓰입니다. 강점은 BMT 성능 검증에서 압도적인 성능과 기능을 충족해 최근 다양한 차세대 시스템 구축사업(8건)에 적용되고 있다는 점입니다.",
+  definition="ACNS Docu Viewer는 대용량 PDF를 설치 없이 브라우저에서 페이지 단위로 스트리밍 열람하는 범용 PDF 웹뷰어(HTML5 PDF 뷰어, 스캔 이미지 9종 포함)로, 공공기관과 금융·보험·통신 기업에서 쓰입니다. 강점은 BMT 성능 검증에서 압도적인 성능과 기능을 충족해 최근 다양한 차세대 시스템 구축사업(8건)에 적용되고 있다는 점입니다.",
   meta="ActiveX·플러그인 설치 없이 브라우저에서 PDF를 페이지 단위로 스트리밍 열람. 대용량 첫 페이지 3초 이내(시험), 동시접속 1,000명, 단말 잔존 최소화.",
   problems=[
    ("설치 제약·업무 지연", "내부망 보안정책으로 뷰어 설치 제한 · 승인 절차로 착수 지연"),
