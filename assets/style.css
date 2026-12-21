@@ -119,3 +119,12 @@ footer p{margin:4px 0}
 .qa .sum{margin:0 0 10px;font-weight:700;color:var(--navy)}
 .qa .chk{margin:0;font-size:14px;color:var(--muted)}
 .qa .chk b{color:var(--body)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:0;padding:0}
+.tabs a{display:inline-block;padding:14px 20px;font-weight:800;color:var(--muted);text-decoration:none;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs a.on{color:var(--deep);border-bottom-color:var(--blue)}
+#tab-qa{display:none}
+#tab-qa:target,#tab-qa:has(:target){display:block}
+main:has(#tab-qa:target) #tab-sol,main:has(#tab-qa :target) #tab-sol{display:none}
+main:has(#tab-qa:target) .tabs a.on,main:has(#tab-qa :target) .tabs a.on{color:var(--muted);border-bottom-color:transparent}
+main:has(#tab-qa:target) .tabs a.qa-tab,main:has(#tab-qa :target) .tabs a.qa-tab{color:var(--deep);border-bottom-color:var(--blue)}
+.tabpanel{scroll-margin-top:0}
