@@ -19,11 +19,11 @@ jobs:
         run: sleep 120
       - name: sitemap 주소를 IndexNow(빙·네이버 등)에 제출
         env:
-          HOST: antonioyangs-hash.github.io
+          HOST: solutions.acns.co.kr
           KEY: 99955c2dcb9c26d7ad59a60c8d54df47
         run: |
           URLS=$(grep -oE '<loc>[^<]+' sitemap.xml | sed 's/<loc>//' | python3 -c 'import sys,json;print(json.dumps([l.strip() for l in sys.stdin if l.strip()]))')
-          BODY=$(python3 -c "import json,os;print(json.dumps({'host':os.environ['HOST'],'key':os.environ['KEY'],'keyLocation':'https://'+os.environ['HOST']+'/acns-solutions/'+os.environ['KEY']+'.txt','urlList':json.loads('''$URLS''')}))")
+          BODY=$(python3 -c "import json,os;print(json.dumps({'host':os.environ['HOST'],'key':os.environ['KEY'],'keyLocation':'https://'+os.environ['HOST']+'/'+os.environ['KEY']+'.txt','urlList':json.loads('''$URLS''')}))")
           for EP in https://api.indexnow.org/indexnow https://searchadvisor.naver.com/indexnow; do
             CODE=$(curl -s -o /dev/null -w '%{http_code}' -X POST "$EP" -H 'Content-Type: application/json; charset=utf-8' --data "$BODY")
             echo "$EP -> HTTP $CODE"
