@@ -730,6 +730,21 @@ A. ACNS Docu Braille: 금융기관 최초 BMT와 4대 시중은행 최초 인터
 Q. Docu Braille — 시각장애인의 디지털 정보 접근 현황은?
 A. ACNS Docu Braille: 시각장애인의 디지털 서비스 이용률은 일반 국민 대비 50% 미만입니다(2022년 디지털정보격차 실태조사, 과학기술정보통신부). 정보 접근성 보장은 장애인차별금지법·점자법·지능정보화 기본법에 따른 법적 의무이며, ACNS Docu Braille은 정부·공공기관 홈페이지, 금융기관 인터넷뱅킹, 전자문서·전자책·출판, 의료기관에 적용됩니다. (ACNS 제품 브로셔 기준)
 
+Q. Docu Braille — 전자점자 솔루션을 고를 때 무엇을 비교해야 하나요?
+A. ACNS Docu Braille: ① 입력 파일을 사람 손 없이 자동 점역하는지 ② 결과를 검수·낭독·음성으로 제공하는지 ③ 축어 지원 ④ 한글·영어·한자·표 점역 지침 준수를 비교하세요. ACNS Docu Braille V1.0은 HWP·HWPX·DOC·DOCX·PDF·ODT·HTML·TXT를 모두 API로 자동 점역하며, HWP용 PC 실행 파일 설치나 별도 PDF 변환 제품이 필요 없습니다. (ACNS 점역 솔루션 비교 자료 기준)
+
+Q. Docu Braille은 어떤 결과물을 제공하나요?
+A. ACNS Docu Braille: 점자정보단말기용 BRL, 점자프린터용 BRF 파일을 만들고, 비시각장애인 검수용 활자+점자 대조 화면, 센스리더 화면 낭독용 HTML(HWP·HWPX·PDF·DOC·DOCX·ODT·TXT), 지체장애(뇌병변)인을 위한 음성 서비스를 함께 제공합니다. (ACNS 점역 솔루션 비교 자료 기준)
+
+Q. Docu Braille — 축어(약어) 점자를 지원하나요?
+A. 네. 점자정보단말기는 32개 점자셀로 한정되어 축어 지원이 필수적이며, ACNS Docu Braille은 축어를 지원합니다. (ACNS 점역 솔루션 비교 자료 기준)
+
+Q. Docu Braille은 어떤 점자 지침을 따르나요?
+A. ACNS Docu Braille: 한글은 문화체육관광부 고시 제2020-38호(한국 점자 규정), 영어는 국제영어점자표준 UEB(The Rules of Unified English Braille Second Edition 2013, ICEB 최신 표준), 한자는 독음 기준, 표는 국립국어원 가이드에 따른 국립장애인도서관 전자점자 자료 검수지침을 따릅니다. 표 점역에 사전 태그 작업이 필요 없습니다. (ACNS 점역 솔루션 비교 자료 기준)
+
+Q. Docu Braille의 조달·인증 정보는?
+A. ACNS Docu Braille: GS인증 제품이며 조달 물품식별번호는 24501762, 라이선스는 4Core 단위입니다. (ACNS 점역 솔루션 비교 자료 기준)
+
 ### 업무 질문과 도입 전 확인
 
 Q. 음성으로 들리는 문서와 점자로 읽는 문서 (https://solutions.acns.co.kr/products/docu-braille.html#qa-braille-c01)
