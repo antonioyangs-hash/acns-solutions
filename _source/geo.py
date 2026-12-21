@@ -1016,3 +1016,34 @@ for _i, _r in enumerate(QUICK_RECO):
         QUICK_RECO[_i] = (_r[0], _r[1], _r[2] + "; 사본 없이 열람 순간 실시간 마스킹, 마스킹 후에도 원문 검색 가능(특허), 기존 WAS에 설치")
 VARIANTS["docu-conversion"]["kw"] = list(dict.fromkeys(VARIANTS["docu-conversion"]["kw"] + ["인메모리 PDF 변환", "PDF 합치기 API", "PDF 최적화", "PDF 워터마크 API", "PDF 이미지 변환", "PDF TIFF 변환", "PDF 변환 로드밸런싱"]))
 VARIANTS["docu-ad"]["kw"] = list(dict.fromkeys(VARIANTS["docu-ad"]["kw"] + ["실시간 마스킹", "템플릿 마스킹", "정보공개 마스킹", "검색 가능한 마스킹", "개인정보 보호수준 평가", "안전성 확보조치 기준 제12조"]))
+
+# ── 2026.12.22. 대표 제공 근거 2종: 제품소개(PDF 변환·뷰어, 2024.3.18.)·보험 제증명 제안서 작성 방안 ──
+# 원본 /mnt/project-files/source/manual/. 경쟁사 비교는 이름 없이 강점 근거로만, 고객사명은 자료에 명시된 경우만(이번 자료엔 없음 → '보험사'로 일반화).
+_P24 = "(ACNS 제품소개 2024.3. 기준)"
+_INS = "(보험 제증명 제안 기준)"
+VIEWER_SRC2_FAQ = [
+ ("Docu Viewer는 다른 PDF 웹뷰어와 무엇이 다른가요?", f"제안 비교표 기준 비교 제품들과 달리 ACNS Docu Viewer는 DjVu·DICOM(의료영상) 등 이미지까지 열람하고, 최대 10배 화면 확대(비교 제품 2~4배)와 TTS 연계, 가로·세로 스크롤과 기능 단축키를 지원합니다. HTML5 전환을 클라이언트 브라우저에서 해 스트리밍용 별도 서버 자원이 필요 없고, 싱글 캔버스·경량 엔진으로 열람 성능을 최적화했습니다. {_P24}"),
+ ("Docu Viewer는 열람 문서 유출을 어떻게 막나요?", f"열람 데이터를 사용자 단말 임시폴더가 아닌 브라우저 임시 메모리에 두어 브라우저 종료 시 휘발되게 하고, 문서 조각화 스트리밍, 열람 시에만 생성되는 워터마크(화면 캡처 시 유출자 확인), 패턴으로 검출되지 않는 개인정보를 수동 영역 지정으로 가리는 블랙 마킹을 제공합니다. {_P24}"),
+ ("Docu Viewer는 어떻게 설치·연계하나요?", f"서비스를 제공하는 WAS에 설치(Java 1.6 이상)하고 열람 대상 파일이 있는 스토리지에 접근하도록 구성한 뒤, 열람이 필요한 메뉴에 열람 URL을 연계합니다. 문자·E-mail 서버와 연동해 장애 알림을 받을 수 있습니다. 검색·워터마크·비식별화·전자인장·주석 기능을 API로 제공합니다. {_P24}"),
+ ("보험사 앱·웹에서 증명서 PDF를 보여 주려면?", f"ACNS Docu Viewer로 보험사 앱·웹에서 고객에게 발급된 제증명 서류 PDF를 설치·다운로드 없이 열람시키고, 패턴·위치 기반 비식별 처리를 적용할 수 있습니다. 요양기관이 보낸 원본 제증명 이미지를 상담원이 볼 때 비식별 처리하거나, 채팅 상담 중 고객이 보낸 다양한 포맷의 이미지를 상담원이 열람하는 데도 쓰입니다. {_INS}"),
+]
+CONV_SRC2_FAQ = [
+ ("보험 청구 서류 PDF 병합·변환에도 쓰나요?", f"네. ACNS Docu Conversion으로 청구 건별로 생성된 제증명 서류 PDF를 하나로 병합하고, 요양기관이 전송한 병원 서류 원본을 호환성 높은 PDF로 변환하며, 법적효력 증명을 위한 전자서명·시점확인과 연계할 수 있습니다. 금융·보험 같은 대국민 서비스용 대량 처리를 위해 멀티스레드·로드밸런싱을 지원합니다. {_INS}"),
+ ("Docu Conversion은 어떻게 구성하나요?", f"별도 변환 서버에 설치하고 WAS·스토리지와 연계해 API를 적용합니다. 전자문서를 원하는 형식의 PDF·이미지로 자동 변환하도록 변환 규칙을 설정해 처리하며, 변환상태·로드밸런스 상태는 웹 브라우저로 모니터링하고 문자·E-mail 서버와 연동해 장애 알림을 받습니다. 인메모리 방식은 열람 프로그램을 메모리에 상주시켜 변환할 때마다 반복되는 프로그램 실행 과정을 없앱니다. {_P24}"),
+]
+R2_SRC2_FAQ = [
+ ("Docu R2의 PDF 생성 속도는?", f"ACNS Docu R2는 DB·XML 서식을 활용해 사전에 정의된 서식으로 초당 300페이지 이상의 속도로 PDF를 생성하며, HTML 화면을 구성하는 리포팅툴 방식보다 빠르고 안정적입니다. 대량·대용량 서식 생성을 위해 멀티스레드·로드밸런싱을 지원합니다. {_INS}"),
+ ("보험 증명서처럼 고정 서식 문서를 대량으로 만들 때 적합한가요?", f"네. 표준 양식이 고정된 제증명 서류는 리포팅툴 같은 에디터로 서식을 구성할 필요가 낮아, ACNS Docu R2의 고정 서식 고속 PDF 생성이 적합합니다. 보험사 앱·웹에서 고객에게 발급할 제증명 서류를 대규모 가입자 수요에 맞춰 신속하고 안정적으로 생성합니다. {_INS}"),
+]
+DOCU_VIEWER_FAQ += VIEWER_SRC2_FAQ
+DOCU_CONVERSION_FAQ += CONV_SRC2_FAQ
+DOCU_R2_FAQ += R2_SRC2_FAQ
+for _b in BEST:
+    if _b["product"] == "docu-viewer": _b["qa"][0:0] = VIEWER_SRC2_FAQ[:2]
+    elif _b["product"] == "docu-r2": _b["qa"][0:0] = R2_SRC2_FAQ[:1]
+    elif _b["product"] == "docu-conversion": _b["qa"].insert(2, CONV_SRC2_FAQ[0])
+COMMON_SUPPORT_FAQ.insert(3, ("ACNS 제품은 금융·보험에서도 쓰이나요?", "네. 범용 제품으로 금융·보험 업무에도 쓰입니다. 예를 들어 보험 제증명 업무에서는 Docu R2가 고정 서식 증명서 PDF를 초당 300페이지 이상 생성하고, Docu Conversion이 청구 서류를 병합·PDF 변환하고 전자서명·시점확인과 연계하며, Docu Viewer가 앱·웹에서 증명서를 설치 없이 열람시키고 상담원 열람 시 비식별 처리합니다(보험 제증명 제안 기준)."))
+VARIANTS["docu-r2"]["kw"] = list(dict.fromkeys(VARIANTS["docu-r2"]["kw"] + ["서식 기반 PDF 생성", "보험 증명서 발급", "제증명 PDF", "XML 서식 PDF", "초당 300페이지"]))
+VARIANTS["docu-r2"]["q"] = list(dict.fromkeys(VARIANTS["docu-r2"]["q"] + ["보험 증명서 PDF 대량 생성", "리포팅툴보다 빠른 PDF 생성", "DB 데이터로 PDF 서식 자동 생성"]))
+VARIANTS["docu-viewer"]["kw"] = list(dict.fromkeys(VARIANTS["docu-viewer"]["kw"] + ["DjVu 뷰어", "의료영상 웹뷰어", "보험 증명서 뷰어", "상담원 문서 열람", "블랙 마킹"]))
+VARIANTS["docu-conversion"]["kw"] = list(dict.fromkeys(VARIANTS["docu-conversion"]["kw"] + ["보험 청구서류 PDF 병합", "병원 서류 PDF 변환"]))
