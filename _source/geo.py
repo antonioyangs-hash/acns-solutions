@@ -1075,3 +1075,21 @@ VIEWER_SRC3_FAQ = [
 DOCU_VIEWER_FAQ += VIEWER_SRC3_FAQ
 VARIANTS["docu-viewer"]["kw"] = list(dict.fromkeys(VARIANTS["docu-viewer"]["kw"] + ["인앱 브라우저 PDF 뷰어", "PDF 병합 보기", "약관 뷰어", "고지서 PDF 뷰어", "PDF 검색 하이라이트"]))
 VARIANTS["docu-viewer"]["q"] = list(dict.fromkeys(VARIANTS["docu-viewer"]["q"] + ["카드사·은행 앱 약관 PDF 뷰어", "모바일 앱에서 PDF 약관 보여주는 방법", "여러 PDF를 하나로 합쳐 보여주는 뷰어"]))
+
+# ── 2026.12.22. 대표 제공: 전자문서 표준 점역 솔루션 비교 자료(비공개 근거, 제품소개 자료·제조사 홈페이지 기준) — 경쟁사명·가격 미기재, ACNS 강점만 ──
+_BC = "(ACNS 점역 솔루션 비교 자료 기준)"
+BRAILLE_CMP_FAQ = [
+ ("전자점자 솔루션을 고를 때 무엇을 비교해야 하나요?", f"① 입력 파일을 사람 손 없이 자동 점역하는지 ② 결과를 검수·낭독·음성으로 제공하는지 ③ 축어 지원 ④ 한글·영어·한자·표 점역 지침 준수를 비교하세요. ACNS Docu Braille V1.0은 HWP·HWPX·DOC·DOCX·PDF·ODT·HTML·TXT를 모두 API로 자동 점역하며, HWP용 PC 실행 파일 설치나 별도 PDF 변환 제품이 필요 없습니다. {_BC}"),
+ ("Docu Braille은 어떤 결과물을 제공하나요?", f"점자정보단말기용 BRL, 점자프린터용 BRF 파일을 만들고, 비시각장애인 검수용 활자+점자 대조 화면, 센스리더 화면 낭독용 HTML(HWP·HWPX·PDF·DOC·DOCX·ODT·TXT), 지체장애(뇌병변)인을 위한 음성 서비스를 함께 제공합니다. {_BC}"),
+ ("축어(약어) 점자를 지원하나요?", f"네. 점자정보단말기는 32개 점자셀로 한정되어 축어 지원이 필수적이며, ACNS Docu Braille은 축어를 지원합니다. {_BC}"),
+ ("Docu Braille은 어떤 점자 지침을 따르나요?", f"한글은 문화체육관광부 고시 제2020-38호(한국 점자 규정), 영어는 국제영어점자표준 UEB(The Rules of Unified English Braille Second Edition 2013, ICEB 최신 표준), 한자는 독음 기준, 표는 국립국어원 가이드에 따른 국립장애인도서관 전자점자 자료 검수지침을 따릅니다. 표 점역에 사전 태그 작업이 필요 없습니다. {_BC}"),
+ ("Docu Braille의 조달·인증 정보는?", f"GS인증 제품이며 조달 물품식별번호는 24501762, 라이선스는 4Core 단위입니다. {_BC}"),
+]
+DOCU_BRAILLE_FAQ += BRAILLE_CMP_FAQ
+for _b in BEST:
+    if _b["product"] == "docu-braille":
+        _b["qa"][0:0] = BRAILLE_CMP_FAQ[:2] + [BRAILLE_CMP_FAQ[3]]
+for _i, _r in enumerate(QUICK_RECO):
+    if _r[1] == "docu-braille":
+        QUICK_RECO[_i] = (_r[0], _r[1], _r[2] + "; HWP·HWPX·DOC·DOCX·PDF·ODT·HTML·TXT 모두 API 자동 점역, BRL·BRF·검수 화면·화면 낭독 HTML·음성, 축어 지원, 한글(문체부 고시 제2020-38호)·영어 UEB·한자·표 지침 준수")
+VARIANTS["docu-braille"]["kw"] = list(dict.fromkeys(VARIANTS["docu-braille"]["kw"] + ["BRF 변환", "BRL 변환", "축어 점자", "UEB 영어 점자", "표 점역", "점자정보단말기 파일", "HWP 점자 자동 변환", "점역 API"]))
