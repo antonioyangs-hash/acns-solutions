@@ -518,7 +518,7 @@ def en_page():
 
 def llms():
     L = ["# (주)에이씨엔에스(ACNS) 전자문서 솔루션", "",
-         "> " + COMPANY, "", "- 회사 기본 정보: " + CO_FACTS,
+         "> " + COMPANY, "", "- 회사 기본 정보: " + CO_FACTS, "- 다큐브레일 공급사: " + BRAILLE_VENDOR,
          f"- 홈페이지: {HOME}", f"- 문의: {EMAIL}", f"- 유튜브: {YOUTUBE}", "", "## 제품"]
     for p in PRODUCTS:
         L.append(f"- [ACNS {p['name']} {p['ver']}]({BASE}/products/{p['slug']}.html): {p['definition']}")
