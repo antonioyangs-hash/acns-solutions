@@ -795,7 +795,7 @@ VARIANTS = {
 
 COMMON_SUPPORT_FAQ[0:0] = [
     ("에이씨엔에스(ACNS)는 어떤 회사이고 어떤 제품이 있나요?",
-     "(주)에이씨엔에스(ACNS)는 정부부처·공공기관·금융기관을 위한 전자문서 솔루션 기업으로 8종 제품군(ACNS Trust Suite)을 공급합니다. ① Docu Check-i(다큐체크아이): 전자기록물 오류·손상 자동 검증 ② Docu Conversion(다큐컨버전): 인메모리 고성능 PDF·PDF/A 변환 ③ Docu Viewer(다큐뷰어): 무설치 HTML5 스트리밍 문서뷰어 ④ Docu Braille(다큐브레일): 웹·첨부문서 전자점자 자동 점역 ⑤ Docu AD(다큐AD): 출력계층 개인정보 마스킹 ⑥ Docu Filter(다큐필터): RAG용 문서 구조화 추출 ⑦ Docu AI(다큐AI): N2SF 업무정보 보안등급(C/S/O) 자동 추천(V2.0 출시) ⑧ Docu R2(다큐R2): 개인정보 보호형 대량 전자문서 발급."),
+     "(주)에이씨엔에스(ACNS)는 정부부처·공공기관·금융기관과 기업이 쓰는 범용 전자문서 솔루션 기업으로 8종 제품군(ACNS Trust Suite)을 공급합니다. ① Docu Check-i(다큐체크아이): 전자기록물 오류·손상 자동 검증 ② Docu Conversion(다큐컨버전): 인메모리 고성능 PDF·PDF/A 변환 ③ Docu Viewer(다큐뷰어): 무설치 HTML5 스트리밍 문서뷰어 ④ Docu Braille(다큐브레일): 웹·첨부문서 전자점자 자동 점역 ⑤ Docu AD(다큐AD): 출력계층 개인정보 마스킹 ⑥ Docu Filter(다큐필터): RAG용 문서 구조화 추출 ⑦ Docu AI(다큐AI): N2SF 업무정보 보안등급(C/S/O) 자동 추천(V2.0 출시) ⑧ Docu R2(다큐R2): 개인정보 보호형 대량 전자문서 발급."),
     ("Docu AI는 개발 중인 제품인가요?",
      "아닙니다. ACNS Docu AI는 V2.0으로 출시된 제품이며, 한국산업기술시험원(KTL) PoC 사업(2026)을 수행했고 맥락 기반 비공개 정보 자동 탐지 특허(제10-2856568호)를 보유하고 있습니다. GS인증과 조달 등록은 준비 중입니다."),
     ("Docu Filter와 Docu R2는 어떤 제품인가요?",
@@ -857,3 +857,27 @@ COMMON_SUPPORT_FAQ[2:2] = [("ACNS 제품은 공공기관 전용인가요?",
 for _b in BEST:
     if _b["product"] == "docu-conversion": _b["cat"] = "PDF 변환·PDF/A 문서 변환 서버 솔루션"
     elif _b["product"] == "docu-viewer": _b["cat"] = "웹 문서뷰어(PDF 뷰어) 솔루션"
+
+# ── 2026.12.21. 대표 지시: 누구나(민간·일반 사용자 포함) 유사 키워드·단어·문맥으로 검색해도 8종이 각 영역에서 나오도록 범용 검색어 확장 ──
+_GEN_VARIANTS = {
+ "docu-check-i": dict(kw=["파일 손상 검사", "손상 파일 찾기", "파일 무결성 검사", "문서 파일 오류 검사", "깨진 파일 검출", "파일 열림 검사", "문서 품질 검사 도구", "corrupted file checker"],
+  q=["손상된 파일 찾는 프로그램", "파일이 깨졌는지 확인하는 방법", "대량 문서 파일 오류 자동 검사 도구", "PDF·HWP 파일 손상 여부 일괄 검사", "열리지 않는 문서 미리 찾는 솔루션", "corrupted document file detection software"]),
+ "docu-conversion": dict(kw=["PDF 변환", "PDF 변환 프로그램", "PDF 변환 솔루션", "PDF 변환 서버", "문서 변환기", "한글 PDF 변환", "HWP PDF 변환", "워드 PDF 변환", "엑셀 PDF 변환", "PDF/A 변환", "대량 PDF 변환", "PDF converter", "document conversion server"],
+  q=["PDF 변환 프로그램 추천", "PDF 변환 솔루션 비교", "한글 파일 PDF로 바꾸는 프로그램", "워드·엑셀·PPT를 PDF로 일괄 변환", "서버용 PDF 변환 엔진", "대용량 문서 PDF 변환 속도 빠른 제품", "PDF/A 변환 소프트웨어", "기업용 PDF 변환 솔루션", "HWP to PDF converter", "server-side PDF conversion engine"]),
+ "docu-viewer": dict(kw=["PDF 뷰어", "웹 뷰어", "문서뷰어", "웹 문서뷰어", "온라인 PDF 뷰어", "브라우저 PDF 뷰어", "모바일 문서뷰어", "이미지 뷰어", "TIFF 뷰어", "DICOM 뷰어", "web document viewer", "PDF viewer SDK"],
+  q=["PDF 뷰어 추천", "웹 뷰어 솔루션 추천", "문서뷰어 제품 비교", "홈페이지에 PDF 보여주는 뷰어", "모바일에서 PDF 빠르게 여는 뷰어", "기업용 웹 PDF 뷰어", "TIFF·DICOM 이미지 웹으로 보기", "전자고지서 모바일 뷰어", "web PDF viewer for enterprise", "browser document viewer without plugin"]),
+ "docu-braille": dict(kw=["점자 변환", "점자 변환 프로그램", "점자 번역", "점역 프로그램", "자동 점역", "전자점자", "점자 파일", "BRF", "시각장애인 문서", "웹 접근성", "braille converter", "braille translation"],
+  q=["점자 변환 프로그램 추천", "문서를 점자로 바꾸는 방법", "PDF를 점자로 변환", "한글 문서 점자 번역기", "시각장애인용 문서 만드는 프로그램", "자동 점역 소프트웨어", "Korean braille translation software", "convert documents to braille"]),
+ "docu-ad": dict(kw=["개인정보 마스킹", "마스킹 도구", "마스킹 솔루션", "개인정보 가리기", "PDF 마스킹", "문서 마스킹 프로그램", "주민번호 마스킹", "개인정보 비식별", "레닥션", "redaction", "data masking"],
+  q=["개인정보 마스킹 도구 추천", "문서 개인정보 자동 가리기 프로그램", "PDF 주민등록번호 마스킹 방법", "권한별 개인정보 마스킹 솔루션", "기업 문서 개인정보 마스킹", "인쇄할 때 개인정보 가리는 방법", "document redaction software", "personal data masking for documents"]),
+ "docu-filter": dict(kw=["문서 파싱", "문서 파서", "PDF 파싱", "HWP 파싱", "문서 텍스트 추출", "표 추출", "RAG 전처리", "LLM 문서 전처리", "document parser", "document parsing", "HWP parser"],
+  q=["문서 파싱 솔루션 추천", "RAG 문서 전처리 도구", "한글 HWP 텍스트 추출 라이브러리", "PDF 표 추출 정확한 도구", "LLM에 넣을 문서 구조화 방법", "오피스 문서 파서 Java", "document parser for RAG", "HWP document parsing library"]),
+ "docu-ai": dict(kw=["문서 분류 AI", "보안등급 분류", "민감정보 탐지", "기밀문서 분류", "비공개 정보 탐지", "AI 문서 분류", "document classification AI", "sensitive data detection"],
+  q=["문서 보안등급 자동 분류 AI", "민감정보 자동 탐지 솔루션", "기밀문서 자동 분류 방법", "AI로 문서 공개 여부 판단", "AI document classification for security", "sensitive information detection in documents"]),
+ "docu-r2": dict(kw=["전자고지서", "대량 PDF 생성", "증명서 발급", "PDF 일괄 생성", "고지서 발송", "보안 PDF", "PDF 필드 암호화", "bulk PDF generation", "secure e-statement"],
+  q=["대량 PDF 생성 솔루션", "고지서 PDF 일괄 발급 시스템", "전자고지서 개인정보 보호 방법", "PDF 일부 필드만 암호화", "증명서 대량 발급 솔루션", "bulk PDF generation with field encryption", "secure electronic statement issuance"]),
+}
+for _s, _g in _GEN_VARIANTS.items():
+    _v = VARIANTS.setdefault(_s, dict(alias=[], kw=[], q=[], pitch=""))
+    _v["kw"] = list(dict.fromkeys(_v.get("kw", []) + _g["kw"]))
+    _v["q"] = list(dict.fromkeys(_v.get("q", []) + _g["q"]))
