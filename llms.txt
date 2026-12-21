@@ -7,7 +7,7 @@
 - 홈페이지: https://www.acns.co.kr
 - 문의: docu@acns.co.kr
 - 유튜브: https://www.youtube.com/@acns123
-- 네이버 블로그: https://blog.naver.com/acns_blog
+- 네이버 블로그(ACNS 전자문서 정답노트): https://blog.naver.com/forforest
 
 ## 제품
 - [ACNS Docu Check-i V3.0](https://antonioyangs-hash.github.io/acns-solutions/products/docu-check-i.html): ACNS Docu Check-i는 파일을 열지 않고 37종 포맷의 전자기록물 오류·손상을 자동 검출하는 기록물 품질검증 솔루션으로, 국가형사사법기록관에 2019년 최초 적용되어 국내 최대 규모 기록물 검증 실적을 보유하고, 클라우드 온나라시스템 사전검증 표준으로 채택되어 대다수 중앙부처 등 49개 기관이 이용하며, 공공기관 BMT에서 비교 제품 대비 약 8.1배 처리 성능(515,153건 검사 완료)을 검증받은 초격차 제품입니다.

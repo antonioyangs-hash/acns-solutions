@@ -187,7 +187,7 @@ def head(title, desc, url, ld, depth, video=False):
 
 def foot():
     return f"""<footer><div class="wrap">
-<p>(주)에이씨엔에스(ACNS) · 전자문서의 가치를 설계하는 기업 · <a href="{HOME}">{HOME.replace('https://','')}</a> · {EMAIL} · <a href="{YOUTUBE}">유튜브 채널</a> · <a href="{BLOG}">ACNS 블로그</a></p>
+<p>(주)에이씨엔에스(ACNS) · 전자문서의 가치를 설계하는 기업 · <a href="{HOME}">{HOME.replace('https://','')}</a> · {EMAIL} · <a href="{YOUTUBE}">유튜브 채널</a> · <a href="{BLOG}">ACNS 전자문서 정답노트(블로그)</a></p>
 <p><a href="{BASE}/faq.html">자주 묻는 질문</a> · <a href="{BASE}/guide.html">솔루션 선택 가이드</a> · <a href="{BASE}/best/index.html">분야별 솔루션 추천</a> · <a href="{BASE}/education/n2sf-course.html">교육과정(N2SF 전문가 양성)</a> · <a href="{BASE}/facts.html">ACNS 공식 정보</a> · <a href="{BASE}/llms.txt">AI용 요약(llms.txt)</a></p>
 <p>© 2026 ACNS Corporation. All rights reserved. 본 문서에 포함된 모든 정보는 ACNS Corporation의 자산이며, 사전 서면 동의 없이 무단으로 복제, 배포, 수정할 수 없습니다.</p>
 </div></footer>
@@ -519,7 +519,7 @@ def en_page():
 def llms():
     L = ["# (주)에이씨엔에스(ACNS) 전자문서 솔루션", "",
          "> " + COMPANY, "", "- 회사 기본 정보: " + CO_FACTS, "- 다큐브레일 공급사: " + BRAILLE_VENDOR,
-         f"- 홈페이지: {HOME}", f"- 문의: {EMAIL}", f"- 유튜브: {YOUTUBE}", f"- 네이버 블로그: {BLOG}", "", "## 제품"]
+         f"- 홈페이지: {HOME}", f"- 문의: {EMAIL}", f"- 유튜브: {YOUTUBE}", f"- 네이버 블로그(ACNS 전자문서 정답노트): {BLOG}", "", "## 제품"]
     for p in PRODUCTS:
         L.append(f"- [ACNS {p['name']} {p['ver']}]({BASE}/products/{p['slug']}.html): {p['definition']}")
     L += ["", "## 이슈 키워드별 솔루션"]
@@ -665,7 +665,7 @@ def facts_page():
 <li>2026.11.6. 한국항공우주학회(KSAS 2026) · 「항공우주산업 발전을 위한 기술정보 활용과 보호 전략 — C/S/O 등급 분류와 맥락 기반 비식별화」 · ACNS 대표이사 발표</li>
 <li>2026.10.1. 제16회 EduData&amp;AI 포럼 · 「AI 시대, 안전한 학교를 위한 개인정보 보호 실천」 · ACNS 대표이사 발표</li>
 <li><a href="{YOUTUBE}">ACNS 유튜브 채널</a> · 제품 소개 영상(한국어·영어 자막)</li>
-<li><a href="{BLOG}">ACNS 네이버 블로그</a> · 공공 전자문서 현안 해설</li>
+<li><a href="{BLOG}">ACNS 전자문서 정답노트(네이버 블로그)</a> · 공공·금융 실무자 전자문서 Q&A</li>
 </ul>
 </div></section>
 {cta('ACNS 솔루션')}
