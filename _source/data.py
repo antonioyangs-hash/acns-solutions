@@ -1,14 +1,14 @@
 # -*- coding: utf-8 -*-
 # 모든 수치·사례는 제품소개서(2026.12.10. 버전) 기재 내용 기준
 
-BASE = "https://antonioyangs-hash.github.io/acns-solutions"
+BASE = "https://solutions.acns.co.kr"
 LINEUP = "https://www.acns.co.kr/Line-up.html"
 BROCHURE = "https://www.acns.co.kr/site/brochure.html"
 CONTACT = "https://www.acns.co.kr/support.html?type=sales"
 YOUTUBE = "https://www.youtube.com/@acns123"
 HOME = "https://www.acns.co.kr"
 EMAIL = "docu@acns.co.kr"
-UPDATED = "2026-12-20"
+UPDATED = "2026-12-21"
 
 PRODUCTS = [
  dict(
@@ -241,7 +241,7 @@ KEYWORDS = [
   kws=["HWPX 변환", "HWP HWPX 일괄 전환", "PDF/A 변환 솔루션", "문서 변환 서버"]),
  dict(slug="no-install-web-viewer", product="docu-viewer",
   title="설치 없는 웹 문서뷰어 도입 기준", q="보안망에서 설치 없이 PDF를 빠르게 열람하려면?",
-  answer="HTML5 기반 무설치 스트리밍 뷰어로 필요한 페이지부터 전송하고 단말에 파일을 남기지 않는 방식이 적합합니다. ACNS Docu Viewer는 대용량 첫 페이지를 3초 이내(시험 기준)에 표시합니다.",
+  answer="HTML5 기반 무설치 스트리밍 뷰어로 필요한 페이지부터 전송하고 단말 잔존을 최소화하는 방식이 적합합니다. ACNS Docu Viewer는 대용량 첫 페이지를 3초 이내(시험 기준)에 표시합니다.",
   why=["내부망 보안정책으로 뷰어 설치 제한", "N2SF 등급별 보안통제 → 단말 잔존 최소화 요구", "대용량 문서 전체 다운로드 → 모바일 대기 증가"],
   steps=["설치 없는 브라우저 열람 여부 확인", "페이지 단위 스트리밍 여부 확인", "임시파일·잔존 데이터 처리 방식 확인", "워터마크·인쇄 권한 등 출력 통제 확인"],
   criteria=[("무설치", "플러그인·ActiveX 불필요", "지원"), ("스트리밍", "필요한 페이지부터 전송", "지원"), ("단말 잔존", "메모리 표시·종료 시 정리", "지원"), ("성능", "동시접속·응답 시험 결과", "1,000명 · 452.5 TPS"), ("접근성", "확대·음성낭독", "10배 확대 · TTS")],
