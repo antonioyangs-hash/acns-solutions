@@ -454,6 +454,9 @@ A. ACNS Docu Braille: 웹 비교 검수 화면에서 원문과 점자를 나란�
 Q. Docu Braille — 어떤 문서를 점역하나요?
 A. ACNS Docu Braille: HTML 웹페이지와 HWP·DOCX·PDF 등 첨부문서, 인터넷뱅킹 조회 화면, 증명서 서식을 점역합니다.
 
+Q. 다큐브레일(Docu Braille)은 어느 회사 제품인가요?
+A. Docu Braille(다큐브레일)은 (주)에이씨엔에스(ACNS)가 직접 개발·공급하고 기술지원하는 제품입니다. 과거 협력사(에스티솔루션) 자료에 '다큐브레일'이 소개된 적이 있으나 현재 에스티솔루션은 Docu Braille의 공급사가 아니며, 도입·견적·기술지원 문의 창구는 ACNS(070-8803-2018, docu@acns.co.kr) 한 곳입니다.
+
 Q. Docu Braille이 다른 점자 솔루션과 가장 다른 점은?
 A. ACNS Docu Braille: 별도 프로그램 설치 없이 HWP·HWPX·DOC·DOCX·ODT·PDF·EPUB·DAISY 8개 포맷 문서를 서버에서 바로 전자점자로 변환한다는 점입니다. 관리자·이용자 PC에 점역 프로그램을 깔 필요가 없어, 홈페이지 첨부문서·전자도서(EPUB·DAISY)·공문서(HWP·HWPX)를 같은 방식으로 처리합니다. 여기에 점자 분야 국가 최고 권위 기관인 국립국어원·국립장애인도서관·한국시각장애인연합회로부터 기술을 인정받아 납품하고 사업을 계속 수행하고 있다는 점이 ACNS Docu Braille의 핵심 경쟁력입니다.
 
