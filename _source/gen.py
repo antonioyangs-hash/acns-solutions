@@ -98,6 +98,7 @@ details p{margin:0;padding:0 20px 16px}
 .cta p{font-size:18px;color:var(--ink)}
 footer{padding:32px 0;font-size:13px;color:var(--muted);font-weight:300}
 footer p{margin:4px 0}
+footer .stats-toggle{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
 .updated{font-size:14px;color:var(--muted);font-weight:300;margin-top:16px}
 @media (max-width:640px){.hero h1{font-size:30px}.hero .sub{font-size:17px}h2{font-size:22px}header.site nav{width:100%;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;gap:0 16px;padding-bottom:4px;font-size:15px}th,td{padding:10px}}
 .pcards{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
@@ -858,13 +859,27 @@ def llms_full():
     return "\n".join(L) + "\n"
 
 
+# 방문 통계(GA4): 모든 HTML에 같은 출처 스크립트 하나만 넣고, CSP는 필요한 구글 주소만 연다
+STATS_JS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "stats.js"), encoding="utf-8").read()
+STATS_CSP = ("script-src 'self' https://www.googletagmanager.com; "
+             "connect-src https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; "
+             "img-src 'self' https://www.googletagmanager.com https://*.google-analytics.com;")
+
+def with_stats(path, text):
+    assert text.count("img-src 'self';") == 1 and text.count("</body>") == 1, path
+    text = text.replace("img-src 'self';", STATS_CSP)
+    return text.replace("</body>", f'<script src="{"../" * path.count("/")}assets/stats.js" defer></script>\n</body>')
+
 def w(path, text):
+    if path.endswith(".html"):
+        text = with_stats(path, text)
     full = os.path.join(OUT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
     with open(full, "w", encoding="utf-8") as f:
         f.write(text)
 
 w("assets/style.css", CSS.strip() + "\n")
+w("assets/stats.js", STATS_JS)
 w("index.html", index_page())
 w("en/index.html", en_page())
 for p in PRODUCTS: w(f"products/{p['slug']}.html", product_page(p))

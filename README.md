@@ -14,4 +14,10 @@
 - `llms.txt`, `sitemap.xml`, `robots.txt`
 - `_source/`: 페이지 생성 스크립트 (`python3 _source/gen.py <출력폴더>`)
 
+## 방문 통계
+
+- 구글 애널리틱스(GA4) 측정 ID `G-CKT65QMS1H`, 원본 `_source/stats.js` → 생성 시 `assets/stats.js`로 복사
+- 수집 항목: 페이지 조회, 본문 항목별 읽은 시간(`content_read`), 실제 체류 단계(`stay_reached`), 펼친 질문(`faq_open`), 문의 클릭(`contact_click`)
+- 광고 신호 미사용, 페이지 하단 '통계 수집 거부' 버튼 제공
+
 © 2026 ACNS Corporation. All rights reserved.
