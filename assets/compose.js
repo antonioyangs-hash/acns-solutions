@@ -60,7 +60,7 @@
     // 3색 닷
     [[C.red, -60], [C.lblue, 0], [C.yel, 60]].forEach(([c, dx]) => { x.fillStyle = c; x.beginPath(); x.arc(W / 2 + dx, 470, 18 * e, 0, 7); x.fill(); });
     x.globalAlpha = e; x.textAlign = 'center';
-    x.fillStyle = C.yel; x.font = '800 58px Pretendard'; x.fillText(ep.end.kicker, W / 2, 610);
+    x.fillStyle = C.yel; fitFont(x, ep.end.kicker, 800, 58, W - 90); x.fillText(ep.end.kicker, W / 2, 610);
     const ps = fitFont(x, ep.end.product, 900, 132, W - 120); x.fillStyle = '#FFFFFF'; x.fillText(ep.end.product, W / 2, 610 + 70 + ps);
     x.font = '700 56px Pretendard'; x.fillStyle = '#FFFFFF';
     ep.end.desc.split('\n').forEach((l, i) => x.fillText(l, W / 2, 960 + i * 78));
