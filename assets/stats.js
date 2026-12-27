@@ -11,7 +11,8 @@
   var ID = "G-CKT65QMS1H", HOST = "solutions.acns.co.kr", OFF_KEY = "acns-stats-off";
   var IDLE_MS = 30000, MIN_READ = 3, UNIT = "li.qa, details[open], section, .hero";
   var STAYS = [[10, "1) 10초 이상"], [30, "2) 30초 이상"], [60, "3) 1분 이상"], [180, "4) 3분 이상"]];
-  var en = document.documentElement.lang === "en";
+  var en = document.documentElement.lang === "en", ja = document.documentElement.lang === "ja";
+  function T(k, e, j) { return ja ? j : (en ? e : k); }
 
   function isOff() { try { return localStorage.getItem(OFF_KEY) === "1"; } catch (e) { return false; } }
   function setOff(v) { try { v ? localStorage.setItem(OFF_KEY, "1") : localStorage.removeItem(OFF_KEY); } catch (e) {} }
@@ -21,12 +22,13 @@
     var box = document.querySelector("footer .wrap");
     if (!box) return;
     var p = document.createElement("p"), b = document.createElement("button");
-    p.appendChild(document.createTextNode(en
-      ? "This site uses Google Analytics cookies to measure visits and reading time. "
-      : "이 사이트는 방문 통계(조회 페이지·체류 시간) 확인을 위해 구글 애널리틱스 쿠키를 사용합니다. "));
+    p.appendChild(document.createTextNode(T(
+      "이 사이트는 방문 통계(조회 페이지·체류 시간) 확인을 위해 구글 애널리틱스 쿠키를 사용합니다. ",
+      "This site uses Google Analytics cookies to measure visits and reading time. ",
+      "当サイトでは、閲覧ページや滞在時間などのアクセス状況を把握するため、Googleアナリティクスのクッキーを使用しています。")));
     b.type = "button";
     b.className = "stats-toggle";
-    b.textContent = isOff() ? (en ? "Statistics off · turn on" : "통계 수집 꺼짐 · 다시 켜기") : (en ? "Turn off statistics" : "통계 수집 거부");
+    b.textContent = isOff() ? T("통계 수집 꺼짐 · 다시 켜기", "Statistics off · turn on", "収集停止中・再開する") : T("통계 수집 거부", "Turn off statistics", "収集を拒否する");
     b.addEventListener("click", function () { setOff(!isOff()); location.reload(); });
     p.appendChild(b);
     box.appendChild(p);
