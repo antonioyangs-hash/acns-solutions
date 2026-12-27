@@ -182,7 +182,7 @@ def trust_ld(ld, title, desc, url):
     g = list(ld["@graph"])
     g.append({"@type": "WebSite", "@id": SITE_ID, "url": BASE + "/", "name": "ACNS 전자문서 솔루션", "alternateName": "ACNS Solutions",
               "inLanguage": "ko", "publisher": {"@id": HOME + "/#org"}, "copyrightHolder": {"@id": HOME + "/#org"}})
-    g.append({"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": title, "description": desc, "inLanguage": "en" if "/en/" in url else "ko",
+    g.append({"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": title, "description": desc, "inLanguage": "en" if "/en/" in url else ("ja" if "/ja/" in url else "ko"),
               "isPartOf": {"@id": SITE_ID}, "publisher": {"@id": HOME + "/#org"}, "author": {"@id": HOME + "/#org"},
               "dateModified": UPDATED, "isBasedOn": BROCHURE, "primaryImageOfPage": {"@type": "ImageObject", "url": LOGO}})
     return {**ld, "@graph": g}
@@ -222,7 +222,7 @@ def head(title, desc, url, ld, depth, video=False):
 <a class="skip" href="#main">본문 바로가기</a>
 <header class="site"><div class="wrap">
 <a href="{pre}index.html"><img src="{pre}assets/logo-horizontal-kr.png" alt="에이씨엔에스(ACNS)" width="166" height="28"></a>
-<nav aria-label="주요 메뉴"><a href="{pre}index.html">솔루션 전체</a><a href="{pre}index.html#topics">이슈 키워드</a><a href="{pre}index.html#questions">업무 가이드</a><a href="{pre}index.html#tab-qa">업무 질문 {QA_N}선</a><a href="{pre}education/n2sf-course.html">교육과정</a><a href="{HOME}">ACNS 홈페이지</a><a href="{CONTACT}">도입 문의</a><a href="{pre}en/index.html" hreflang="en" lang="en">English</a></nav>
+<nav aria-label="주요 메뉴"><a href="{pre}index.html">솔루션 전체</a><a href="{pre}index.html#topics">이슈 키워드</a><a href="{pre}index.html#questions">업무 가이드</a><a href="{pre}index.html#tab-qa">업무 질문 {QA_N}선</a><a href="{pre}education/n2sf-course.html">교육과정</a><a href="{HOME}">ACNS 홈페이지</a><a href="{CONTACT}">도입 문의</a><a href="{pre}en/index.html" hreflang="en" lang="en">English</a><a href="{pre}ja/index.html" hreflang="ja" lang="ja">日本語</a></nav>
 </div></header>
 """
 
@@ -235,7 +235,7 @@ def foot():
 </div></footer>
 </body></html>"""
 
-ALT = f'<link rel="alternate" hreflang="ko" href="{BASE}/index.html">\n<link rel="alternate" hreflang="en" href="{BASE}/en/index.html">\n'
+ALT = f'<link rel="alternate" hreflang="ko" href="{BASE}/index.html">\n<link rel="alternate" hreflang="en" href="{BASE}/en/index.html">\n<link rel="alternate" hreflang="ja" href="{BASE}/ja/index.html">\n'
 
 ORG = {"@type": "Organization", "@id": HOME + "/#org", "name": "(주)에이씨엔에스", "alternateName": ["ACNS", "에이씨엔에스", "ACNS Corporation"], "url": HOME, "email": EMAIL, "logo": f"{BASE}/assets/logo-horizontal-kr.png", "sameAs": [YOUTUBE, BLOG, BASE + "/"], "slogan": "전자문서의 가치를 설계하는 기업"}
 
@@ -593,6 +593,7 @@ def en_page():
 <link rel="canonical" href="{url}">
 <link rel="alternate" hreflang="en" href="{url}">
 <link rel="alternate" hreflang="ko" href="{BASE}/index.html">
+<link rel="alternate" hreflang="ja" href="{BASE}/ja/index.html">
 <meta name="robots" content="index,follow,max-snippet:-1">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{E(title)}">
@@ -607,7 +608,7 @@ def en_page():
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
 <a href="index.html"><img src="../assets/logo-horizontal-kr.png" alt="ACNS" width="166" height="28"></a>
-<nav aria-label="Main menu"><a href="../index.html" hreflang="ko">한국어</a><a href="../index.html#tab-qa" hreflang="ko">Q&amp;A {QA_N} (Korean)</a><a href="{YOUTUBE}">YouTube</a><a href="mailto:{EMAIL}">Contact</a></nav>
+<nav aria-label="Main menu"><a href="../index.html" hreflang="ko">한국어</a><a href="../ja/index.html" hreflang="ja" lang="ja">日本語</a><a href="../index.html#tab-qa" hreflang="ko">Q&amp;A {QA_N} (Korean)</a><a href="{YOUTUBE}">YouTube</a><a href="mailto:{EMAIL}">Contact</a></nav>
 </div></header>
 <main id="main">
 <div class="hero"><div class="wrap">
@@ -624,6 +625,68 @@ def en_page():
 <section class="cta" aria-labelledby="cta-h"><div class="wrap">
 <h2 id="cta-h">Talk to us</h2>
 <p>Email {EMAIL} · Phone +82-70-8803-2018 · <a href="{HOME}">{HOME.replace('https://','')}</a> (Korean)</p>
+</div></section>
+</main>
+<footer><div class="wrap">
+<p>ACNS Co., Ltd. · <a href="{HOME}">{HOME.replace('https://','')}</a> · {EMAIL} · <a href="{YOUTUBE}">YouTube</a></p>
+<p>© 2026 ACNS Corporation. All rights reserved.</p>
+</div></footer>
+</body></html>"""
+
+def ja_page():
+    url = f"{BASE}/ja/index.html"
+    title = "ACNS 電子文書ソリューション | 電子記録物の検証・変換・閲覧・個人情報保護・アクセシビリティ"
+    desc = "ACNS（韓国）は、政府機関・公共機関・金融機関向けの電子文書ソリューションを提供しています。記録物の検証、HWP/PDF変換、インストール不要のビューア、点字変換、個人情報マスキング、RAG向け文書解析、セキュリティ等級推薦、セキュアなPDF発行に対応しています。"
+    ld = {"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": HOME + "/#org", "name": "ACNS Co., Ltd.", "alternateName": ["ACNS", "(주)에이씨엔에스"], "url": HOME, "email": EMAIL, "sameAs": [YOUTUBE, BLOG]},
+        {"@type": "ItemList", "name": "ACNS Trust Suite", "inLanguage": "ja", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": f"ACNS {P[s]['name']}", "description": d} for i, (s, h, d, v) in enumerate(JA_PRODUCTS)]}]}
+    ld = trust_ld(ld, title, desc, url)
+    ld["@graph"][0].update({"logo": LOGO, "sameAs": [YOUTUBE, BASE + "/"]})
+    cards = "".join(f'<div class="card"><span class="chip soft">{E(P[s]["name"])} {E(P[s]["ver"])}</span><h3>{E(h)}</h3><p>{E(d)}</p><p class="links"><a href="{v}">紹介動画を見る（YouTube）</a> · <a href="../products/{s}.html" hreflang="ko">韓国語ページ</a></p></div>' for s, h, d, v in JA_PRODUCTS)
+    return f"""<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="naver-site-verification" content="b6b9b7b03d70d55bdfe93ec281aaa00943bea56e">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>{E(title)}</title>
+<meta name="description" content="{E(desc)}">
+<link rel="canonical" href="{url}">
+<link rel="alternate" hreflang="ja" href="{url}">
+<link rel="alternate" hreflang="ko" href="{BASE}/index.html">
+<link rel="alternate" hreflang="en" href="{BASE}/en/index.html">
+<meta name="robots" content="index,follow,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{E(title)}">
+<meta property="og:description" content="{E(desc)}">
+<meta property="og:url" content="{url}">
+<meta property="og:locale" content="ja_JP">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="site"><div class="wrap">
+<a href="index.html"><img src="../assets/logo-horizontal-kr.png" alt="ACNS" width="166" height="28"></a>
+<nav aria-label="メインメニュー"><a href="../index.html" hreflang="ko" lang="ko">한국어</a><a href="../en/index.html" hreflang="en" lang="en">English</a><a href="{YOUTUBE}">YouTube</a><a href="mailto:{EMAIL}">お問い合わせ</a></nav>
+</div></header>
+<main id="main">
+<div class="hero"><div class="wrap">
+<span class="tag">ACNS Trust Suite 2027</span>
+<h1>公共機関の電子文書を、<br>検証から閲覧まで</h1>
+<p class="def">ACNS Co., Ltd.は、韓国の電子文書ソリューション企業です。検証・変換・閲覧・アクセシビリティ・個人情報保護を一つの仕組みとして設計し、8つのソリューションで政府機関・公共機関・金融機関の業務を支えています。</p>
+<a class="btn pri" href="mailto:{EMAIL}">お問い合わせ</a><a class="btn sec" href="{YOUTUBE}">YouTubeチャンネル</a>
+</div></div>
+<section aria-labelledby="h-list"><div class="wrap">
+<h2 id="h-list">8つのソリューション</h2>
+<p class="lead">製品名は正式名称で表記しています。各製品の詳細ページは韓国語です。</p>
+<div class="grid" style="margin-top:20px">{cards}</div>
+</div></section>
+<section class="cta" aria-labelledby="cta-h"><div class="wrap">
+<h2 id="cta-h">お問い合わせ</h2>
+<p>メール {EMAIL} · 電話 +82-70-8803-2018 · <a href="{HOME}">{HOME.replace('https://','')}</a>（韓国語）</p>
 </div></section>
 </main>
 <footer><div class="wrap">
@@ -658,7 +721,7 @@ def llms():
     return "\n".join(L) + "\n"
 
 def sitemap():
-    urls = [f"{BASE}/index.html", f"{BASE}/en/index.html"] + [f"{BASE}/products/{p['slug']}.html" for p in PRODUCTS] + [f"{BASE}/keywords/{k['slug']}.html" for k in KEYWORDS] + [f"{BASE}/topics/{t['slug']}.html" for t in TOPICS] + [f"{BASE}/faq.html", f"{BASE}/guide.html", f"{BASE}/facts.html", f"{BASE}/best/index.html"] + [f"{BASE}/best/{b['slug']}.html" for b in BEST]
+    urls = [f"{BASE}/index.html", f"{BASE}/en/index.html", f"{BASE}/ja/index.html"] + [f"{BASE}/products/{p['slug']}.html" for p in PRODUCTS] + [f"{BASE}/keywords/{k['slug']}.html" for k in KEYWORDS] + [f"{BASE}/topics/{t['slug']}.html" for t in TOPICS] + [f"{BASE}/faq.html", f"{BASE}/guide.html", f"{BASE}/facts.html", f"{BASE}/best/index.html"] + [f"{BASE}/best/{b['slug']}.html" for b in BEST]
     body = "".join(f"<url><loc>{u}</loc><lastmod>{UPDATED}</lastmod></url>\n" for u in urls)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}</urlset>\n'
 
@@ -882,6 +945,7 @@ w("assets/style.css", CSS.strip() + "\n")
 w("assets/stats.js", STATS_JS)
 w("index.html", index_page())
 w("en/index.html", en_page())
+w("ja/index.html", ja_page())
 for p in PRODUCTS: w(f"products/{p['slug']}.html", product_page(p))
 for k in KEYWORDS: w(f"keywords/{k['slug']}.html", keyword_page(k))
 for t in TOPICS: w(f"topics/{t['slug']}.html", topic_page(t))

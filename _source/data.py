@@ -353,3 +353,15 @@ VIDEOS = {
     "docu-ai": dict(long="ZZnAr67Zk0c", short="DtvF2PO1Yl0", title="N2SF 업무정보 보안등급 추천과 맥락 기반 탐지 | Docu AI V2.0"),
     "docu-r2": dict(long="O3eC6MexWQQ", short="Hk2rX891rTo", title="PDF 고지서·증명서 대량 발급과 보안 필드 보호 | Docu R2 V1.0"),
 }
+
+# 日本語案内ページ (ja/index.html). EN_PRODUCTS와 같은 내용을 정중한 비즈니스 일본어로 옮김(2026-12-27 사용자 요청)
+JA_PRODUCTS = [
+ ("docu-check-i", "電子記録物のエラー・破損検査", "ファイルを開かずにバイト構造を解析し、電子記録物のエラーや破損を検出します。HWP、HWPX、DOCX、PDFなど37形式（文書29形式・画像8形式）に対応しています。", "https://www.youtube.com/watch?v=ual9mIrQ25c"),
+ ("docu-conversion", "HWP・Office文書の高速PDF変換", "メモリ常駐型エンジンにより、ハングル（HWP）文書およびOffice文書をPDF、PDF/A-1、画像に変換します。HWPからHWPXへの一括変換や、Web上での変換状況の確認にも対応しています。", "https://www.youtube.com/watch?v=u0m5uPUuM5I"),
+ ("docu-viewer", "インストール不要のHTML5ストリーミング文書ビューア", "PDFや画像を、インストールなしでブラウザ上に必要なページから表示します。メモリ上で表示するため端末に残る痕跡を最小限に抑え、透かし・ダウンロード・印刷の権限を制御できます。", "https://www.youtube.com/watch?v=vu0vbZMwDRI"),
+ ("docu-braille", "Webページ・文書の電子点字自動変換", "Webページと添付文書（HTML、HWP、Word、PDF、EPUB、DAISY、ODT、TXT）をサーバー上で電子点字に変換します。原文と点字の照合確認や、音声読み上げ（TTS）との連携にも対応しています。", "https://www.youtube.com/watch?v=UiLHA1WI9TE"),
+ ("docu-ad", "権限に応じた出力時の個人情報マスキング", "原本はそのまま保持し、画面表示・印刷・ファイル出力の際に、権限と利用目的に応じて個人情報をマスキングします。18種類の個人情報とユーザー定義パターンを検出します。", "https://www.youtube.com/watch?v=xHRpCW2hw0Q"),
+ ("docu-filter", "AI・RAG向け文書パーサー", "HWP、HWPX、Office、PDFなど9形式を構造単位で抽出し、表の構造、ブロックID、原文の位置情報を保持します。JSON、HTML、Markdown、Text形式で出力します。", "https://www.youtube.com/watch?v=SVgqxWaESzw"),
+ ("docu-ai", "業務情報のセキュリティ等級自動推薦", "機関のポリシーと文書の文脈を分析し、韓国の国家ネットワークセキュリティフレームワーク（N2SF）に基づくC/S/O等級を根拠とともに推薦します。最終的な等級は、権限を持つ担当者が承認します。", "https://www.youtube.com/watch?v=ZZnAr67Zk0c"),
+ ("docu-r2", "セキュリティ項目を保護するPDF一括発行", "請求書や証明書をPDFで一括生成し、指定したテキスト項目を暗号化します。一般的なビューアではマスキングされた値が表示され、権限のある環境でのみ原文が復元されます。", "https://www.youtube.com/watch?v=O3eC6MexWQQ"),
+]
