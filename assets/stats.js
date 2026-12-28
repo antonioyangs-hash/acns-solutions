@@ -7,6 +7,8 @@
    - contact_click : 도입 문의·이메일 클릭
    - share_click   : 링크 공유·복사
    - check_done    : 자가진단 결과 보기(답변 내용은 보내지 않음)
+   - video_click   : 유튜브 영상·채널로 이동
+   - video_play    : 본문 영상 재생기 누름(영상마다 1회)
    실제 체류 = 탭이 보이는 상태이고 최근 30초 안에 조작이 있던 시간만 합산 */
 (function () {
   "use strict";
@@ -93,5 +95,20 @@
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("a[href]");
     if (a && (/^mailto:/.test(a.href) || a.href.indexOf("support.html?type=sales") > 0)) send("contact_click", { content_title: clean(a.textContent) });
+    if (a && /^https:\/\/(www\.)?youtube\.com\//.test(a.href)) send("video_click", { content_title: clean(a.textContent) });
   }, true);
+  // 다른 출처의 재생기 안쪽 클릭은 보이지 않으므로, 초점이 재생기로 옮겨 간 순간을 재생으로 봄
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[target="player"]');
+    if (a) send("video_play", { content_title: clean(document.title) });
+  }, true);
+  var played = [];
+  addEventListener("blur", function () {
+    setTimeout(function () {
+      var f = document.activeElement;
+      if (!f || f.tagName !== "IFRAME" || played.indexOf(f) >= 0) return;
+      played.push(f);
+      send("video_play", { content_title: clean(f.title) });
+    }, 0);
+  });
 })();

@@ -20,3 +20,4 @@ User-agent: Yeti
 Allow: /
 
 Sitemap: https://solutions.acns.co.kr/sitemap.xml
+Sitemap: https://solutions.acns.co.kr/sitemap-video.xml
