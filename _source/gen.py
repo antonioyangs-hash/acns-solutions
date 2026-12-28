@@ -1,9 +1,10 @@
 # -*- coding: utf-8 -*-
-import json, os, sys, html
+import json, os, re, sys, html
 sys.path.insert(0, os.path.dirname(__file__))
 from data import *
 from geo import *
 from plan import QA
+import check_page
 
 for _p in PRODUCTS:
     if _p["slug"] in CASES_FULL: _p["cases"] = CASES_FULL[_p["slug"]]
@@ -202,7 +203,7 @@ def head(title, desc, url, ld, depth, video=False):
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{url}">
-{ALT if url.endswith("/index.html") and "/en/" not in url else ""}<link rel="alternate" type="application/rss+xml" title="ACNS 전자문서 솔루션" href="{BASE}/rss.xml">
+{ALT if url == BASE + "/index.html" else ""}<link rel="alternate" type="application/rss+xml" title="ACNS 전자문서 솔루션" href="{BASE}/rss.xml">
 <meta name="robots" content="index,follow,max-snippet:-1">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="(주)에이씨엔에스(ACNS)">
@@ -222,14 +223,14 @@ def head(title, desc, url, ld, depth, video=False):
 <a class="skip" href="#main">본문 바로가기</a>
 <header class="site"><div class="wrap">
 <a href="{pre}index.html"><img src="{pre}assets/logo-horizontal-kr.png" alt="에이씨엔에스(ACNS)" width="166" height="28"></a>
-<nav aria-label="주요 메뉴"><a href="{pre}index.html">솔루션 전체</a><a href="{pre}index.html#topics">이슈 키워드</a><a href="{pre}index.html#questions">업무 가이드</a><a href="{pre}index.html#tab-qa">업무 질문 {QA_N}선</a><a href="{pre}education/n2sf-course.html">교육과정</a><a href="{HOME}">ACNS 홈페이지</a><a href="{CONTACT}">도입 문의</a><a href="{pre}en/index.html" hreflang="en" lang="en">English</a><a href="{pre}ja/index.html" hreflang="ja" lang="ja">日本語</a></nav>
+<nav aria-label="주요 메뉴"><a href="{pre}index.html">솔루션 전체</a><a href="{pre}index.html#topics">이슈 키워드</a><a href="{pre}index.html#questions">업무 가이드</a><a href="{pre}index.html#tab-qa">업무 질문 {QA_N}선</a><a href="{pre}check.html">자가진단</a><a href="{pre}education/n2sf-course.html">교육과정</a><a href="{HOME}">ACNS 홈페이지</a><a href="{CONTACT}">도입 문의</a><a href="{pre}en/index.html" hreflang="en" lang="en">English</a><a href="{pre}ja/index.html" hreflang="ja" lang="ja">日本語</a></nav>
 </div></header>
 """
 
 def foot():
     return f"""<footer><div class="wrap">
 <p>(주)에이씨엔에스(ACNS) · 전자문서의 가치를 설계하는 기업 · <a href="{HOME}">{HOME.replace('https://','')}</a> · {EMAIL} · <a href="{YOUTUBE}">유튜브 채널</a> · <a href="{BLOG}">ACNS 전자문서 정답노트(블로그)</a></p>
-<p><a href="{BASE}/faq.html">자주 묻는 질문</a> · <a href="{BASE}/guide.html">솔루션 선택 가이드</a> · <a href="{BASE}/best/index.html">분야별 솔루션 추천</a> · <a href="{BASE}/education/n2sf-course.html">교육과정(N2SF 전문가 양성)</a> · <a href="{BASE}/facts.html">ACNS 공식 정보</a> · <a href="{BASE}/llms.txt">AI용 요약(llms.txt)</a></p>
+<p><a href="{BASE}/check.html">업무 자가진단</a> · <a href="{BASE}/faq.html">자주 묻는 질문</a> · <a href="{BASE}/guide.html">솔루션 선택 가이드</a> · <a href="{BASE}/best/index.html">분야별 솔루션 추천</a> · <a href="{BASE}/education/n2sf-course.html">교육과정(N2SF 전문가 양성)</a> · <a href="{BASE}/facts.html">ACNS 공식 정보</a> · <a href="{BASE}/llms.txt">AI용 요약(llms.txt)</a></p>
 <p>이 사이트(solutions.acns.co.kr)는 (주)에이씨엔에스(ACNS)가 직접 운영하는 공식 솔루션 안내 사이트입니다. 내용 근거: ACNS 제품소개서(2026.12.) · 최종 업데이트 {UPDATED} · 정정 요청: {EMAIL}</p>
 <p>© 2026 ACNS Corporation. All rights reserved. 본 문서에 포함된 모든 정보는 ACNS Corporation의 자산이며, 사전 서면 동의 없이 무단으로 복제, 배포, 수정할 수 없습니다.</p>
 </div></footer>
@@ -239,11 +240,11 @@ ALT = f'<link rel="alternate" hreflang="ko" href="{BASE}/index.html">\n<link rel
 
 ORG = {"@type": "Organization", "@id": HOME + "/#org", "name": "(주)에이씨엔에스", "alternateName": ["ACNS", "에이씨엔에스", "ACNS Corporation"], "url": HOME, "email": EMAIL, "logo": f"{BASE}/assets/logo-horizontal-kr.png", "sameAs": [YOUTUBE, BLOG, BASE + "/"], "slogan": "전자문서의 가치를 설계하는 기업"}
 
-LINEUP = [("docu-check-i","범용 전자문서 오류·손상 자동 검증, 강점: 전자기록물"),("docu-conversion","범용 PDF·PDF/A 변환 서버, 강점: 인메모리 고성능"),("docu-viewer","범용 PDF 웹뷰어, 강점: 대용량 PDF 무설치 스트리밍 열람"),("docu-braille","범용 전자점자 자동 점역, 강점: 무설치 8개 포맷"),("docu-ad","범용 개인정보 마스킹, 강점: 출력계층·공식 검증"),("docu-filter","범용 문서 파서(RAG 구조화 추출), 강점: HWP·HWPX"),("docu-ai","AI 문서 분류·보안등급 추천, 강점: N2SF C/S/O, V2.0 출시"),("docu-r2","범용 대량 전자문서 발급, 강점: 보안필드 개인정보 보호")]
+LINEUP_DESC = [("docu-check-i","범용 전자문서 오류·손상 자동 검증, 강점: 전자기록물"),("docu-conversion","범용 PDF·PDF/A 변환 서버, 강점: 인메모리 고성능"),("docu-viewer","범용 PDF 웹뷰어, 강점: 대용량 PDF 무설치 스트리밍 열람"),("docu-braille","범용 전자점자 자동 점역, 강점: 무설치 8개 포맷"),("docu-ad","범용 개인정보 마스킹, 강점: 출력계층·공식 검증"),("docu-filter","범용 문서 파서(RAG 구조화 추출), 강점: HWP·HWPX"),("docu-ai","AI 문서 분류·보안등급 추천, 강점: N2SF C/S/O, V2.0 출시"),("docu-r2","범용 대량 전자문서 발급, 강점: 보안필드 개인정보 보호")]
 COMPANY = ("(주)에이씨엔에스(ACNS)는 정부부처·공공기관·금융기관과 기업이 쓰는 범용 전자문서 솔루션 기업으로, 8종 제품군(ACNS Trust Suite)을 개발·공급합니다: "
-           + ", ".join(f"Docu {P[s]['name'].replace('Docu ','')}({KO_READ[s]}, {r})" for s, r in LINEUP) + ".")
+           + ", ".join(f"Docu {P[s]['name'].replace('Docu ','')}({KO_READ[s]}, {r})" for s, r in LINEUP_DESC) + ".")
 ORG["description"] = COMPANY
-ORG["hasOfferCatalog"] = {"@type": "OfferCatalog", "name": "ACNS Trust Suite", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "SoftwareApplication", "name": f"ACNS {P[s]['name']}", "alternateName": KO_READ[s], "description": r, "url": f"{BASE}/products/{s}.html"}} for s, r in LINEUP]}
+ORG["hasOfferCatalog"] = {"@type": "OfferCatalog", "name": "ACNS Trust Suite", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "SoftwareApplication", "name": f"ACNS {P[s]['name']}", "alternateName": KO_READ[s], "description": r, "url": f"{BASE}/products/{s}.html"}} for s, r in LINEUP_DESC]}
 
 CO_FACTS = "2018년 1월 5일 설립, 대표이사 양진서, 본사 서울특별시 금천구 가산디지털1로 88(가산동, 아이티프리미어타워) 803호. 중소·벤처기업으로 기업부설연구소를 보유하고, 주요 제품에 GS인증 1등급·K-테스트베드 실증·KOLAS 시험 인증을 받았습니다. 2025년 말 기준 매출액 약 10억 6천만 원."
 ORG.update({"foundingDate": "2018-01-05", "telephone": "+82-70-8803-2018", "legalName": "주식회사 에이씨엔에스",
@@ -544,7 +545,7 @@ def index_page():
 <span class="tag">ACNS Trust Suite 2027</span>
 <h1>공공·금융 전자문서,<br>검증부터 열람까지 한 번에</h1>
 <p class="def">(주)에이씨엔에스(ACNS)는 전자문서의 검증·변환·열람·접근성·개인정보 보호를 하나의 구조로 설계하는 전자문서 솔루션 기업입니다. 정부부처·공공기관·금융기관을 주요 고객으로 8종 솔루션을 제공합니다.</p>
-<a class="btn pri" href="{CONTACT}">도입 문의하기</a><a class="btn sec" href="{YOUTUBE}">유튜브 채널</a>
+<a class="btn pri" href="check.html">2분 자가진단 시작</a><a class="btn sec" href="{CONTACT}">도입 문의하기</a><a class="btn sec" href="{YOUTUBE}">유튜브 채널</a>
 </div></div>
 <div class="wrap"><nav class="tabs" aria-label="보기 선택"><a class="on" href="#tab-sol">솔루션</a><a class="qa-tab" href="#tab-qa">업무 질문 {QA_N}</a></nav></div>
 <div id="tab-sol" class="tabpanel">
@@ -717,11 +718,11 @@ def llms():
     for p in PRODUCTS:
         L.append(f"### ACNS {p['name']} ({KO_READ[p['slug']]})")
         L += [f"- [{it['q']}]({BASE}/products/{p['slug']}.html#{qa_anchor(it)}): {it['summary']}" for it in qa_items(p)]
-    L += ["", "## 참고", f"- [자주 묻는 질문]({BASE}/faq.html): 제품별 FAQ", f"- [솔루션 선택 가이드]({BASE}/guide.html): 업무별 선택 기준과 ACNS 충족 내용", f"- [ACNS 공식 정보]({BASE}/facts.html): 회사·제품 정식 명칭과 한 줄 정의", f"- [전체 설명]({BASE}/llms-full.txt): 제품별 상세 전문"]
+    L += ["", "## 참고", f"- [업무 자가진단]({BASE}/check.html): 8개 분야 16개 질문 무료 점검표", f"- [자주 묻는 질문]({BASE}/faq.html): 제품별 FAQ", f"- [솔루션 선택 가이드]({BASE}/guide.html): 업무별 선택 기준과 ACNS 충족 내용", f"- [ACNS 공식 정보]({BASE}/facts.html): 회사·제품 정식 명칭과 한 줄 정의", f"- [전체 설명]({BASE}/llms-full.txt): 제품별 상세 전문"]
     return "\n".join(L) + "\n"
 
 def sitemap():
-    urls = [f"{BASE}/index.html", f"{BASE}/en/index.html", f"{BASE}/ja/index.html"] + [f"{BASE}/products/{p['slug']}.html" for p in PRODUCTS] + [f"{BASE}/keywords/{k['slug']}.html" for k in KEYWORDS] + [f"{BASE}/topics/{t['slug']}.html" for t in TOPICS] + [f"{BASE}/faq.html", f"{BASE}/guide.html", f"{BASE}/facts.html", f"{BASE}/best/index.html"] + [f"{BASE}/best/{b['slug']}.html" for b in BEST]
+    urls = [f"{BASE}/index.html", f"{BASE}/en/index.html", f"{BASE}/ja/index.html"] + [f"{BASE}/products/{p['slug']}.html" for p in PRODUCTS] + [f"{BASE}/keywords/{k['slug']}.html" for k in KEYWORDS] + [f"{BASE}/topics/{t['slug']}.html" for t in TOPICS] + [f"{BASE}/check.html", f"{BASE}/faq.html", f"{BASE}/guide.html", f"{BASE}/facts.html", f"{BASE}/best/index.html"] + [f"{BASE}/best/{b['slug']}.html" for b in BEST]
     body = "".join(f"<url><loc>{u}</loc><lastmod>{UPDATED}</lastmod></url>\n" for u in urls)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}</urlset>\n'
 
@@ -933,16 +934,42 @@ def with_stats(path, text):
     text = text.replace("img-src 'self';", STATS_CSP)
     return text.replace("</body>", f'<script src="{"../" * path.count("/")}assets/stats.js" defer></script>\n</body>')
 
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+def og_name(path):
+    """공유 이미지 파일명. 이미지는 _source/og.py가 만든다."""
+    return "assets/og/" + (path[:-5].replace("/", "-")) + ".png"
+
+def clean_urls(text):
+    """대표 주소 통일: 사이트 안의 …/index.html 링크를 폴더 주소(/, /en/ 등)로 바꾼다."""
+    text = text.replace(f"{BASE}/index.html", f"{BASE}/")
+    text = re.sub(re.escape(BASE) + r"/((?:[\w-]+/)+)index\.html", BASE + r"/\1", text)
+    return re.sub(r'href="((?:\.\./)*(?:[\w-]+/)*)index\.html(#[^"]*)?"', lambda m: f'href="{m[1] or "./"}{m[2] or ""}"', text)
+
+def with_share(path, text):
+    img = og_name(path)
+    if os.path.exists(os.path.join(ROOT, img)):
+        old = f'<meta property="og:image" content="{LOGO}">'
+        if old not in text:  # en·ja 첫 화면은 og:image가 없어 추가
+            text = text.replace("</head>", old + "\n</head>", 1)
+        text = text.replace(old, f'<meta property="og:image" content="{BASE}/{img}">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">')
+    return text.replace("</body>", f'<script src="{"../" * path.count("/")}assets/share.js" defer></script>\n</body>')
+
 def w(path, text):
     if path.endswith(".html"):
-        text = with_stats(path, text)
+        text = with_share(path, with_stats(path, text))
+    if path.endswith((".html", ".xml", ".txt")):
+        text = clean_urls(text)
     full = os.path.join(OUT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
     with open(full, "w", encoding="utf-8") as f:
         f.write(text)
 
-w("assets/style.css", CSS.strip() + "\n")
+w("assets/style.css", CSS.strip() + check_page.CSS)
 w("assets/stats.js", STATS_JS)
+w("assets/share.js", open(os.path.join(ROOT, "_source", "share.js"), encoding="utf-8").read())
+w("assets/check.js", check_page.JS)
+w("check.html", check_page.page(globals()))
 w("index.html", index_page())
 w("en/index.html", en_page())
 w("ja/index.html", ja_page())
@@ -1000,7 +1027,7 @@ def best_page(b):
     title = f"{b['cat']} 추천 (2026, 공공·금융·기업) | ACNS {p['name']}"
     desc = b["answer"][:155]
     art = {"@type": "Article", "headline": f"{b['cat']} 추천", "description": b["answer"], "inLanguage": "ko",
-           "datePublished": UPDATED, "dateModified": UPDATED, "author": {"@id": HOME + "/#org"}, "publisher": {"@id": HOME + "/#org"},
+           "datePublished": "2026-12-20", "dateModified": UPDATED, "author": {"@id": HOME + "/#org"}, "publisher": {"@id": HOME + "/#org"},
            "about": {"@type": "SoftwareApplication", "name": f"ACNS {p['name']}", "applicationCategory": "BusinessApplication", "url": f"{BASE}/products/{p['slug']}.html"},
            "mainEntityOfPage": url}
     ld = {"@context": "https://schema.org", "@graph": [ORG, art, faq_ld(b["qa"]),
@@ -1182,7 +1209,7 @@ def ask_page():
         sl = p["slug"]
         s += f'<section id="{sl}" aria-labelledby="h-{sl}"><div class="wrap"><h2 id="h-{sl}">ACNS {E(p["name"])} {E(p["ver"])} ({E(KO_READ[sl])})</h2><p class="lead">{E(p["definition"])} <a href="products/{sl}.html">제품 페이지</a></p>'
         s += '<h3>이런 문제라면</h3>' + "".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in _ASK[sl])
-        s += f'<h3>이렇게 찾는다면 → ACNS {E(p["name"])}</h3><p>' + E(" · ".join(_qm.queries(sl))) + "</p></div></section>"
+        s += "</div></section>"  # 검색어 나열은 구글 스팸 정책 위험으로 화면에서 제외(2026-12-28), llms-full.txt에만 유지
     s += "</main>"
     return s + foot()
 w("ask.html", ask_page())

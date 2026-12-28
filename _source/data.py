@@ -9,7 +9,7 @@ YOUTUBE = "https://www.youtube.com/@acns123"
 BLOG = "https://blog.naver.com/forforest"
 HOME = "https://www.acns.co.kr"
 EMAIL = "docu@acns.co.kr"
-UPDATED = "2026-12-21"
+UPDATED = "2026-12-28"
 
 PRODUCTS = [
  dict(

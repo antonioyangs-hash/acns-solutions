@@ -5,6 +5,8 @@
    - stay_reached  : 실제 체류 10초·30초·1분·3분 도달
    - faq_open      : 펼쳐 본 질문
    - contact_click : 도입 문의·이메일 클릭
+   - share_click   : 링크 공유·복사
+   - check_done    : 자가진단 결과 보기(답변 내용은 보내지 않음)
    실제 체류 = 탭이 보이는 상태이고 최근 30초 안에 조작이 있던 시간만 합산 */
 (function () {
   "use strict";
@@ -83,6 +85,11 @@
   document.addEventListener("toggle", function (e) {
     if (e.target.matches && e.target.matches("details") && e.target.open) send("faq_open", { content_title: titleOf(e.target) });
   }, true);
+  document.addEventListener("acns:event", function (e) {
+    var d = e.detail || {}, p = { content_title: clean(document.title) };
+    if (d.method) p.method = d.method;
+    send(d.name, p);
+  });
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("a[href]");
     if (a && (/^mailto:/.test(a.href) || a.href.indexOf("support.html?type=sales") > 0)) send("contact_click", { content_title: clean(a.textContent) });

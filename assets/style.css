@@ -130,3 +130,19 @@ main:has(#tab-qa:target) #tab-sol,main:has(#tab-qa :target) #tab-sol{display:non
 main:has(#tab-qa:target) .tabs a.on,main:has(#tab-qa :target) .tabs a.on{color:var(--muted);border-bottom-color:transparent}
 main:has(#tab-qa:target) .tabs a.qa-tab,main:has(#tab-qa :target) .tabs a.qa-tab{color:var(--deep);border-bottom-color:var(--blue)}
 .tabpanel{scroll-margin-top:0}
+.ck fieldset{border:1px solid var(--line);border-radius:8px;padding:16px 20px;margin:0 0 16px;background:#fff}
+.ck legend{font-weight:800;color:var(--ink);font-size:18px;padding:0 8px}
+.ck .q{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.ck .q:first-of-type{border-top:0}
+.ck .q>span{flex:1 1 320px;color:var(--ink)}
+.ck .opts{display:flex;gap:8px}
+.ck .opts label{border:1px solid var(--bline);border-radius:999px;padding:6px 14px;cursor:pointer;white-space:nowrap}
+.ck .opts label:has(input:checked){background:var(--tint);border-color:var(--blue);color:var(--deep);font-weight:800}
+.ck .opts label:focus-within{outline:3px solid var(--blue);outline-offset:2px}
+.ck button.btn,.share button{border:0;font-family:inherit;font-size:16px;cursor:pointer}
+.ck button.sec{border:1px solid var(--line)}
+#check-msg{color:var(--deep);font-weight:800;min-height:1.7em;margin:0}
+#check-result[hidden],#check-result [hidden]{display:none}
+.share{margin-top:12px;font-size:14px}
+.share button{background:transparent;color:inherit;border:1px solid currentColor;border-radius:999px;padding:6px 16px;font-size:14px;font-weight:800}
+@media print{header.site,footer,.skip,.cta,.share,.hero .btn,#check .acts,#check-print{display:none!important}.ck fieldset,.card{break-inside:avoid}}

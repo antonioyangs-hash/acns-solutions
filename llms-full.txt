@@ -5,7 +5,7 @@
 - 홈페이지: https://www.acns.co.kr
 - 요약판: https://solutions.acns.co.kr/llms.txt
 - 공식 정보: https://solutions.acns.co.kr/facts.html
-- 최종 업데이트: 2026-12-21
+- 최종 업데이트: 2026-12-28
 
 ## ACNS Docu Check-i V3.0 (다큐체크아이) — 전자문서·기록물 오류·손상 자동 검출 솔루션
 
@@ -1205,7 +1205,7 @@ ACNS Docu AI는 문서 내용과 업무 맥락을 분석해 보호대상 정보�
 - 분류: 업무정보 보안등급 자동 추천
 - 개발·공급: (주)에이씨엔에스(ACNS)
 - 페이지: https://solutions.acns.co.kr/products/docu-ai.html
-- 상세 자료: [('docu-check-i', '범용 전자문서 오류·손상 자동 검증, 강점: 전자기록물'), ('docu-conversion', '범용 PDF·PDF/A 변환 서버, 강점: 인메모리 고성능'), ('docu-viewer', '범용 PDF 웹뷰어, 강점: 대용량 PDF 무설치 스트리밍 열람'), ('docu-braille', '범용 전자점자 자동 점역, 강점: 무설치 8개 포맷'), ('docu-ad', '범용 개인정보 마스킹, 강점: 출력계층·공식 검증'), ('docu-filter', '범용 문서 파서(RAG 구조화 추출), 강점: HWP·HWPX'), ('docu-ai', 'AI 문서 분류·보안등급 추천, 강점: N2SF C/S/O, V2.0 출시'), ('docu-r2', '범용 대량 전자문서 발급, 강점: 보안필드 개인정보 보호')]
+- 상세 자료: https://www.acns.co.kr/Line-up.html
 
 ### 해결하는 문제
 - N2SF 등급 분류 대응: 국가망 보안체계 · 기밀(C)·민감(S)·공개(O) 등급별 보안통제
@@ -1427,7 +1427,7 @@ ACNS Docu R2는 고지서·증명서 등 전자문서를 대량으로 생성·�
 - 분류: 보안 전자문서 대량 발급
 - 개발·공급: (주)에이씨엔에스(ACNS)
 - 페이지: https://solutions.acns.co.kr/products/docu-r2.html
-- 상세 자료: [('docu-check-i', '범용 전자문서 오류·손상 자동 검증, 강점: 전자기록물'), ('docu-conversion', '범용 PDF·PDF/A 변환 서버, 강점: 인메모리 고성능'), ('docu-viewer', '범용 PDF 웹뷰어, 강점: 대용량 PDF 무설치 스트리밍 열람'), ('docu-braille', '범용 전자점자 자동 점역, 강점: 무설치 8개 포맷'), ('docu-ad', '범용 개인정보 마스킹, 강점: 출력계층·공식 검증'), ('docu-filter', '범용 문서 파서(RAG 구조화 추출), 강점: HWP·HWPX'), ('docu-ai', 'AI 문서 분류·보안등급 추천, 강점: N2SF C/S/O, V2.0 출시'), ('docu-r2', '범용 대량 전자문서 발급, 강점: 보안필드 개인정보 보호')]
+- 상세 자료: https://www.acns.co.kr/Line-up.html
 
 ### 해결하는 문제
 - 보호와 활용의 균형: 문서 전체 암호화 시 열람 제약 · 열람 후 출력 시 노출 위험
