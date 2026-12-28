@@ -968,6 +968,8 @@ def with_share(path, text):
 def w(path, text):
     if path.endswith(".html"):
         text = with_share(path, with_stats(path, text))
+    if path == "index.html":  # 빙 웹마스터 도구 소유확인. 지우면 등록이 풀림
+        text = text.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="msvalidate.01" content="6237CF8ADD0DC3FF988E81292BF52683">', 1)
     if path.endswith((".html", ".xml", ".txt")):
         text = clean_urls(text)
     full = os.path.join(OUT, path)
