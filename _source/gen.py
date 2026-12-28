@@ -152,6 +152,16 @@ footer .stats-toggle{font:inherit;color:inherit;background:none;border:0;padding
 .pcards .tl{flex:1}
 @media (prefers-reduced-motion:reduce){.pcard{transition:none}}
 .video{position:relative;margin-top:20px;aspect-ratio:16/9;max-width:880px;border-radius:12px;overflow:hidden;background:#0b1b3a}
+.vwatch{padding-top:28px}
+.vwatch h1{font-weight:900;font-size:32px;line-height:1.3;color:var(--ink);margin:0 0 4px;word-break:keep-all}
+.vwatch .video{max-width:960px}
+.chaps{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
+.chaps li{border:1px solid var(--line);border-radius:12px;background:#fff;padding:16px 20px}
+.chaps a{font-weight:800;text-decoration:none}
+.chaps a:hover{text-decoration:underline}
+.chaps .t{display:inline-block;min-width:48px;font-variant-numeric:tabular-nums}
+.chaps p{margin:6px 0 0}
+@media(max-width:640px){.vwatch h1{font-size:25px}}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .qas{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:16px}
 .qa{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 24px;scroll-margin-top:16px}
@@ -223,14 +233,14 @@ def head(title, desc, url, ld, depth, video=False):
 <a class="skip" href="#main">본문 바로가기</a>
 <header class="site"><div class="wrap">
 <a href="{pre}index.html"><img src="{pre}assets/logo-horizontal-kr.png" alt="에이씨엔에스(ACNS)" width="166" height="28"></a>
-<nav aria-label="주요 메뉴"><a href="{pre}index.html">솔루션 전체</a><a href="{pre}index.html#topics">이슈 키워드</a><a href="{pre}index.html#questions">업무 가이드</a><a href="{pre}index.html#tab-qa">업무 질문 {QA_N}선</a><a href="{pre}check.html">자가진단</a><a href="{pre}education/n2sf-course.html">교육과정</a><a href="{HOME}">ACNS 홈페이지</a><a href="{CONTACT}">도입 문의</a><a href="{pre}en/index.html" hreflang="en" lang="en">English</a><a href="{pre}ja/index.html" hreflang="ja" lang="ja">日本語</a></nav>
+<nav aria-label="주요 메뉴"><a href="{pre}index.html">솔루션 전체</a><a href="{pre}index.html#topics">이슈 키워드</a><a href="{pre}index.html#questions">업무 가이드</a><a href="{pre}index.html#tab-qa">업무 질문 {QA_N}선</a><a href="{pre}check.html">자가진단</a><a href="{pre}videos/index.html">영상</a><a href="{pre}education/n2sf-course.html">교육과정</a><a href="{HOME}">ACNS 홈페이지</a><a href="{CONTACT}">도입 문의</a><a href="{pre}en/index.html" hreflang="en" lang="en">English</a><a href="{pre}ja/index.html" hreflang="ja" lang="ja">日本語</a></nav>
 </div></header>
 """
 
 def foot():
     return f"""<footer><div class="wrap">
 <p>(주)에이씨엔에스(ACNS) · 전자문서의 가치를 설계하는 기업 · <a href="{HOME}">{HOME.replace('https://','')}</a> · {EMAIL} · <a href="{YOUTUBE}">유튜브 채널</a> · <a href="{BLOG}">ACNS 전자문서 정답노트(블로그)</a></p>
-<p><a href="{BASE}/check.html">업무 자가진단</a> · <a href="{BASE}/faq.html">자주 묻는 질문</a> · <a href="{BASE}/guide.html">솔루션 선택 가이드</a> · <a href="{BASE}/best/index.html">분야별 솔루션 추천</a> · <a href="{BASE}/education/n2sf-course.html">교육과정(N2SF 전문가 양성)</a> · <a href="{BASE}/facts.html">ACNS 공식 정보</a> · <a href="{BASE}/llms.txt">AI용 요약(llms.txt)</a></p>
+<p><a href="{BASE}/check.html">업무 자가진단</a> · <a href="{BASE}/faq.html">자주 묻는 질문</a> · <a href="{BASE}/guide.html">솔루션 선택 가이드</a> · <a href="{BASE}/best/index.html">분야별 솔루션 추천</a> · <a href="{BASE}/videos/index.html">업무 질문 영상</a> · <a href="{BASE}/education/n2sf-course.html">교육과정(N2SF 전문가 양성)</a> · <a href="{BASE}/facts.html">ACNS 공식 정보</a> · <a href="{BASE}/llms.txt">AI용 요약(llms.txt)</a></p>
 <p>이 사이트(solutions.acns.co.kr)는 (주)에이씨엔에스(ACNS)가 직접 운영하는 공식 솔루션 안내 사이트입니다. 내용 근거: ACNS 제품소개서(2026.12.) · 최종 업데이트 {UPDATED} · 정정 요청: {EMAIL}</p>
 <p>© 2026 ACNS Corporation. All rights reserved. 본 문서에 포함된 모든 정보는 ACNS Corporation의 자산이며, 사전 서면 동의 없이 무단으로 복제, 배포, 수정할 수 없습니다.</p>
 </div></footer>
@@ -1227,3 +1237,128 @@ for p in PRODUCTS:
     _X += ["", f"## ACNS {p['name']} ({KO_READ[sl]})", "### 이런 문제라면"] + [f"Q. {q}\nA. {a}" for q, a in _ASK[sl]]
     _X += ["### 이렇게 찾는다면", " · ".join(_qm.queries(sl))]
 open(os.path.join(OUT, "llms-full.txt"), "w", encoding="utf-8").write(_lf + "\n".join(_X) + "\n")
+
+# ── 업무 질문 영상 페이지 (videos/) ── 원고: videos.py
+from videos import VIDEO_PAGES
+VP = {v["slug"]: v for v in VIDEO_PAGES}
+T_ = {t["slug"]: t for t in TOPICS}
+SITE_YT = "https://youtube.acns.co.kr/"
+
+def _mmss(n):
+    return f"{n // 60}:{n % 60:02d}"
+
+def _thumb(vid):
+    return f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg"
+
+def watch_page(v):
+    p = P[v["product"]]
+    url = f"{BASE}/videos/{v['slug']}.html"
+    ans = " ".join(v["answer"])
+    emb = f"https://www.youtube-nocookie.com/embed/{v['id']}"
+    ld = {"@context": "https://schema.org", "@graph": [ORG,
+        {"@type": "VideoObject", "@id": url + "#video", "name": v["yt"], "description": v["desc"], "thumbnailUrl": [_thumb(v["id"])],
+         "uploadDate": v["up"], "duration": f"PT{v['sec'] // 60}M{v['sec'] % 60}S", "embedUrl": emb, "inLanguage": "ko",
+         "sameAs": f"https://www.youtube.com/watch?v={v['id']}", "publisher": {"@id": HOME + "/#org"}, "mainEntityOfPage": url,
+         "about": {"@type": "SoftwareApplication", "name": f"ACNS {p['name']}", "url": f"{BASE}/products/{p['slug']}.html"}},
+        faq_ld([(v["h1"], ans)] + v["faq"]),
+        crumbs_ld([("ACNS 솔루션", f"{BASE}/index.html"), ("업무 질문 영상", f"{BASE}/videos/index.html"), (v["h1"], url)])]}
+    s = head(f"{v['h1']} (영상 {_mmss(v['sec'])}) | ACNS", v["desc"], url, ld, 1, video=True)
+    chaps = "".join(f'<li><a href="{emb}?start={t}&amp;autoplay=1&amp;rel=0" target="player" aria-label="{_mmss(t)}부터 재생: {E(n)}"><span class="t">{_mmss(t)}</span> {E(n)}</a><p>{E(d)}</p></li>' for t, n, d in v["ch"])
+    how = "".join(f'<li class="ccard"><h3>{E(a)}</h3><p>{E(b)}</p></li>' for a, b in v["how"])
+    rel = [x for x in VIDEO_PAGES if x is not v]
+    rel = ([x for x in rel if x["product"] == v["product"]] + [x for x in rel if x["product"] != v["product"]])[:3]
+    prods = "".join(f'<li><a href="../products/{x}.html">{E(P[x]["name"])} · {E(P[x]["ko"])}</a></li>' for x in [v["product"]] + v["also"])
+    s += f"""<main id="main">
+<div class="wrap crumb"><a href="../index.html">ACNS 솔루션</a> › <a href="index.html">업무 질문 영상</a> › {E(v['short'])}</div>
+<section class="vwatch" aria-labelledby="h-v"><div class="wrap">
+<h1 id="h-v">{E(v['h1'])}</h1>
+<div class="video"><iframe name="player" src="{emb}?rel=0" title="{E(v['yt'])}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-presentation allow-popups"></iframe></div>
+<p class="updated">재생 시간 {_mmss(v['sec'])} · <a href="https://www.youtube.com/watch?v={v['id']}">유튜브에서 보기</a> · <a href="{YOUTUBE}?sub_confirmation=1">채널 구독</a> · 영상이 열리지 않는 업무망에서도 아래 글로 내용을 확인할 수 있습니다.</p>
+</div></section>
+
+<section aria-labelledby="h-ans"><div class="wrap">
+<h2 id="h-ans">핵심 답변</h2>
+<p class="answer" style="margin-top:20px">{E(ans)}</p>
+</div></section>
+
+<section aria-labelledby="h-ch"><div class="wrap">
+<h2 id="h-ch">구간별 내용</h2>
+<p class="lead">시간을 누르면 위 영상이 그 구간부터 재생됩니다.</p>
+<ol class="chaps">{chaps}</ol>
+</div></section>
+
+<section aria-labelledby="h-how"><div class="wrap">
+<h2 id="h-how">업무에서 달라지는 점</h2>
+<ul class="ccards">{how}</ul>
+<p class="lead">{E(v['case'])}</p>
+<p class="updated">예시는 이해를 돕기 위한 상황이며 특정 기관의 도입 사례가 아닙니다.</p>
+</div></section>
+
+<section aria-labelledby="h-chk"><div class="wrap">
+<h2 id="h-chk">도입 전 확인할 것</h2>
+<ul class="dot" style="margin-top:20px">{"".join(f"<li>{E(c)}</li>" for c in v["check"])}</ul>
+</div></section>
+
+<section aria-labelledby="h-faq"><div class="wrap">
+<h2 id="h-faq">자주 묻는 질문</h2>
+<div style="margin-top:20px">{faq_html(v['faq'])}</div>
+</div></section>
+
+<section aria-labelledby="h-rel"><div class="wrap">
+<h2 id="h-rel">이어서 보기</h2>
+<ul class="ccards">{"".join(f'<li class="ccard"><h3><a href="{x["slug"]}.html">{E(x["h1"])}</a></h3><p>영상 {_mmss(x["sec"])}</p></li>' for x in rel)}</ul>
+<ul class="chips" style="margin-top:20px">{prods}<li><a href="../keywords/{v['kw']}.html">{E(K[v['kw']]['title'])}</a></li><li><a href="../topics/{v['topic']}.html">{E(T_[v['topic']]['title'])}</a></li></ul>
+<p class="updated">작성·검토: (주)에이씨엔에스 · 근거: 영상 자막과 ACNS 제품소개서(2026.12.)</p>
+</div></section>
+{cta(p['name'])}
+</main>
+"""
+    return s + foot()
+
+def watch_index():
+    url = f"{BASE}/videos/index.html"
+    title = "업무 질문으로 보는 전자문서·개인정보 영상 | ACNS"
+    desc = "N2SF 등급 분류, 정보공개 마스킹, AI 투입 전 개인정보 점검, 출력 보호까지. 담당자가 자주 묻는 질문을 1분 영상과 글로 답합니다."
+    items = [(v["h1"], f"{BASE}/videos/{v['slug']}.html") for v in VIDEO_PAGES]
+    ld = {"@context": "https://schema.org", "@graph": [ORG,
+        {"@type": "CollectionPage", "name": title, "description": desc, "inLanguage": "ko", "publisher": {"@id": HOME + "/#org"},
+         "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "url": u} for i, (n, u) in enumerate(items)]}},
+        crumbs_ld([("ACNS 솔루션", f"{BASE}/index.html"), ("업무 질문 영상", url)])]}
+    s = head(title, desc, url, ld, 1)
+    cards = "".join(f'<li class="ccard"><span class="chip">{E(v["short"])} · {_mmss(v["sec"])}</span><h3><a href="{v["slug"]}.html">{E(v["h1"])}</a></h3><p>{E(v["answer"][0])}</p></li>' for v in VIDEO_PAGES)
+    prods = "".join(f'<li class="ccard"><h3><a href="../products/{p["slug"]}.html#h-video">{E(p["name"])}</a></h3><p>{E(p["ko"])}</p></li>' for p in PRODUCTS)
+    s += f"""<main id="main">
+<div class="wrap crumb"><a href="../index.html">ACNS 솔루션</a> › 업무 질문 영상</div>
+<div class="hero"><div class="wrap">
+<h1>업무 질문, 1분 영상으로 답합니다</h1>
+<p class="def">영상이 막힌 업무망에서도 볼 수 있도록 같은 내용을 글로 함께 정리했습니다.</p>
+<a class="btn pri" href="{YOUTUBE}?sub_confirmation=1">유튜브 채널 구독</a><a class="btn sec" href="{SITE_YT}">전체 영상 찾기</a>
+</div></div>
+<section aria-labelledby="h-q"><div class="wrap"><h2 id="h-q">업무 질문 영상 {len(VIDEO_PAGES)}편</h2><ul class="ccards">{cards}</ul></div></section>
+<section aria-labelledby="h-p"><div class="wrap"><h2 id="h-p">제품 소개 영상 {len(PRODUCTS)}편</h2><ul class="ccards">{prods}</ul></div></section>
+{cta('ACNS 솔루션')}
+</main>
+"""
+    return s + foot()
+
+w("videos/index.html", watch_index())
+for v in VIDEO_PAGES: w(f"videos/{v['slug']}.html", watch_page(v))
+
+def _append(path, fn):
+    f = os.path.join(OUT, path)
+    t = open(f, encoding="utf-8").read()
+    open(f, "w", encoding="utf-8").write(clean_urls(fn(t)))
+
+_append("sitemap.xml", lambda t: t.replace("</urlset>", "".join(f"<url><loc>{BASE}/videos/{x}.html</loc><lastmod>2026-12-28</lastmod></url>\n" for x in ["index"] + [v["slug"] for v in VIDEO_PAGES]) + "</urlset>"))
+_append("llms.txt", lambda t: t.rstrip("\n") + "\n\n## 업무 질문 영상(글 요약 포함)\n" + "\n".join(f"- [{v['h1']}]({BASE}/videos/{v['slug']}.html): {' '.join(v['answer'])}" for v in VIDEO_PAGES) + "\n")
+_append("robots.txt", lambda t: t.rstrip("\n") + f"\nSitemap: {BASE}/sitemap-video.xml\n")
+
+def video_sitemap():
+    def one(loc, vid, title, desc, extra=""):
+        return (f"<url><loc>{loc}</loc><video:video><video:thumbnail_loc>{_thumb(vid)}</video:thumbnail_loc><video:title>{E(title)}</video:title>"
+                f"<video:description>{E(desc)}</video:description><video:player_loc>https://www.youtube-nocookie.com/embed/{vid}</video:player_loc>{extra}</video:video></url>\n")
+    b = "".join(one(f"{BASE}/videos/{v['slug']}.html", v["id"], v["yt"], v["desc"], f"<video:duration>{v['sec']}</video:duration><video:publication_date>{v['up']}</video:publication_date>") for v in VIDEO_PAGES)
+    b += "".join(one(f"{BASE}/products/{s_}.html", x["long"], x["title"], P[s_]["definition"]) for s_, x in VIDEOS.items())
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n' + b + "</urlset>\n")
+
+w("sitemap-video.xml", video_sitemap())

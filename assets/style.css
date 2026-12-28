@@ -111,6 +111,16 @@ footer .stats-toggle{font:inherit;color:inherit;background:none;border:0;padding
 .pcards .tl{flex:1}
 @media (prefers-reduced-motion:reduce){.pcard{transition:none}}
 .video{position:relative;margin-top:20px;aspect-ratio:16/9;max-width:880px;border-radius:12px;overflow:hidden;background:#0b1b3a}
+.vwatch{padding-top:28px}
+.vwatch h1{font-weight:900;font-size:32px;line-height:1.3;color:var(--ink);margin:0 0 4px;word-break:keep-all}
+.vwatch .video{max-width:960px}
+.chaps{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
+.chaps li{border:1px solid var(--line);border-radius:12px;background:#fff;padding:16px 20px}
+.chaps a{font-weight:800;text-decoration:none}
+.chaps a:hover{text-decoration:underline}
+.chaps .t{display:inline-block;min-width:48px;font-variant-numeric:tabular-nums}
+.chaps p{margin:6px 0 0}
+@media(max-width:640px){.vwatch h1{font-size:25px}}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .qas{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:16px}
 .qa{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 24px;scroll-margin-top:16px}
