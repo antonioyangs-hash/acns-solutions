@@ -343,6 +343,26 @@ def video_html(p, hid="h-video"):
 </div></section>
 """
 
+def dcs_section(p):
+    """Docu R2 전용: 조회·다운로드 구간의 데이터 중심 보안. 원고는 data.py의 DCS."""
+    if p["slug"] != "docu-r2":
+        return ""
+    d = DCS
+    flow = "".join(f'<tr><th scope="row">{E(a)}</th><td>{E(b)}</td><td><strong>{E(c)}</strong></td></tr>' for a, b, c in d["flow"])
+    views = "".join(f'<tr><th scope="row">{E(a)}</th><td>{E(b)}</td><td>{E(c)}</td><td><strong>{E(x)}</strong></td></tr>' for a, b, c, x in d["views"])
+    points = "".join(f'<li class="fcard"><span class="num" aria-hidden="true">{i+1:02d}</span><h3>{E(a)}</h3><ul>{"".join(f"<li>{E(x)}</li>" for x in b.split(" · "))}</ul></li>' for i, (a, b) in enumerate(d["points"]))
+    return f"""<section id="data-centric-security" aria-labelledby="h-dcs"><div class="wrap">
+<h2 id="h-dcs">{E(d['title'])}</h2>
+<p class="lead">{E(d['lead'])}</p>
+<div class="tablewrap" tabindex="0" role="region" aria-label="{E(d['flow_cap'])}"><table><caption>{E(d['flow_cap'])}</caption><thead><tr><th scope="col">구간</th><th scope="col">DB 암호화만 적용</th><th scope="col">Docu R2 보호문서까지 적용</th></tr></thead><tbody>{flow}</tbody></table></div>
+<ol class="fcards">{points}</ol>
+<div class="tablewrap" tabindex="0" role="region" aria-label="{E(d['views_cap'])}" style="margin-top:24px"><table><caption>{E(d['views_cap'])}</caption><thead><tr><th scope="col">관점</th><th scope="col">상황</th><th scope="col">원문 제공</th><th scope="col">보호문서 제공</th></tr></thead><tbody>{views}</tbody></table></div>
+<div class="card" style="margin-top:24px"><h3>도입 전 확인</h3><ul class="dot">{"".join(f"<li>{E(x)}</li>" for x in d["checks"])}</ul></div>
+<p class="updated">{E(d['note'])}</p>
+</div></section>
+
+"""
+
 def product_page(p):
     url = f"{BASE}/products/{p['slug']}.html"
     k = K[p["kw"]]
@@ -364,7 +384,7 @@ def product_page(p):
 </div></div>
 
 {video_html(p)}
-<section aria-labelledby="h-metrics"><div class="wrap">
+{dcs_section(p)}<section aria-labelledby="h-metrics"><div class="wrap">
 <h2 id="h-metrics">핵심 수치·인증</h2>
 <dl class="metrics" style="margin-top:20px">{''.join(f'<div class="metric"><dt>{E(a)}</dt><dd>{E(b)}</dd></div>' for a, b in p['metrics'])}</dl>
 <p class="updated">기준: {E(p['name'])} {E(p['ver'])} 제품소개서(2026.12.) · 시험 수치는 해당 시험 조건 기준</p>
