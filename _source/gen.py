@@ -343,17 +343,26 @@ def video_html(p, hid="h-video"):
 </div></section>
 """
 
+def dcs_video_ld(p, page_url):
+    if p["slug"] != "docu-r2":
+        return []
+    v = DCS["video"]
+    return [{"@type": "VideoObject", "name": v["title"], "description": v["desc"], "thumbnailUrl": f"https://i.ytimg.com/vi/{v['id']}/hqdefault.jpg", "uploadDate": v["up"], "duration": f"PT{v['sec'] // 60}M{v['sec'] % 60}S",
+             "embedUrl": f"https://www.youtube-nocookie.com/embed/{v['id']}", "url": f"https://www.youtube.com/watch?v={v['id']}", "inLanguage": "ko", "publisher": {"@id": HOME + "/#org"}, "isPartOf": {"@id": page_url}}]
+
 def dcs_section(p):
     """Docu R2 전용: 조회·다운로드 구간의 데이터 중심 보안. 원고는 data.py의 DCS."""
     if p["slug"] != "docu-r2":
         return ""
-    d = DCS
+    d, v = DCS, DCS["video"]
     flow = "".join(f'<tr><th scope="row">{E(a)}</th><td>{E(b)}</td><td><strong>{E(c)}</strong></td></tr>' for a, b, c in d["flow"])
     views = "".join(f'<tr><th scope="row">{E(a)}</th><td>{E(b)}</td><td>{E(c)}</td><td><strong>{E(x)}</strong></td></tr>' for a, b, c, x in d["views"])
     points = "".join(f'<li class="fcard"><span class="num" aria-hidden="true">{i+1:02d}</span><h3>{E(a)}</h3><ul>{"".join(f"<li>{E(x)}</li>" for x in b.split(" · "))}</ul></li>' for i, (a, b) in enumerate(d["points"]))
     return f"""<section id="data-centric-security" aria-labelledby="h-dcs"><div class="wrap">
 <h2 id="h-dcs">{E(d['title'])}</h2>
 <p class="lead">{E(d['lead'])}</p>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{v['id']}?rel=0" title="{E(v['title'])}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-presentation allow-popups"></iframe></div>
+<p class="updated" style="margin-bottom:24px">재생 시간 {v['sec'] // 60}:{v['sec'] % 60:02d} · <a href="https://www.youtube.com/watch?v={v['id']}">유튜브에서 보기</a> · 화면과 이름·번호는 가상 예시 · "차세대"와 세대 구분은 ACNS가 정리한 제안 개념</p>
 <div class="tablewrap" tabindex="0" role="region" aria-label="{E(d['flow_cap'])}"><table><caption>{E(d['flow_cap'])}</caption><thead><tr><th scope="col">구간</th><th scope="col">DB 암호화만 적용</th><th scope="col">Docu R2 보호문서까지 적용</th></tr></thead><tbody>{flow}</tbody></table></div>
 <ol class="fcards">{points}</ol>
 <div class="tablewrap" tabindex="0" role="region" aria-label="{E(d['views_cap'])}" style="margin-top:24px"><table><caption>{E(d['views_cap'])}</caption><thead><tr><th scope="col">관점</th><th scope="col">상황</th><th scope="col">원문 제공</th><th scope="col">보호문서 제공</th></tr></thead><tbody>{views}</tbody></table></div>
@@ -371,7 +380,7 @@ def product_page(p):
     ld = {"@context": "https://schema.org", "@graph": [ORG,
         {"@type": "SoftwareApplication", "name": f"ACNS {p['name']}", "alternateName": list(dict.fromkeys([p["name"], KO_READ[p["slug"]], p["ko"]] + VARIANTS.get(p["slug"], {}).get("alias", []))), "keywords": ", ".join(dict.fromkeys(VARIANTS.get(p["slug"], {}).get("kw", []) + [it["summary"] for it in qa_items(p) if it["priority"] == 1])), "softwareVersion": p["ver"], "applicationCategory": "BusinessApplication", "applicationSubCategory": p["cat"], "operatingSystem": "Server", "description": p["definition"], "url": url, "sameAs": [detail_url(p)] if p.get("detail") else [], "publisher": {"@id": HOME + "/#org"}, "author": {"@id": HOME + "/#org"}, "audience": {"@type": "Audience", "audienceType": "정부부처, 공공기관, 금융기관"}, "featureList": [f"{a}: {b}" for a, b in p["features"]]},
         faq_ld(p["faq"] + qa_pairs(p)),
-        crumbs_ld([("ACNS 솔루션", f"{BASE}/index.html"), (p["name"], url)]), video_ld(p, url)]}
+        crumbs_ld([("ACNS 솔루션", f"{BASE}/index.html"), (p["name"], url)]), video_ld(p, url)] + dcs_video_ld(p, url)}
     s = head(title, p["meta"], url, ld, 1, video=True)
     s += f"""<main id="main">
 <div class="wrap crumb"><a href="../index.html">ACNS 솔루션</a> › {E(p['name'])}</div>
@@ -1381,6 +1390,8 @@ def video_sitemap():
                 f"<video:description>{E(desc)}</video:description><video:player_loc>https://www.youtube-nocookie.com/embed/{vid}</video:player_loc>{extra}</video:video></url>\n")
     b = "".join(one(f"{BASE}/videos/{v['slug']}.html", v["id"], v["yt"], v["desc"], f"<video:duration>{v['sec']}</video:duration><video:publication_date>{v['up']}</video:publication_date>") for v in VIDEO_PAGES)
     b += "".join(one(f"{BASE}/products/{s_}.html", x["long"], x["title"], P[s_]["definition"]) for s_, x in VIDEOS.items())
+    d = DCS["video"]
+    b += one(f"{BASE}/products/docu-r2.html", d["id"], d["title"], d["desc"], f"<video:duration>{d['sec']}</video:duration><video:publication_date>{d['up']}</video:publication_date>")
     return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n' + b + "</urlset>\n")
 
 w("sitemap-video.xml", video_sitemap())
