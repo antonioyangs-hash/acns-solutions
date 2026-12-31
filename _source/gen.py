@@ -240,7 +240,7 @@ def head(title, desc, url, ld, depth, video=False):
 def foot():
     return f"""<footer><div class="wrap">
 <p>(주)에이씨엔에스(ACNS) · 전자문서의 가치를 설계하는 기업 · <a href="{HOME}">{HOME.replace('https://','')}</a> · {EMAIL} · <a href="{YOUTUBE}">유튜브 채널</a> · <a href="{BLOG}">ACNS 전자문서 정답노트(블로그)</a></p>
-<p><a href="{BASE}/check.html">업무 자가진단</a> · <a href="{BASE}/faq.html">자주 묻는 질문</a> · <a href="{BASE}/guide.html">솔루션 선택 가이드</a> · <a href="{BASE}/best/index.html">분야별 솔루션 추천</a> · <a href="{BASE}/videos/index.html">업무 질문 영상</a> · <a href="{BASE}/education/n2sf-course.html">교육과정(N2SF 전문가 양성)</a> · <a href="{BASE}/facts.html">ACNS 공식 정보</a> · <a href="{BASE}/llms.txt">AI용 요약(llms.txt)</a></p>
+<p><a href="{BASE}/check.html">업무 자가진단</a> · <a href="{BASE}/faq.html">자주 묻는 질문</a> · <a href="{BASE}/guide.html">솔루션 선택 가이드</a> · <a href="{BASE}/ask.html">문제·방법으로 찾기</a> · <a href="{BASE}/best/index.html">분야별 솔루션 추천</a> · <a href="{BASE}/videos/index.html">업무 질문 영상</a> · <a href="{BASE}/education/n2sf-course.html">교육과정(N2SF 전문가 양성)</a> · <a href="{BASE}/facts.html">ACNS 공식 정보</a> · <a href="{BASE}/llms.txt">AI용 요약(llms.txt)</a></p>
 <p>이 사이트(solutions.acns.co.kr)는 (주)에이씨엔에스(ACNS)가 직접 운영하는 공식 솔루션 안내 사이트입니다. 내용 근거: ACNS 제품소개서(2026.12.) · 최종 업데이트 {UPDATED} · 정정 요청: {EMAIL}</p>
 <p>© 2026 ACNS Corporation. All rights reserved. 본 문서에 포함된 모든 정보는 ACNS Corporation의 자산이며, 사전 서면 동의 없이 무단으로 복제, 배포, 수정할 수 없습니다.</p>
 </div></footer>
@@ -372,6 +372,8 @@ def dcs_section(p):
 
 """
 
+BEST_OF = {b["product"]: b for b in BEST}
+
 def product_page(p):
     url = f"{BASE}/products/{p['slug']}.html"
     k = K[p["kw"]]
@@ -422,6 +424,7 @@ def product_page(p):
 <li class="lcard"><span class="lab">제품 상세</span><a href="{detail_url(p)}">{detail_label(p)}</a></li>
 <li class="lcard"><span class="lab">제품 브로슈어</span><a href="{BROCHURE}">브로슈어 보기</a></li>
 <li class="lcard"><span class="lab">업무 가이드</span><a href="../keywords/{k['slug']}.html">{E(k['title'])}</a></li>
+<li class="lcard"><span class="lab">분야별 추천</span><a href="../best/{BEST_OF[p['slug']]['slug']}.html">{E(BEST_OF[p['slug']]['cat'])} 고르는 기준</a></li>
 <li class="lcard"><span class="lab">도입 상담</span><a href="{CONTACT}">도입 문의하기</a></li>
 </ul>
 </div></section>
@@ -997,6 +1000,8 @@ def with_share(path, text):
 def w(path, text):
     if path.endswith(".html"):
         text = with_share(path, with_stats(path, text))
+        # 구글은 영상 날짜에 시각·시간대가 없으면 경고함
+        text = re.sub(r'("uploadDate": ?")(\d{4}-\d\d-\d\d)"', r'\1\2T00:00:00+09:00"', text)
     if path == "index.html":  # 빙 웹마스터 도구 소유확인. 지우면 등록이 풀림
         text = text.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="msvalidate.01" content="6237CF8ADD0DC3FF988E81292BF52683">', 1)
     if path.endswith((".html", ".xml", ".txt")):
@@ -1395,3 +1400,7 @@ def video_sitemap():
     return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n' + b + "</urlset>\n")
 
 w("sitemap-video.xml", video_sitemap())
+
+# ── 사이트맵 수정일: 본문이 실제로 바뀐 쪽만 날짜를 갱신 ──
+import lastmod
+lastmod.apply(OUT, BASE)

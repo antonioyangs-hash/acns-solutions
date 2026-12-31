@@ -14,6 +14,7 @@
 - `videos/`: 업무 질문 영상 페이지(원고 `_source/videos.py`, 유튜브 영상 1편 = 1쪽), `sitemap-video.xml`: 동영상 사이트맵
 - `check.html`: 업무 자가진단(원본 `_source/check_page.py`, 답변 저장·전송 없음)
 - `assets/og/`: 쪽별 공유 이미지(`_source/og.py`, 새 쪽 추가 시 gen → og → gen 순서)
+- 사이트맵 수정일: `_source/lastmod.py`가 본문이 바뀐 쪽만 갱신하고 `_source/lastmod.json`에 기록. 이 파일도 함께 커밋
 - `llms.txt`, `sitemap.xml`, `robots.txt`
 - `_source/`: 페이지 생성 스크립트 (`python3 _source/gen.py <출력폴더>`)
 
